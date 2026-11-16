@@ -1,3 +1,6 @@
+MASALAH
+=======
+
 1. Kebingungan memutuskan menu masak harian (keputusan berulang yang melelahkan) dengan bahan sisa di kulkas yang terbatas.
 2. Sering membuang bahan makanan (sayur/buah) karena lupa kapan dibeli dan tiba-tiba sudah busuk di dalam kulkas.
 3. Catatan belanja keluarga/kos tidak terpusat, sehingga terjadi pembelian barang ganda (suami dan istri membeli barang yang sama) atau ada yang terlewat.
@@ -8,3 +11,26 @@
 8. Alat elektronik (AC, mesin cuci, kulkas) cepat rusak karena lupa jadwal servis rutin atau pembersihan berkala.
 9. Tidak memiliki inventaris obat-obatan keluarga, sehingga panik saat sakit dan baru sadar obatnya sudah kedaluwarsa.
 10. Pakaian sering luntur atau rusak karena tidak paham instruksi perawatan spesifik dari label bahan pakaian tersebut.
+
+SOLUSI
+======
+
+Solusi berikut disusun urut sesuai nomor masalah di atas.
+
+1. Menu dari isi kulkas — foto isi kulkas, aplikasi menampilkan resep yang bahan utamanya sudah tersedia, dan bahan yang paling cepat rusak dijadikan prioritas menu.
+2. Pelacak kedaluwarsa — scan struk belanja, item dan tanggal masuk otomatis, pengingat H-3 dan H-1, plus saran "masak ini dulu" untuk bahan yang hampir basi.
+3. Daftar belanja bersama — satu daftar real-time untuk pasangan/teman sekos dengan status "sudah dibeli oleh ...", sehingga pembelian ganda dan barang terlewat tidak terjadi lagi.
+4. Buku harga komunitas — harga terkumpul dari struk pengguna (opt-in), tampil sebagai grafik 30/90 hari per warung/swalayan, lengkap dengan notifikasi jika ada selisih harga yang signifikan.
+5. Roster tugas + bukti — rotasi tugas bersih-bersih otomatis, foto sebelum-sesudah, dan skor keadilan per anggota agar pembagian terdokumentasi dan konflik berkurang.
+6. Kalkulator porsi belanja — estimasi kebutuhan per orang per minggu (kg/liter), dikonversi otomatis menjadi daftar belanja dengan batas budget.
+7. Basis substitusi bahan lokal — daftar pengganti bahan (misal bawang merah ke bawang bombay) beserta dampaknya pada rasa dan tekstur, bukan jawaban AI generik.
+8. Buku servis alat — jadwal perawatan per alat (AC 3 bulan, kuras tangki 6 bulan), riwayat servis, pengingat otomatis, dan kontak teknisi terdekat.
+9. Lemari obat digital — catat obat dan tanggal kedaluwarsa, profil per anggota keluarga, pengingat minum, serta peringatan untuk obat yang sudah kedaluwarsa.
+10. Asisten label pakaian — scan label, instruksi perawatan diterjemahkan ke bahasa Indonesia sederhana, termasuk peringatan agar tidak dicampur dengan pakaian putih.
+
+Catatan prioritas
+-----------------
+
+- MVP paling realistis: solusi 2, 6, dan 3 dalam satu alur "scan struk, jangan buang bahan, belanja bersama" karena frekuensinya harian dan tidak butuh data pihak ketiga.
+- Solusi 4 adalah pembeda paling kuat dari kompetitor, tetapi baru layak dijalankan setelah ada basis pengguna yang cukup untuk mengumpulkan data harga.
+- Solusi 1, 7, dan 10 sebaiknya menjadi fitur pelengkap, bukan produk utama, karena sudah banyak alternatif gratis (aplikasi resep, AI chat, Google Lens).
