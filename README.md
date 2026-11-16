@@ -5,4 +5,4 @@ Muhammad Royhan AFN
 Malvin Manuel Wibowo (12010224120008)
 Iqbal
 Adiyatma Pratama (12010224140059)
-Aufa Nur Falah (12010224130027)
+- Aufa Nur Falah (12010224130027)
