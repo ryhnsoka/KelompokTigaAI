@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#a259ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="RapiKan">
+<title>RapiKan — Administrasi Pribadi</title>
+<style>
+  :root{
+    --pink:#ffc2e8; --green:#c3ffc1; --yellow:#fff4a3; --blue:#b3d9ff;
+    --purple:#d7b3ff; --orange:#ffd8a6; --primary:#a259ff; --text:#2d2d2d;
+    --bg:#fdf2ff; --card:#ffffff; --border:#e8d4f5;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);overflow:hidden}
+  .app{max-width:420px;margin:0 auto;height:100vh;display:flex;flex-direction:column;background:var(--bg);position:relative}
+  .statusbar{height:24px;background:transparent}
+  .header{background:transparent;padding:14px 18px;text-align:left}
+  .header .badge{display:inline-block;background:rgba(255,255,255,.7);padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;color:var(--primary);letter-spacing:.5px;margin-bottom:8px;box-shadow:0 2px 8px rgba(162,89,255,.12)}
+  .header h1{font-size:26px;font-weight:800;letter-spacing:.5px;color:var(--text)}
+  .header .sub{font-size:13px;color:#6b6b6b;margin-top:2px}
+  .content{flex:1;overflow-y:auto;padding:0 18px 90px}
+  .section-title{font-size:16px;font-weight:700;color:var(--text);margin:22px 0 14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:20px}
+  .tile{height:110px;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.05);border:1px solid rgba(255,255,255,.6);transition:transform .15s}
+  .tile:active{transform:scale(.97)}
+  .tile.pink{background:var(--pink)}
+  .tile.green{background:var(--green)}
+  .tile.yellow{background:var(--yellow)}
+  .tile.blue{background:var(--blue)}
+  .tile.purple{background:var(--purple)}
+  .tile.orange{background:var(--orange)}
+  .tile .top{display:flex;justify-content:space-between;align-items:flex-start}
+  .tile .name{font-size:14px;font-weight:700;color:#333}
+  .tile .badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:8px;background:rgba(255,255,255,.55);color:#444}
+  .tile .bottom{color:#444;font-size:12px;font-weight:600;margin-top:auto}
+  .card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:0 4px 14px rgba(0,0,0,.04);border:1px solid var(--border)}
+  .card h2{font-size:17px;font-weight:700;margin-bottom:6px;color:var(--text)}
+  .card p{font-size:13px;color:#6b6b6b;margin-bottom:14px}
+  label{font-size:11px;font-weight:700;color:#8b7cf6;display:block;margin-bottom:5px;letter-spacing:.3px;text-transform:uppercase}
+  .input{width:100%;padding:11px 14px;border:1px solid #dcd6ee;border-radius:12px;font-size:14px;font-family:inherit;background:#fcf6ff}
+  .input:focus{outline:none;border-color:var(--primary);background:#fff}
+  .btn{background:var(--primary);color:#fff;border:none;padding:13px 16px;border-radius:12px;font-size:15px;font-weight:700;width:100%;cursor:pointer;margin-top:10px;box-shadow:0 4px 12px rgba(162,89,255,.35)}
+  .btn:active{transform:translateY(1px);opacity:.9}
+  .item{background:#fcf6ff;border-radius:12px;padding:12px 14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid #ede7f6}
+  .item .info{flex:1}
+  .item .title{font-size:14px;font-weight:700;color:#2d2d2d}
+  .item .meta{font-size:12px;color:#8b7cf6;margin-top:3px}
+  .item .act{background:none;border:none;color:#ff6b6b;font-size:18px;cursor:pointer;padding:6px}
+  .empty{text-align:center;padding:40px 10px;color:#a78bfa;font-size:14px}
+  .empty .icon{font-size:44px;margin-bottom:10px;display:block}
+  .nav{position:absolute;bottom:0;left:0;right:0;background:#fff;border-top:1px solid #ede7f6;display:flex;justify-content:space-around;padding:8px 0 14px;box-shadow:0 -2px 12px rgba(0,0,0,.04)}
+  .nav button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:3px;color:#b39df7;font-size:10px;cursor:pointer;padding:4px 8px}
+  .nav button.active{color:var(--primary);font-weight:700}
+  .nav button .icon{font-size:22px}
+  .toast{position:absolute;bottom:96px;left:50%;transform:translateX(-50%);background:#2d2d2d;color:#fff;padding:10px 16px;border-radius:10px;font-size:13px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:20}
+  .toast.show{opacity:1}
+  .screen{display:none}
+  .screen.active{display:block}
+  .btn-outline{background:transparent;color:var(--primary);border:2px solid var(--primary);padding:11px 16px;border-radius:12px;font-size:14px;font-weight:700;width:100%;cursor:pointer;margin-top:8px}
+  .btn-outline:active{background:rgba(162,89,255,.1)}
+  .badge-chip{display:inline-block;background:#fff7ff;color:#8b7cf6;font-size:11px;font-weight:700;padding:3px 10px;border-radius:10px;margin-top:4px}
+  .folder-label{position:absolute;bottom:10px;left:14px;background:rgba(255,255,255,.7);padding:3px 8px;border-radius:8px;font-size:11px;font-weight:700}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="statusbar"></div>
+  <div class="header">
+    <div class="badge">RAPiKAN • All-in-One</div>
+    <h1 id="greeting">Selamat pagi, Iqbal</h1>
+    <div class="sub" id="today">Senin, 16 November 2026</div>
+  </div>
+  <div class="content">
+    <div class="screen active" id="home">
+      <div class="section-title">Menu Utama</div>
+      <div class="grid">
+        <div class="tile pink" onclick="openModule('sandi')">
+          <div class="top"><div class="name">Kotak Sandi</div><div class="badge">🔐</div></div>
+          <div class="bottom" id="c-sandi">0 akun</div>
+        </div>
+        <div class="tile green" onclick="openModule('dokumen')">
+          <div class="top"><div class="name">Loker Dokumen</div><div class="badge">📁</div></div>
+          <div class="bottom" id="c-dokumen">0 dokumen</div>
+        </div>
+        <div class="tile yellow" onclick="openModule('tenggat')">
+          <div class="top"><div class="name">Penjaga Tenggat</div><div class="badge">⏰</div></div>
+          <div class="bottom" id="c-tenggat">0 tenggat</div>
+        </div>
+        <div class="tile blue" onclick="openModule('pinjam')">
+          <div class="top"><div class="name">Peminjaman</div><div class="badge">🤝</div></div>
+          <div class="bottom" id="c-pinjam">0 barang</div>
+        </div>
+      </div>
+      <div class="grid">
+        <div class="tile purple" onclick="openModule('langganan')">
+          <div class="top"><div class="name">Radar Langganan</div><div class="badge">💳</div></div>
+          <div class="bottom" id="c-langganan">0 aktif</div>
+        </div>
+        <div class="tile orange" onclick="openModule('servis')">
+          <div class="top"><div class="name">Buku Servis</div><div class="badge">🛠️</div></div>
+          <div class="bottom" id="c-servis">0 kendaraan</div>
+        </div>
+      </div>
+      <div class="section-title" style="margin-top:26px">Peringatan Terdekat</div>
+      <div id="alert-list" class="card"></div>
+    </div>
+
+    <!-- KOTAK SANDI (ID Card style) -->
+    <div class="screen" id="sandi">
+      <div class="card">
+        <h2>🔐 Kotak Sandi</h2>
+        <p>Simpan akun dan password aman di HP Anda.</p>
+        <label>Nama layanan / akun</label>
+        <input class="input" id="sandi-nama" placeholder="mis. Gmail, Instagram">
+        <label>Username / email</label>
+        <input class="input" id="sandi-user" placeholder="mis. iqbal@gmail.com">
+        <label>Password</label>
+        <input class="input" id="sandi-pass" type="password" placeholder="••••••••">
+        <button class="btn" onclick="addSandi()">+ Simpan ke Kotak Sandi</button>
+      </div>
+      <div id="list-sandi"></div>
+    </div>
+
+    <!-- LOKER DOKUMEN (Folder style) -->
+    <div class="screen" id="dokumen">
+      <div class="card">
+        <h2>📁 Loker Dokumen</h2>
+        <p>Catat lokasi dokumen penting Anda (KTP, KK, Ijazah, dll.).</p>
+        <label>Nama dokumen</label>
+        <input class="input" id="doc-nama" placeholder="mis. KTP, Ijazah SMA">
+        <label>Lokasi / catatan</label>
+        <input class="input" id="doc-lokasi" placeholder="mis. Laci meja kanan, Lemari atas">
+        <button class="btn" onclick="addDoc()">+ Simpan Dokumen</button>
+      </div>
+      <div id="list-dokumen"></div>
+    </div>
+
+    <!-- PENJAGA TENGGAT (Calendar/Countdown style) -->
+    <div class="screen" id="tenggat">
+      <div class="card">
+        <h2>⏰ Penjaga Tenggat</h2>
+        <p>Catat tanggal jatuh tempo agar tidak kena denda.</p>
+        <label>Nama tenggat</label>
+        <input class="input" id="tg-nama" placeholder="mis. Pajak motor, STNK 5 tahunan">
+        <label>Tanggal jatuh tempo</label>
+        <input class="input" id="tg-tanggal" type="date">
+        <button class="btn" onclick="addTenggat()">+ Simpan Tenggat</button>
+      </div>
+      <div id="list-tenggat"></div>
+    </div>
+
+    <!-- PEMINJAMAN -->
+    <div class="screen" id="pinjam">
+      <div class="card">
+        <h2>🤝 Peminjaman</h2>
+        <p>Catat siapa meminjam barang Anda.</p>
+        <label>Barang</label>
+        <input class="input" id="pj-barang" placeholder="mis. Helm, Buku, Charger">
+        <label>Dipinjam oleh</label>
+        <input class="input" id="pj-orang" placeholder="mis. Budi">
+        <label>Tanggal pinjam</label>
+        <input class="input" id="pj-tanggal" type="date">
+        <button class="btn" onclick="addPinjam()">+ Simpan Peminjaman</button>
+      </div>
+      <div id="list-pinjam"></div>
+    </div>
+
+    <!-- RADAR LANGGANAN -->
+    <div class="screen" id="langganan">
+      <div class="card">
+        <h2>💳 Radar Langganan</h2>
+        <p>Hindari saldo terpotong otomatis tanpa disadari.</p>
+        <label>Nama layanan</label>
+        <input class="input" id="lg-nama" placeholder="mis. Netflix, Spotify, Canva">
+        <label>Tanggal pembayaran bulanan</label>
+        <input class="input" id="lg-tanggal" type="date">
+        <button class="btn" onclick="addLangganan()">+ Simpan Langganan</button>
+      </div>
+      <div id="list-langganan"></div>
+    </div>
+
+    <!-- BUKU SERVIS -->
+    <div class="screen" id="servis">
+      <div class="card">
+        <h2>🛠️ Buku Servis Kendaraan</h2>
+        <p>Riwayat ganti oli, kampas rem, dan servis rutin.</p>
+        <label>Kendaraan</label>
+        <input class="input" id="sv-nama" placeholder="mis. Motor Beat, Mobil Avanza">
+        <label>Jenis servis</label>
+        <input class="input" id="sv-jenis" placeholder="mis. Ganti Oli 10.000 km">
+        <label>Tanggal servis</label>
+        <input class="input" id="sv-tanggal" type="date">
+        <button class="btn" onclick="addServis()">+ Simpan Servis</button>
+      </div>
+      <div id="list-servis"></div>
+    </div>
+  </div>
+  <nav class="nav">
+    <button class="active" onclick="goHome()" id="nav-home"><span class="icon">🏠</span>Beranda</button>
+    <button onclick="openModule('sandi')" id="nav-sandi"><span class="icon">🔐</span>Sandi</button>
+    <button onclick="openModule('dokumen')" id="nav-dokumen"><span class="icon">📁</span>Dokumen</button>
+    <button onclick="openModule('tenggat')" id="nav-tenggat"><span class="icon">⏰</span>Tenggat</button>
+    <button onclick="openModule('pinjam')" id="nav-pinjam"><span class="icon">🤝</span>Pinjam</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+</div>
+<script>
+  const MODS=['sandi','dokumen','tenggat','pinjam','langganan','servis'];
+  const labels={sandi:'Kotak Sandi',dokumen:'Loker Dokumen',tenggat:'Penjaga Tenggat',pinjam:'Peminjaman',langganan:'Radar Langganan',servis:'Buku Servis'};
+  function load(k){try{return JSON.parse(localStorage.getItem('rapikan_'+k)||'[]')}catch(e){return[]}}
+  function save(k,d){localStorage.setItem('rapikan_'+k,JSON.stringify(d))}
+  function toast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
+  function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+  function fmt(s){if(!s)return'-';const d=new Date(s);return d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'})}
+  function daysLeft(s){if(!s)return0;return Math.ceil((new Date(s)-new Date(new Date().setHours(0,0,0,0)))/86400000)}
+  function goHome(){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById('home').classList.add('active');
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+    document.getElementById('nav-home').classList.add('active');
+    updateCounts(); renderAlerts();
+  }
+  function openModule(m){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(m).classList.add('active');
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+    const nb=document.getElementById('nav-'+m);if(nb)nb.classList.add('active');
+    render(m);
+  }
+  function updateCounts(){
+    MODS.forEach(m=>{document.getElementById('c-'+m).textContent=load(m).length+' '+('sandi dokumen tenggat pinjam langganan servis'.split(' ')[MODS.indexOf(m)].slice(0,-1)||'item')});
+    // proper labels
+    const unit={sandi:'akun',dokumen:'dokumen',tenggat:'tenggat',pinjam:'barang',langganan:'aktif',servis:'kendaraan'};
+    MODS.forEach(m=>document.getElementById('c-'+m).textContent=load(m).length+' '+unit[m]);
+  }
+  function renderAlerts(){
+    const el=document.getElementById('alert-list'); const items=[];
+    MODS.forEach(m=>{load(m).forEach(d=>{if(d.tgl){const dl=daysLeft(d.tgl);if(dl>=0&&dl<=7)items.push({nama:m==='sandi'?d.n:m==='dokumen'?d.n:m==='tenggat'?d.n:m==='pinjam'?d.b:m==='langganan'?d.nm:d.n,modul:m,tgl:d.tgl,dl})}}});
+    items.sort((a,b)=>a.dl-b.dl);
+    if(!items.length){el.innerHTML='<p style="font-size:13px;color:#8b7cf6">Tidak ada peringatan terdekat (7 hari).</p>';return}
+    el.innerHTML=items.map(it=>`<div class="item"><div class="info"><div class="title">${esc(it.nama)}</div><div class="meta">${labels[it.modul]} • ${fmt(it.tgl)} <span class="badge-chip">${it.dl} hari lagi</span></div></div></div>`).join('');
+  }
+  function render(m){
+    const listMap={sandi:'list-sandi',dokumen:'list-dokumen',tenggat:'list-tenggat',pinjam:'list-pinjam',langganan:'list-langganan',servis:'list-servis'};
+    const el=document.getElementById(listMap[m]); const data=load(m);
+    if(!data.length){const ic={sandi:'🔐',dokumen:'📁',tenggat:'⏰',pinjam:'🤝',langganan:'💳',servis:'🛠️'};el.innerHTML=`<div class="empty"><span class="icon">${ic[m]}</span>Belum ada data</div>`;updateCounts();return}
+    if(m==='sandi')el.innerHTML=data.map((d,i)=>`<div class="item"><div class="info"><div class="title">${esc(d.n)}</div><div class="meta">${esc(d.u)} · ${'*'.repeat(Math.min(d.p.length,8))}</div></div><button class="act" onclick="delItem('sandi',${i})">🗑</button></div>`).join('');
+    if(m==='dokumen')el.innerHTML=data.map((d,i)=>`<div class="item"><div class="info"><div class="title">${esc(d.n)}</div><div class="meta">${esc(d.l||'-')}</div></div><button class="act" onclick="delItem('dokumen',${i})">🗑</button></div>`).join('');
+    if(m==='tenggat')el.innerHTML=data.map((d,i)=>`<div class="item"><div class="info"><div class="title">${esc(d.n)}</div><div class="meta">${fmt(d.t)} <span class="badge-chip">${daysLeft(d.t)} hari lagi</span></div></div><button class="act" onclick="delItem('tenggat',${i})">🗑</button></div>`).join('');
+    if(m==='pinjam')el.innerHTML=data.map((d,i)=>`<div class="item"><div class="info"><div class="title">${esc(d.b)}</div><div class="meta">${esc(d.o)} · ${fmt(d.t)}</div></div><button class="act" onclick="delItem('pinjam',${i})">🗑</button></div>`).join('');
+    if(m==='langganan')el.innerHTML=data.map((d,i)=>`<div class="item"><div class="info"><div class="title">${esc(d.n)}</div><div class="meta">${fmt(d.t)}</div></div><button class="act" onclick="delItem('langganan',${i})">🗑</button></div>`).join('');
+    if(m==='servis')el.innerHTML=data.map((d,i)=>`<div class="item"><div class="info"><div class="title">${esc(d.n)}</div><div class="meta">${esc(d.j)} · ${fmt(d.t)}</div></div><button class="act" onclick="delItem('servis',${i})">🗑</button></div>`).join('');
+    updateCounts();
+  }
+  function delItem(k,i){const d=load(k);d.splice(i,1);save(k,d);render(k);updateCounts();if(k!=='home')renderAlerts();}
+  function addSandi(){const n=document.getElementById('sandi-nama').value.trim(),u=document.getElementById('sandi-user').value.trim(),p=document.getElementById('sandi-pass').value.trim();if(!n||!u){toast('Nama & username wajib');return}const d=load('sandi');d.unshift({n,u,p});save('sandi',d);['sandi-nama','sandi-user','sandi-pass'].forEach(id=>document.getElementById(id).value='');toast('Akun tersimpan');render('sandi');renderAlerts()}
+  function addDoc(){const n=document.getElementById('doc-nama').value.trim(),l=document.getElementById('doc-lokasi').value.trim();if(!n){toast('Nama dokumen wajib');return}const d=load('dokumen');d.unshift({n,l});save('dokumen',d);document.getElementById('doc-nama').value='';document.getElementById('doc-lokasi').value='';toast('Dokumen tersimpan');render('dokumen')}
+  function addTenggat(){const n=document.getElementById('tg-nama').value.trim(),t=document.getElementById('tg-tanggal').value;if(!n||!t){toast('Nama & tanggal wajib');return}const d=load('tenggat');d.unshift({n,t});save('tenggat',d);document.getElementById('tg-nama').value='';document.getElementById('tg-tanggal').value='';toast('Tenggat tersimpan');render('tenggat');renderAlerts()}
+  function addPinjam(){const b=document.getElementById('pj-barang').value.trim(),o=document.getElementById('pj-orang').value.trim(),t=document.getElementById('pj-tanggal').value;if(!b||!o){toast('Barang & peminjam wajib');return}const d=load('pinjam');d.unshift({b,o,t});save('pinjam',d);['pj-barang','pj-orang','pj-tanggal'].forEach(id=>document.getElementById(id).value='');toast('Peminjaman tersimpan');render('pinjam')}
+  function addLangganan(){const n=document.getElementById('lg-nama').value.trim(),t=document.getElementById('lg-tanggal').value;if(!n||!t){toast('Nama & tanggal wajib');return}const d=load('langganan');d.unshift({n,t});save('langganan',d);document.getElementById('lg-nama').value='';document.getElementById('lg-tanggal').value='';toast('Langganan tersimpan');render('langganan');renderAlerts()}
+  function addServis(){const n=document.getElementById('sv-nama').value.trim(),j=document.getElementById('sv-jenis').value.trim(),t=document.getElementById('sv-tanggal').value;if(!n||!j||!t){toast('Semua wajib diisi');return}const d=load('servis');d.unshift({n,j,t});save('servis',d);['sv-nama','sv-jenis','sv-tanggal'].forEach(id=>document.getElementById(id).value='');toast('Servis tersimpan');render('servis')}
+  const d=new Date();document.getElementById('today').textContent=d.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+  const h=d.getHours();document.getElementById('greeting').textContent=h<11?'Selamat pagi, Iqbal':h<15?'Selamat siang, Iqbal':h<18?'Selamat sore, Iqbal':'Selamat malam, Iqbal';
+  updateCounts(); renderAlerts();
+</script>
+</body>
+</html>
