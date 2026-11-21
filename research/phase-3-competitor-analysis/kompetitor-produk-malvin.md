@@ -179,4 +179,3 @@ Celah kompetitifnya nyata, tetapi rendah pertahanan. Keunggulan harus dibangun d
 
 ---
 
-**Langkah berikutnya:** validasi wawancara (minimal 10 mahasiswa), lalu finalisasi spesifikasi MVP: skema data, aturan penjadwalan, dan wireframe empat layar.
