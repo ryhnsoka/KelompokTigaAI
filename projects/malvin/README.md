@@ -4,7 +4,7 @@
 - **Nama:** Malvin Manuel Wibowo
 - **NIM:** 12010224120008
 - **Fokus Ide Bisnis:** Manajemen Kehidupan Kampus & Pelajar (Campus Life, Budgeting & Task Management)
-- **Dokumen Seleksi Ide:** [Lihat di research/phase-2-seleksi/seleksi-malvin.txt](../../research/phase-2-seleksi/seleksi-malvin.txt)
+- **Dokumen Seleksi Ide:** [Lihat di research/phase-2-seleksi/seleksi-malvin.md](../../research/phase-2-seleksi/seleksi-malvin.md)
 
 ---
 
