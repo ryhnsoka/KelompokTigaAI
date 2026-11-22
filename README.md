@@ -3,6 +3,6 @@ NAMA & NIM
 
 - Muhammad Royhan AFN (12010224130039)
 - Malvin Manuel Wibowo (12010224120008)
-- Iqbal (12010224120064)
+- Muhammad Zaky Iqbal Habibi (12010224120064)
 - Adiyatma Pratama (12010224140059)
 - Aufa Nur Falah (12010224130027)
