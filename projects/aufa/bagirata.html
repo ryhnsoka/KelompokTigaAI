@@ -114,6 +114,28 @@ p{margin:0}a{color:inherit;text-decoration:none}
   .nav__links a{display:flex;align-items:center;min-height:44px}
 }
 
+/* Fase 3: mode tagihan, item, OCR */
+.col{display:grid;gap:var(--sp-3)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sr:focus-visible+label{outline:3px solid var(--c-primary);outline-offset:2px}
+.seg{display:flex;gap:.5rem;border:0;padding:0;margin:var(--sp-2) 0}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 .5rem;text-align:center;border:1px solid var(--c-border);border-radius:var(--r-sm);background:var(--c-white);font-weight:600;font-size:var(--fs-small)}
+.seg input:checked+span{background:var(--c-soft);border-color:var(--c-primary);color:var(--c-primary-dark)}
+.seg input:focus-visible+span{outline:3px solid var(--c-primary);outline-offset:2px}
+.fields3{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.75rem}
+.extra{margin:var(--sp-2) 0}
+.item{padding:.75rem 0;border-bottom:1px solid var(--c-border);display:block}
+.item__head{display:flex;gap:.75rem;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.5rem}
+.chip{min-height:36px;padding:0 .75rem;border-radius:99px;border:1px solid var(--c-border);background:var(--c-white);color:var(--c-muted);font:600 .8125rem var(--font);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--c-primary-dark);border-color:var(--c-primary-dark);color:#fff}
+.warn{background:#FEF3C7;color:#92400E;border-radius:var(--r-sm);padding:.5rem .75rem;font-size:var(--fs-small)}
+#panel-item .btn{margin-top:.5rem}
+#panel-item .add .btn{margin-top:0}
+@media (min-width:769px){.sticky{position:sticky;top:80px}}
+
 /* Mobile-first: gaya dasar ada di style.css. Berikut penyesuaian layar lebih besar. */
 @media (min-width:481px){
   .grid--2,.grid--features,.grid--cases{grid-template-columns:repeat(2,1fr)}
@@ -170,24 +192,56 @@ p{margin:0}a{color:inherit;text-decoration:none}
 
 <section class="section section--white" id="aplikasi">
  <div class="container">
-  <div class="section__head"><h2>Coba buat sesi patungan</h2><p>Tambah teman, tandai yang sudah bayar, lalu bagikan ke WhatsApp. Data tersimpan di browser ini saja.</p></div>
+  <div class="section__head"><h2>Buat sesi patungan</h2><p>Masukkan total lalu biarkan dibagi otomatis, atau foto struknya dan pilih siapa memesan apa. Data tersimpan di browser ini saja.</p></div>
   <div class="dash">
-   <div class="card">
-    <h3>Makan Malam Jumat</h3>
-    <dl class="meta"><div><dt>Pembuat sesi</dt><dd>Aufa</dd></div><div><dt>Tanggal</dt><dd>Jumat, 21 Nov 2026</dd></div></dl>
-    <ul class="rows" id="peserta" aria-label="Daftar peserta"></ul>
-    <p class="muted" id="kosong" hidden>Belum ada peserta. Tambahkan teman pertamamu di bawah.</p>
-    <form class="add" id="form-peserta">
-     <div class="field"><label for="nama">Nama</label><input id="nama" name="nama" required maxlength="30" autocomplete="off"></div>
-     <div class="field"><label for="nominal">Nominal (Rp)</label><input id="nominal" name="nominal" type="number" min="1" step="1" inputmode="numeric" required></div>
-     <button class="btn btn--primary" type="submit">Tambah Peserta</button>
-    </form>
+   <div class="col">
+    <div class="card">
+     <div class="field"><label for="sesi-nama">Nama sesi</label><input id="sesi-nama" maxlength="40" autocomplete="off"></div>
+     <h3 style="margin-top:1.5rem">Peserta</h3>
+     <ul class="rows" id="peserta" aria-label="Daftar peserta"></ul>
+     <form class="add" id="form-peserta">
+      <div class="field"><label for="p-nama">Nama teman</label><input id="p-nama" maxlength="30" required autocomplete="off"></div>
+      <button class="btn btn--primary" type="submit">Tambah Peserta</button>
+     </form>
+    </div>
+    <div class="card">
+     <h3>Tagihan</h3>
+     <fieldset class="seg"><legend class="sr">Cara membagi</legend>
+      <label><input type="radio" name="mode" value="rata"><span>Bagi rata otomatis</span></label>
+      <label><input type="radio" name="mode" value="item"><span>Per item</span></label>
+     </fieldset>
+     <div id="panel-rata">
+      <div class="field"><label for="total">Total tagihan (Rp)</label><input id="total" type="number" min="0" step="1" inputmode="numeric"></div>
+      <p class="muted">Total langsung dibagi sama rata. Sisa rupiah dibagikan satu per satu supaya jumlahnya pas.</p>
+     </div>
+     <div id="panel-item" hidden>
+      <input class="sr" id="ocr-file" type="file" accept="image/*"><label class="btn btn--soft" for="ocr-file">Scan struk (OCR)</label>
+      <p class="muted" id="ocr-status" role="status">Foto struk akan dibaca otomatis menjadi daftar item. Butuh internet.</p>
+      <ul class="rows" id="items" aria-label="Daftar item"></ul>
+      <form class="add" id="form-item">
+       <div class="fields3">
+        <div class="field"><label for="i-nama">Item</label><input id="i-nama" maxlength="40" required autocomplete="off"></div>
+        <div class="field"><label for="i-harga">Harga satuan</label><input id="i-harga" type="number" min="1" inputmode="numeric" required></div>
+        <div class="field"><label for="i-qty">Jumlah</label><input id="i-qty" type="number" min="1" value="1" inputmode="numeric" required></div>
+       </div>
+       <button class="btn btn--ghost" type="submit">Tambah Item</button>
+      </form>
+      <div class="fields3 extra">
+       <div class="field"><label for="service">Service (%)</label><input id="service" type="number" min="0" step="0.1" inputmode="decimal"></div>
+       <div class="field"><label for="pajak">Pajak (%)</label><input id="pajak" type="number" min="0" step="0.1" inputmode="decimal"></div>
+       <div class="field"><label for="diskon">Diskon (Rp)</label><input id="diskon" type="number" min="0" inputmode="numeric"></div>
+      </div>
+      <button class="btn btn--ghost" type="button" id="btn-kosong">Kosongkan item</button>
+     </div>
+    </div>
    </div>
-   <div class="card">
-    <h3>Ringkasan pembayaran</h3>
-    <dl class="summary"><div><dt>Total tagihan</dt><dd id="s-total">Rp0</dd></div><div><dt>Jumlah peserta</dt><dd id="s-jumlah">0 orang</dd></div><div><dt>Status</dt><dd><span class="badge badge--pending" id="s-status">0 dari 0 lunas</span></dd></div><div><dt>Sisa belum dibayar</dt><dd id="s-sisa">Rp0</dd></div></dl>
-    <div class="stack"><button class="btn btn--soft" type="button" id="btn-bagikan">Bagikan Sesi</button><button class="btn btn--ghost" type="button" id="btn-rincian" aria-expanded="false" aria-controls="rincian">Lihat Rincian</button></div>
-    <ul class="rows" id="rincian" hidden></ul>
+   <div class="card sticky">
+    <h3>Yang harus dibayar</h3>
+    <ul class="rows" id="hasil" aria-label="Nominal per peserta"></ul>
+    <p class="warn" id="warn" hidden></p>
+    <dl class="summary"><div><dt>Total tagihan</dt><dd id="s-total">Rp0</dd></div><div><dt>Status</dt><dd><span class="badge badge--pending" id="s-status">0 dari 0 lunas</span></dd></div><div><dt>Sisa belum dibayar</dt><dd id="s-sisa">Rp0</dd></div></dl>
+    <div class="stack"><button class="btn btn--primary" type="button" id="btn-bagikan">Bagikan ke WhatsApp</button><button class="btn btn--ghost" type="button" id="btn-salin">Salin rincian</button></div>
+    <p class="muted" id="aksi-status" role="status"></p>
    </div>
   </div>
  </div>
@@ -269,116 +323,235 @@ p{margin:0}a{color:inherit;text-decoration:none}
 <script>
 (function () {
   'use strict';
-  var KEY = 'bagirata:sesi';
+  var KEY = 'bagirata:v2';
   var rp = new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', maximumFractionDigits: 0 });
+  function angka(s) { return parseInt(String(s).replace(/[^\d]/g, ''), 10) || 0; }
+  function sum(a) { return a.reduce(function (x, y) { return x + y; }, 0); }
+
+  /* ---------- Logika murni (bisa dites di Node) ---------- */
+  function hitung(st) {
+    var n = st.peserta.length, amt = st.peserta.map(function () { return 0; });
+    if (!n) return { amt: amt, total: 0, belum: 0 };
+    if (st.mode === 'rata') {
+      var total = Math.max(0, Math.round(st.total || 0));
+      var b = Math.floor(total / n), r = total - b * n;
+      return { amt: amt.map(function (_, i) { return b + (i < r ? 1 : 0); }), total: total, belum: 0 };
+    }
+    var sub = sum(st.items.map(function (it) { return it.harga * it.qty; }));
+    var svc = sub * (st.service || 0) / 100;
+    var tax = (sub + svc) * (st.pajak || 0) / 100;
+    var grand = Math.max(0, sub + svc + tax - (st.diskon || 0));
+    var raw = amt.slice(), asg = 0, belum = 0;
+    st.items.forEach(function (it) {
+      var idx = [];
+      st.peserta.forEach(function (p, i) { if (it.ids.indexOf(p.id) > -1) idx.push(i); });
+      var c = it.harga * it.qty;
+      if (!idx.length) { belum++; return; }
+      asg += c;
+      idx.forEach(function (i) { raw[i] += c / idx.length; });
+    });
+    var target = sub > 0 ? Math.round(grand * asg / sub) : 0;
+    amt = raw.map(function (v) { return sub > 0 ? Math.round(v / sub * grand) : 0; });
+    var diff = target - sum(amt);
+    for (var k = amt.length - 1; k >= 0 && diff !== 0; k--) { if (amt[k] > 0) { amt[k] += diff; diff = 0; } }
+    return { amt: amt, total: Math.round(grand), belum: belum };
+  }
+
+  function parseStruk(text) {
+    var out = { items: [], service: 0, pajak: 0, diskon: 0, total: 0 }, svcAmt = 0, taxAmt = 0;
+    text.split(/\r?\n/).forEach(function (raw) {
+      var line = raw.replace(/\s+/g, ' ').trim();
+      if (line.length < 3) return;
+      var m = line.match(/(\d{1,3}(?:[.,]\d{3})+|\d{3,})\s*$/);
+      if (!m) return;
+      var price = angka(m[1]);
+      var name = line.slice(0, m.index).replace(/[Rr][Pp]\.?\s*$/, '').replace(/[:=\-\s]+$/, '').trim();
+      var low = name.toLowerCase();
+      if (/sub\s*-?\s*total/.test(low)) return;
+      if (/total|jumlah|amount/.test(low)) { out.total = price; return; }
+      if (/service|servis|svc/.test(low)) { svcAmt = price; return; }
+      if (/pajak|ppn|pb\s*1|tax/.test(low)) { taxAmt = price; return; }
+      if (/disk|disc|potongan|promo/.test(low)) { out.diskon = price; return; }
+      if (/tunai|cash|kembali|change|bayar|debit|kredit|kartu|card|qris|npwp|\bno\b/.test(low)) return;
+      var qty = 1, q = name.match(/^(\d{1,2})\s*[xX]?\s+(?=\D)/);
+      if (q) { qty = parseInt(q[1], 10); name = name.slice(q[0].length); }
+      if (!/[A-Za-z]{2}/.test(name) || price < 500) return;
+      out.items.push({ nama: name.slice(0, 40), harga: Math.round(price / qty), qty: qty });
+    });
+    var sub = sum(out.items.map(function (it) { return it.harga * it.qty; }));
+    if (sub > 0 && svcAmt) out.service = Math.round(svcAmt / sub * 1000) / 10;
+    if (sub > 0 && taxAmt) out.pajak = Math.round(taxAmt / (sub + svcAmt) * 1000) / 10;
+    return out;
+  }
+
+  if (typeof document === 'undefined') { module.exports = { hitung: hitung, parseStruk: parseStruk }; return; }
+
+  /* ---------- State ---------- */
   var $ = function (id) { return document.getElementById(id); };
-  var defaults = [
-    { nama: 'Aufa', nominal: 75000, lunas: true },
-    { nama: 'Andi', nominal: 65000, lunas: true },
-    { nama: 'Budi', nominal: 60000, lunas: false },
-    { nama: 'Sinta', nominal: 50000, lunas: false }
-  ];
-  var peserta = load();
-
-  function load() {
-    try {
-      var raw = localStorage.getItem(KEY);
-      if (raw) { var d = JSON.parse(raw); if (Array.isArray(d)) return d; }
-    } catch (e) { /* abaikan */ }
-    return defaults.slice();
+  function awal() {
+    return { sesi: 'Makan Malam Jumat', mode: 'rata', total: 250000, service: 0, pajak: 0, diskon: 0, next: 5, items: [],
+      peserta: [{ id: 1, nama: 'Aufa', lunas: true }, { id: 2, nama: 'Andi', lunas: false }, { id: 3, nama: 'Budi', lunas: false }, { id: 4, nama: 'Sinta', lunas: false }] };
   }
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(peserta)); } catch (e) { /* abaikan */ } }
-
-  function el(tag, cls, text) {
-    var n = document.createElement(tag);
-    if (cls) n.className = cls;
-    if (text !== undefined) n.textContent = text;
-    return n;
+  var st = (function () {
+    try { var d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.peserta) && Array.isArray(d.items)) return d; } catch (e) { /* abaikan */ }
+    return awal();
+  })();
+  function simpan() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) { /* abaikan */ } }
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+  function tombol(cls, text, label, fn) {
+    var b = el('button', cls, text); b.type = 'button';
+    if (label) b.setAttribute('aria-label', label);
+    b.addEventListener('click', fn); return b;
   }
+  function ubah() { simpan(); renderAll(); }
 
-  function render() {
-    var list = $('peserta');
-    list.textContent = '';
-    peserta.forEach(function (p, i) {
+  /* ---------- Render ---------- */
+  function renderPeserta() {
+    var ul = $('peserta'); ul.textContent = '';
+    st.peserta.forEach(function (p, i) {
       var li = el('li', 'row');
       li.appendChild(el('span', 'avatar', p.nama.charAt(0).toUpperCase()));
       li.appendChild(el('span', 'row__name', p.nama));
-      li.appendChild(el('span', 'row__amount', rp.format(p.nominal)));
-      var st = el('button', 'badge ' + (p.lunas ? 'badge--paid' : 'badge--pending'), p.lunas ? 'Lunas' : 'Belum');
-      st.type = 'button';
-      st.setAttribute('aria-label', 'Ubah status bayar ' + p.nama);
-      st.addEventListener('click', function () { peserta[i].lunas = !peserta[i].lunas; update(); });
-      var del = el('button', 'row__del', '\u00D7');
-      del.type = 'button';
-      del.setAttribute('aria-label', 'Hapus ' + p.nama);
-      del.addEventListener('click', function () { peserta.splice(i, 1); update(); });
-      li.appendChild(st); li.appendChild(del);
-      list.appendChild(li);
-    });
-    $('kosong').hidden = peserta.length > 0;
-
-    var total = peserta.reduce(function (s, p) { return s + p.nominal; }, 0);
-    var lunas = peserta.filter(function (p) { return p.lunas; });
-    var terbayar = lunas.reduce(function (s, p) { return s + p.nominal; }, 0);
-    $('s-total').textContent = rp.format(total);
-    $('s-jumlah').textContent = peserta.length + ' orang';
-    $('s-sisa').textContent = rp.format(total - terbayar);
-    var s = $('s-status');
-    s.textContent = lunas.length + ' dari ' + peserta.length + ' lunas';
-    s.className = 'badge ' + (peserta.length && lunas.length === peserta.length ? 'badge--paid' : 'badge--pending');
-
-    var r = $('rincian');
-    r.textContent = '';
-    peserta.forEach(function (p) {
-      var pct = total ? Math.round(p.nominal / total * 100) : 0;
-      var li = el('li', 'row');
-      li.appendChild(el('span', 'row__name', p.nama));
-      li.appendChild(el('span', 'row__pct', pct + '% dari total'));
-      li.appendChild(el('span', 'row__amount', rp.format(p.nominal)));
-      r.appendChild(li);
+      li.appendChild(tombol('row__del', '\u00D7', 'Hapus ' + p.nama, function () {
+        st.items.forEach(function (it) { it.ids = it.ids.filter(function (id) { return id !== p.id; }); });
+        st.peserta.splice(i, 1); ubah();
+      }));
+      ul.appendChild(li);
     });
   }
-  function update() { save(); render(); }
+  function renderItems() {
+    var ul = $('items'); ul.textContent = '';
+    if (!st.items.length) { ul.appendChild(el('li', 'muted', 'Belum ada item. Scan struk atau tambah manual.')); return; }
+    st.items.forEach(function (it, i) {
+      var li = el('li', 'item'), head = el('div', 'item__head');
+      head.appendChild(el('span', 'row__name', it.qty + '\u00D7 ' + it.nama));
+      head.appendChild(el('span', 'row__amount', rp.format(it.harga * it.qty)));
+      head.appendChild(tombol('row__del', '\u00D7', 'Hapus ' + it.nama, function () { st.items.splice(i, 1); ubah(); }));
+      var chips = el('div', 'chips');
+      chips.setAttribute('role', 'group'); chips.setAttribute('aria-label', 'Siapa yang memesan ' + it.nama);
+      st.peserta.forEach(function (p) {
+        var on = it.ids.indexOf(p.id) > -1;
+        var c = tombol('chip', p.nama, null, function () {
+          it.ids = on ? it.ids.filter(function (id) { return id !== p.id; }) : it.ids.concat(p.id); ubah();
+        });
+        c.setAttribute('aria-pressed', String(on)); chips.appendChild(c);
+      });
+      li.appendChild(head); li.appendChild(chips); ul.appendChild(li);
+    });
+  }
+  function renderHasil() {
+    var h = hitung(st), ul = $('hasil'); ul.textContent = '';
+    st.peserta.forEach(function (p, i) {
+      var li = el('li', 'row');
+      li.appendChild(el('span', 'avatar', p.nama.charAt(0).toUpperCase()));
+      li.appendChild(el('span', 'row__name', p.nama));
+      li.appendChild(el('span', 'row__amount', rp.format(h.amt[i])));
+      var b = tombol('badge ' + (p.lunas ? 'badge--paid' : 'badge--pending'), p.lunas ? 'Lunas' : 'Belum', 'Ubah status bayar ' + p.nama, function () { p.lunas = !p.lunas; ubah(); });
+      li.appendChild(b); ul.appendChild(li);
+    });
+    var lunas = st.peserta.filter(function (p) { return p.lunas; }).length;
+    var dibayar = sum(st.peserta.map(function (p, i) { return p.lunas ? h.amt[i] : 0; }));
+    $('s-total').textContent = rp.format(h.total);
+    $('s-sisa').textContent = rp.format(Math.max(0, h.total - dibayar));
+    var s = $('s-status'); s.textContent = lunas + ' dari ' + st.peserta.length + ' lunas';
+    s.className = 'badge ' + (st.peserta.length && lunas === st.peserta.length ? 'badge--paid' : 'badge--pending');
+    var w = $('warn');
+    w.hidden = !(st.mode === 'item' && h.belum > 0);
+    w.textContent = h.belum + ' item belum dipilih siapa yang memesan, jadi belum masuk ke tagihan siapa pun.';
+  }
+  function syncInputs() {
+    $('sesi-nama').value = st.sesi; $('total').value = st.total || '';
+    $('service').value = st.service || ''; $('pajak').value = st.pajak || ''; $('diskon').value = st.diskon || '';
+    document.querySelectorAll('input[name="mode"]').forEach(function (r) { r.checked = r.value === st.mode; });
+  }
+  function renderAll() {
+    $('panel-rata').hidden = st.mode !== 'rata'; $('panel-item').hidden = st.mode !== 'item';
+    renderPeserta(); renderItems(); renderHasil();
+  }
 
+  /* ---------- Event ---------- */
+  document.querySelectorAll('input[name="mode"]').forEach(function (r) {
+    r.addEventListener('change', function () { if (r.checked) { st.mode = r.value; ubah(); } });
+  });
+  [['sesi-nama', 'sesi', false], ['total', 'total', true], ['service', 'service', true], ['pajak', 'pajak', true], ['diskon', 'diskon', true]].forEach(function (f) {
+    $(f[0]).addEventListener('input', function () {
+      st[f[1]] = f[2] ? Math.max(0, Number(this.value) || 0) : this.value; simpan(); renderHasil();
+    });
+  });
   $('form-peserta').addEventListener('submit', function (e) {
     e.preventDefault();
-    var nama = $('nama').value.trim();
-    var nominal = Math.round(Number($('nominal').value));
-    if (!nama || !(nominal > 0)) return;
-    peserta.push({ nama: nama, nominal: nominal, lunas: false });
-    e.target.reset();
-    $('nama').focus();
-    update();
+    var nama = $('p-nama').value.trim(); if (!nama) return;
+    var semua = st.items.map(function (it) { return it.ids.length === st.peserta.length; });
+    var id = st.next++;
+    st.peserta.push({ id: id, nama: nama, lunas: false });
+    st.items.forEach(function (it, i) { if (semua[i]) it.ids.push(id); });
+    e.target.reset(); $('p-nama').focus(); ubah();
   });
-
-  $('btn-rincian').addEventListener('click', function () {
-    var r = $('rincian');
-    r.hidden = !r.hidden;
-    this.setAttribute('aria-expanded', String(!r.hidden));
-    this.textContent = r.hidden ? 'Lihat Rincian' : 'Sembunyikan Rincian';
+  $('form-item').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nama = $('i-nama').value.trim(), harga = Math.round(Number($('i-harga').value)), qty = Math.max(1, Math.round(Number($('i-qty').value)));
+    if (!nama || !(harga > 0)) return;
+    st.items.push({ nama: nama, harga: harga, qty: qty, ids: st.peserta.map(function (p) { return p.id; }) });
+    e.target.reset(); $('i-qty').value = 1; $('i-nama').focus(); ubah();
   });
+  $('btn-kosong').addEventListener('click', function () { st.items = []; ubah(); });
 
-  $('btn-bagikan').addEventListener('click', function () {
-    var total = peserta.reduce(function (s, p) { return s + p.nominal; }, 0);
-    var baris = peserta.map(function (p) {
-      return '- ' + p.nama + ': ' + rp.format(p.nominal) + (p.lunas ? ' (lunas)' : '');
-    });
-    var teks = 'Patungan Makan Malam Jumat\nTotal: ' + rp.format(total) + '\n' + baris.join('\n') + '\n\nDibuat dengan BagiRata';
-    window.open('https://wa.me/?text=' + encodeURIComponent(teks), '_blank', 'noopener');
-  });
-
-  var nav = document.querySelector('.nav');
-  var burger = document.querySelector('.nav__burger');
-  function toggleMenu(open) {
-    nav.classList.toggle('is-open', open);
-    burger.setAttribute('aria-expanded', String(open));
+  function teks() {
+    var h = hitung(st);
+    var baris = st.peserta.map(function (p, i) { return '- ' + p.nama + ': ' + rp.format(h.amt[i]) + (p.lunas ? ' (lunas)' : ''); });
+    return 'Patungan ' + (st.sesi || 'BagiRata') + '\nTotal: ' + rp.format(h.total) + '\n' + baris.join('\n') + '\n\nDibuat dengan BagiRata';
   }
-  burger.addEventListener('click', function () { toggleMenu(!nav.classList.contains('is-open')); });
-  document.querySelectorAll('.nav__links a').forEach(function (a) {
-    a.addEventListener('click', function () { toggleMenu(false); });
+  $('btn-bagikan').addEventListener('click', function () {
+    window.open('https://wa.me/?text=' + encodeURIComponent(teks()), '_blank', 'noopener');
+  });
+  $('btn-salin').addEventListener('click', function () {
+    var s = $('aksi-status');
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(teks()).then(function () { s.textContent = 'Rincian disalin.'; }, function () { s.textContent = 'Gagal menyalin. Salin manual dari tombol WhatsApp.'; });
+    } else { s.textContent = 'Browser tidak mendukung salin otomatis.'; }
   });
 
-  render();
+  /* ---------- OCR (Tesseract.js, berjalan di browser) ---------- */
+  function muatOCR() {
+    if (window.Tesseract) return Promise.resolve();
+    return new Promise(function (res, rej) {
+      var s = document.createElement('script');
+      s.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+      s.onload = res; s.onerror = function () { rej(new Error('mesin OCR tidak bisa dimuat')); };
+      document.head.appendChild(s);
+    });
+  }
+  $('ocr-file').addEventListener('change', function (e) {
+    var f = e.target.files[0]; if (!f) return;
+    var info = $('ocr-status'); info.textContent = 'Memuat mesin OCR...';
+    muatOCR().then(function () {
+      return window.Tesseract.recognize(f, 'ind', { logger: function (m) {
+        if (m.status === 'recognizing text') info.textContent = 'Membaca struk... ' + Math.round(m.progress * 100) + '%';
+      } });
+    }).then(function (r) {
+      var d = parseStruk(r.data.text);
+      if (!d.items.length) { info.textContent = 'Item tidak terbaca. Coba foto yang lebih terang dan lurus, atau isi manual.'; return; }
+      var semua = st.peserta.map(function (p) { return p.id; });
+      d.items.forEach(function (it) { st.items.push({ nama: it.nama, harga: it.harga, qty: it.qty, ids: semua.slice() }); });
+      if (d.service) st.service = d.service;
+      if (d.pajak) st.pajak = d.pajak;
+      if (d.diskon) st.diskon = d.diskon;
+      if (d.total) st.total = d.total;
+      st.mode = 'item';
+      info.textContent = d.items.length + ' item terbaca. Periksa dulu hasilnya, lalu pilih siapa yang memesan.';
+      simpan(); syncInputs(); renderAll();
+    }).catch(function (err) {
+      info.textContent = 'OCR gagal: ' + err.message + '. Pastikan terhubung ke internet.';
+    }).then(function () { e.target.value = ''; });
+  });
+
+  /* ---------- Menu mobile ---------- */
+  var nav = document.querySelector('.nav'), burger = document.querySelector('.nav__burger');
+  function menu(open) { nav.classList.toggle('is-open', open); burger.setAttribute('aria-expanded', String(open)); }
+  burger.addEventListener('click', function () { menu(!nav.classList.contains('is-open')); });
+  document.querySelectorAll('.nav__links a').forEach(function (a) { a.addEventListener('click', function () { menu(false); }); });
+
+  syncInputs(); renderAll();
 })();
 </script>
 </body>
