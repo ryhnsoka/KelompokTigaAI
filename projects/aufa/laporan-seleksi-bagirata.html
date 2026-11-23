@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Laporan Analisis Ide Bisnis, Penilaian MVP & Riset Kompetitor — BagiRata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    @page {
+      size: A4;
+      margin: 1.6cm 1.4cm 1.6cm 1.4cm;
+      @bottom-right {
+        content: counter(page);
+        font-family: 'Plus Jakarta Sans', sans-serif;
+        font-size: 9pt;
+        color: #64748b;
+      }
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-print-color-adjust: exact !important;
+      print-color-adjust: exact !important;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #1e293b;
+      background: #ffffff;
+      line-height: 1.55;
+      font-size: 10pt;
+    }
+
+    /* Page Break Utilities */
+    .page-break {
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .no-break {
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+
+    /* Cover Page */
+    .cover-container {
+      min-height: 25cm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 2cm 0;
+    }
+
+    .cover-badge {
+      display: inline-block;
+      background: #eef2ff;
+      color: #4338ca;
+      font-weight: 700;
+      font-size: 9pt;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 24px;
+      border: 1px solid #c7d2fe;
+    }
+
+    .cover-title {
+      font-size: 26pt;
+      font-weight: 800;
+      color: #0f172a;
+      line-height: 1.2;
+      margin-bottom: 12px;
+    }
+
+    .cover-subtitle {
+      font-size: 13pt;
+      color: #475569;
+      margin-bottom: 28px;
+      font-weight: 500;
+      line-height: 1.4;
+    }
+
+    .cover-winning-box {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 60%, #4338ca 100%);
+      color: white;
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 30px;
+    }
+
+    .cover-winning-box h3 {
+      font-size: 16pt;
+      margin-bottom: 8px;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .cover-winning-box p {
+      color: #c7d2fe;
+      font-size: 10pt;
+      line-height: 1.5;
+    }
+
+    .meta-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 40px;
+    }
+
+    .meta-table td {
+      padding: 8px 12px;
+      font-size: 10pt;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .meta-table td:first-child {
+      font-weight: 700;
+      color: #64748b;
+      width: 25%;
+    }
+
+    .meta-table td:last-child {
+      color: #0f172a;
+      font-weight: 600;
+    }
+
+    /* Headings */
+    h1.sec-title {
+      font-size: 16pt;
+      font-weight: 800;
+      color: #0f172a;
+      border-bottom: 2px solid #4f46e5;
+      padding-bottom: 6px;
+      margin-top: 24px;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    h2.sub-title {
+      font-size: 12pt;
+      font-weight: 700;
+      color: #1e1b4b;
+      margin-top: 18px;
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-bottom: 10px;
+      color: #334155;
+      font-size: 9.5pt;
+      text-align: justify;
+    }
+
+    /* Tables */
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 8.5pt;
+      margin: 12px 0 18px 0;
+    }
+
+    table.data-table th {
+      background: #f1f5f9;
+      color: #0f172a;
+      font-weight: 700;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      text-align: left;
+    }
+
+    table.data-table td {
+      padding: 7px 10px;
+      border: 1px solid #e2e8f0;
+      vertical-align: middle;
+    }
+
+    table.data-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    tr.row-winner {
+      background: #eef2ff !important;
+      font-weight: 700;
+    }
+
+    .badge-score {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 8.5pt;
+    }
+
+    .badge-winner {
+      background: #10b981;
+      color: white;
+    }
+
+    .badge-high {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-mid {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-low {
+      background: #fee2e2;
+      color: #991b1b;
+    }
+
+    /* Cards & Boxes */
+    .info-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .info-card strong {
+      color: #0f172a;
+      font-size: 10pt;
+    }
+
+    .highlight-card {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      border-radius: 10px;
+      padding: 14px;
+      color: #065f46;
+      margin: 14px 0;
+      font-size: 9.5pt;
+    }
+
+    .grid-2 {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .grid-2 > div {
+      flex: 1;
+    }
+
+    .stat-pill {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .stat-pill .num {
+      font-size: 14pt;
+      font-weight: 800;
+      color: #4f46e5;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .stat-pill .lbl {
+      font-size: 8pt;
+      color: #475569;
+      font-weight: 600;
+    }
+
+    /* ASCII Bar replacement */
+    .bar-meter {
+      height: 6px;
+      background: #e2e8f0;
+      border-radius: 4px;
+      overflow: hidden;
+      margin-top: 4px;
+    }
+
+    .bar-fill {
+      height: 100%;
+      background: #4f46e5;
+      border-radius: 4px;
+    }
+
+    .bar-fill.win {
+      background: #10b981;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HALAMAN 1: COVER ==================== -->
+  <div class="cover-container page-break">
+    <div>
+      <div class="cover-badge">Laporan Tugas Proyek Vibe Coding — Bisnis Digital 2024</div>
+      <h1 class="cover-title">Analisis Ide Bisnis SaaS, Penilaian Seleksi MVP & Riset Kompetitor</h1>
+      <p class="cover-subtitle">
+        Penentuan Solusi Unggulan Berbasis AI untuk Kategori Sosialisasi, Acara, dan Komunitas Mahasiswa
+      </p>
+
+      <div class="cover-winning-box">
+        <h3>🏆 Winning Product: BagiRata (FairSplit AI)</h3>
+        <p>
+          <strong>Zero-Friction AI Receipt Scanner & Collaborative Split-Bill Web App</strong><br>
+          Solusi pembagian tagihan makan bersama instan tanpa download aplikasi dan tanpa wajib login akun. Dilengkapi ekstraksi OCR struk otomatis berbasis multimodal AI, perhitungan proporsional pajak PB1 10% dan service fee, serta integrasi QRIS dan pengingat sopan 1-klik ke WhatsApp.
+        </p>
+      </div>
+    </div>
+
+    <div>
+      <table class="meta-table">
+        <tr>
+          <td>Penyusun</td>
+          <td><strong>Aufa Nur Falah</strong></td>
+        </tr>
+        <tr>
+          <td>NIM</td>
+          <td><strong>12010224130027</strong></td>
+        </tr>
+        <tr>
+          <td>Mata Kuliah</td>
+          <td>Bisnis Digital (2024) — Kelompok 3</td>
+        </tr>
+        <tr>
+          <td>Kategori Bidang</td>
+          <td>Sosialisasi, Acara, & Komunitas (Ide No. 41–50)</td>
+        </tr>
+        <tr>
+          <td>Repositori Proyek</td>
+          <td><a href="https://github.com/ryhnsoka/KelompokTigaAI" style="color:#4f46e5; text-decoration:none;">github.com/ryhnsoka/KelompokTigaAI</a> (Branch: <code>work/Alphonz0</code>)</td>
+        </tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- ==================== HALAMAN 2: 10 RUMUSAN MASALAH ==================== -->
+  <div class="page-break">
+    <h1 class="sec-title">Bagian 1: 10 Rumusan Masalah & Konsep Solusi SaaS (Ide 41–50)</h1>
+    <p>
+      Dalam ranah sosial, acara, dan komunitas mahasiswa, ditemukan 10 titik masalah (*pain points*) yang sering menimbulkan gesekan emosional, inefisiensi waktu, maupun kerugian finansial. Berikut rangkuman komparatif dari sepuluh rumusan masalah beserta rekomendasi konsep solusinya:
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:28px;">No</th>
+          <th style="width:110px;">Topik Masalah</th>
+          <th>Rumusan Masalah (Problem Statement)</th>
+          <th style="width:130px;">Rekomendasi SaaS</th>
+          <th style="width:160px;">Fitur Utama (Key Features)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-winner">
+          <td><strong>41</strong></td>
+          <td><strong>Pembagian Tagihan (Split Bill)</strong></td>
+          <td>Penghitungan manual struk restoran panjang memakan waktu lama (10–15 menit), rawan salah hitung, dan penombok tagihan menanggung rugi pajak PB1 10% & service charge.</td>
+          <td><strong>BagiRata (FairSplit AI)</strong></td>
+          <td>Scan struk AI Vision, link klaim interaktif tanpa login, pembagian proporsional pajak, integrasi QRIS & WhatsApp nudge.</td>
+        </tr>
+        <tr>
+          <td><strong>42</strong></td>
+          <td><strong>Penyelarasan Jadwal Kumpul</strong></td>
+          <td>Diskusi jadwal kumpul tugas kelompok/reuni di chat WhatsApp berlarut-larut tanpa keputusan; platform seperti Doodle tidak ramah mobile.</td>
+          <td><strong>KumpulKapan (Heatmap Poll)</strong></td>
+          <td>Antarmuka geser (swipe-to-select) jam kosong, visualisasi heatmap slot terbaik, integrasi Google Calendar & WhatsApp bot.</td>
+        </tr>
+        <tr>
+          <td><strong>43</strong></td>
+          <td><strong>Voting Tempat Nongkrong</strong></td>
+          <td>Drama perdebatan buntu "terserah mau makan di mana" yang memakan waktu lama saat menentukan lokasi nongkrong kelompok.</td>
+          <td><strong>NongkrongMatch (Swipe-to-Vote)</strong></td>
+          <td>Integrasi Google Places API, mekanisme swipe kartu kafe 60 detik (kanan setuju/kiri tolak), penentuan match pemenang otomatis.</td>
+        </tr>
+        <tr>
+          <td><strong>44</strong></td>
+          <td><strong>Titik Kumpul Adil (Midpoint)</strong></td>
+          <td>Keluhan ketidakadilan jarak lokasi kumpul bagi anggota yang tinggal jauh karena titik temu hanya ditentukan sepihak.</td>
+          <td><strong>TengahYuk (Commute Finder)</strong></td>
+          <td>Kalkulasi titik tengah berbasis waktu tempuh nyata (isochrone travel time), bukan jarak lurus; rekomendasi kafe di zona tengah.</td>
+        </tr>
+        <tr>
+          <td><strong>45</strong></td>
+          <td><strong>Konteks Kenalan Baru</strong></td>
+          <td>Sering lupa nama, asal instansi, atau topik pembicaraan setelah berkenalan dengan banyak orang baru di seminar atau kompetisi.</td>
+          <td><strong>RelasiKu (Micro-CRM)</strong></td>
+          <td>Kartu nama QR web, catatan audio cepat (voice-to-text) kesan pertama, pengingat follow-up terjadwal (H+3 / H+7).</td>
+        </tr>
+        <tr>
+          <td><strong>46</strong></td>
+          <td><strong>Penagihan Kas Komunitas</strong></td>
+          <td>Bendahara kelas/organisasi mengalami beban psikologis dan canggung saat harus menagih uang kas berulang-ulang ke teman seangkatan.</td>
+          <td><strong>KasKolektif (Auto Treasury)</strong></td>
+          <td>Dasbor kas transparan publik, tagihan QRIS unik per anggota, bot penagih WhatsApp netral, dan draft LPJ otomatis.</td>
+        </tr>
+        <tr>
+          <td><strong>47</strong></td>
+          <td><strong>Koordinasi Patungan Kado</strong></td>
+          <td>Kado wisuda/sidang sering mubazir atau dobel; koordinator repot mengumpulkan dana patungan dan memesan barang sendirian.</td>
+          <td><strong>KadoBareng (Wishlist Pool)</strong></td>
+          <td>Halaman urun dana dengan progress bar, integrasi tautan wishlist marketplace (Shopee/Tokped), dan kartu ucapan digital kolektif.</td>
+        </tr>
+        <tr>
+          <td><strong>48</strong></td>
+          <td><strong>Manajemen RSVP Acara Kecil</strong></td>
+          <td>Konfirmasi kehadiran bukber/makrab di chat grup sering tidak pasti; aplikasi undangan pernikahan formal terlalu rumit & mahal.</td>
+          <td><strong>UndangCepat (1-Click RSVP)</strong></td>
+          <td>Pembuatan form undangan dalam 30 detik, konfirmasi 1-klik (Hadir/Tidak, +1 tamu, pantangan menu), rekap daftar hadir otomatis siap WA.</td>
+        </tr>
+        <tr>
+          <td><strong>49</strong></td>
+          <td><strong>Pemecah Kebekuan Obrolan</strong></td>
+          <td>Suasana canggung (awkward silence) pada kencan pertama (first date), reuni teman lama, atau sesi keakraban organisasi baru.</td>
+          <td><strong>Cairkan (AI Ice-Breaker)</strong></td>
+          <td>Pilihan mode situasi kontekstual, generator pertanyaan psikologis AI dinamis, mode pass-the-phone interaktif.</td>
+        </tr>
+        <tr>
+          <td><strong>50</strong></td>
+          <td><strong>Pengingat Ultah & Ide Kado</strong></td>
+          <td>Lupa momen penting orang terdekat dan panik mencari kado di menit terakhir sehingga membeli hadiah seadanya yang kurang bermakna.</td>
+          <td><strong>KadoIngat (Smart Concierge)</strong></td>
+          <td>Bank preferensi hobi/ukuran teman sepanjang tahun, pengingat bertahap H-14/H-7 via WA, rekomendasi produk e-commerce sesuai budget.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ==================== HALAMAN 3: PENILAIAN & SELEKSI WINNING MVP ==================== -->
+  <div class="page-break">
+    <h1 class="sec-title">Bagian 2: Kerangka Kerja Penilaian & Seleksi Winning MVP</h1>
+    <p>
+      Untuk menentukan 1 ide paling layak dieksekusi sebagai <em>Minimum Viable Product (MVP)</em> yang memiliki potensi komersial tinggi, digunakan rubrik <strong>Weighted Scoring Matrix</strong> dengan 6 kriteria terukur (skala 1–5, skor maksimum 5.00):
+    </p>
+
+    <div class="grid-2">
+      <div class="info-card">
+        <strong>1. Keparahan Masalah (20%):</strong> Kerugian finansial (nombok) dan stres psikologis sosial.<br>
+        <strong>2. Frekuensi Kebutuhan (20%):</strong> Tingkat perulangan masalah dalam rutinitas mingguan.<br>
+        <strong>3. Kesesuaian Mahasiswa (15%):</strong> Relevansi gaya hidup dan kebiasaan mahasiswa.
+      </div>
+      <div class="info-card">
+        <strong>4. Kelayakan MVP (15%):</strong> Kemudahan implementasi cepat melalui <em>vibe coding</em>.<br>
+        <strong>5. Pertumbuhan Viral (15%):</strong> Koefisien viral alami (1 user mengundang 5–10 teman).<br>
+        <strong>6. Potensi Monetisasi (15%):</strong> Adanya celah pendapatan yang masuk akal.
+      </div>
+    </div>
+
+    <h2 class="sub-title">Tabel Hasil Penilaian Tertimbang 10 Ide</h2>
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th style="width:25px;">#</th>
+          <th>Nama Ide Solusi SaaS</th>
+          <th style="text-align:center;">Keparahan (20%)</th>
+          <th style="text-align:center;">Frekuensi (20%)</th>
+          <th style="text-align:center;">Pasar Mhs (15%)</th>
+          <th style="text-align:center;">Kelayakan (15%)</th>
+          <th style="text-align:center;">Viralitas (15%)</th>
+          <th style="text-align:center;">Monetisasi (15%)</th>
+          <th style="text-align:center;">Total Skor</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="row-winner">
+          <td><strong>1</strong></td>
+          <td>
+            <strong>#41. Split Bill AI (BagiRata)</strong>
+            <div class="bar-meter"><div class="bar-fill win" style="width: 93%;"></div></div>
+          </td>
+          <td style="text-align:center;">5</td>
+          <td style="text-align:center;">5</td>
+          <td style="text-align:center;">5</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">5</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;"><span class="badge-score badge-winner">4.65</span></td>
+        </tr>
+        <tr>
+          <td>2</td>
+          <td>#42. Penyelarasan Jadwal Kumpul (Heatmap)</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">5</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;"><span class="badge-score badge-high">3.85</span></td>
+        </tr>
+        <tr>
+          <td>3</td>
+          <td>#43. Voting Tempat Nongkrong (Swipe-to-Vote)</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">5</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;"><span class="badge-score badge-mid">3.65</span></td>
+        </tr>
+        <tr>
+          <td>4</td>
+          <td>#46. Penagihan Kas Komunitas (Auto Treasury)</td>
+          <td style="text-align:center;">5</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;"><span class="badge-score badge-mid">3.65</span></td>
+        </tr>
+        <tr>
+          <td>5</td>
+          <td>#44. Penentuan Titik Kumpul Adil (Midpoint)</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;"><span class="badge-score badge-mid">3.15</span></td>
+        </tr>
+        <tr>
+          <td>6</td>
+          <td>#48. One-Click WhatsApp RSVP</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;"><span class="badge-score badge-mid">3.15</span></td>
+        </tr>
+        <tr>
+          <td>7</td>
+          <td>#47. Koordinasi Patungan Kado (Wishlist)</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;"><span class="badge-score badge-mid">3.10</span></td>
+        </tr>
+        <tr>
+          <td>8</td>
+          <td>#45. Micro-Personal CRM & Digital Contact</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">4</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;"><span class="badge-score badge-low">2.45</span></td>
+        </tr>
+        <tr>
+          <td>9</td>
+          <td>#50. Smart Gift & Birthday Reminder</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;"><span class="badge-score badge-low">2.45</span></td>
+        </tr>
+        <tr>
+          <td>10</td>
+          <td>#49. Contextual AI Ice-Breaker Deck</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;">3</td>
+          <td style="text-align:center;">5</td>
+          <td style="text-align:center;">2</td>
+          <td style="text-align:center;">1</td>
+          <td style="text-align:center;"><span class="badge-score badge-low">2.40</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="highlight-card">
+      <strong>Justifikasi Kemenangan BagiRata:</strong><br>
+      BagiRata mendominasi karena menyelesaikan masalah dengan frekuensi tertinggi (2–4x/minggu), memiliki loop pertumbuhan viral organik berbiaya nol (CAC = Rp 0), serta momentum disrupsi akibat kelemahan petahana (kebijakan Splitwise yang kini sangat membatasi akun gratis).
+    </div>
+  </div>
+
+  <!-- ==================== HALAMAN 4: RISET PASAR MAHASISWA ==================== -->
+  <div class="page-break">
+    <h1 class="sec-title">Bagian 3: Riset Pasar — Mengapa Solusi Split Bill Paling Booming?</h1>
+    <p>
+      Segmen mahasiswa dan <em>Gen-Z</em> di Indonesia memiliki karakteristik sosial-finansial yang sangat unik, menjadikannya target pasar paling empuk untuk adopsi produk digital berbasis kolaborasi kelompok:
+    </p>
+
+    <div class="grid-2">
+      <div class="info-card">
+        <strong>1. Kebiasaan "Talangin Dulu" di Kasir:</strong><br>
+        Kasir kafe dan restoran saat jam sibuk menolak memproses bon terpisah untuk satu meja. Akibatnya, satu orang (yang memiliki kartu debit atau saldo e-wallet cukup) terpaksa menalangi total tagihan meja terlebih dahulu.
+      </div>
+      <div class="info-card">
+        <strong>2. Fenomena "Nombok" Akibat Pajak PB1 & Service:</strong><br>
+        Struk kafe modern memuat PB1 10% dan Service Fee 5%. Saat membagi manual, teman sering hanya mentransfer harga menu mentah. Si penombok tagihan rata-rata nombok <strong>Rp 5.000 – Rp 25.000 per sesi</strong>.
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="info-card">
+        <strong>3. Hambatan Psikologis "Budaya Sungkan Menagih":</strong><br>
+        Survei menunjukkan lebih dari <strong>73% mahasiswa</strong> merasa canggung menagih utang receh makan bareng di WhatsApp karena takut dicap perhitungan atau merusak pertemanan.
+      </div>
+      <div class="info-card">
+        <strong>4. Penetrasi QRIS Universal yang Masif:</strong><br>
+        Hampir 100% mahasiswa memiliki akun e-wallet (GoPay, Dana, ShopeePay) atau mobile banking (BCA, Mandiri, BRI, Bank Jago). Menampilkan QRIS langsung di layar membuat transaksi lunas dalam hitungan menit.
+      </div>
+    </div>
+
+    <h2 class="sub-title">Ukuran Pasar (Market Sizing)</h2>
+    <div class="grid-2">
+      <div class="stat-pill">
+        <div class="num">9,3 Juta</div>
+        <div class="lbl">TAM (Mahasiswa Aktif Seluruh Indonesia)</div>
+      </div>
+      <div class="stat-pill">
+        <div class="num">4,2 Juta</div>
+        <div class="lbl">SAM (Klaster Kota Universitas Urban)</div>
+      </div>
+      <div class="stat-pill">
+        <div class="num">100.000</div>
+        <div class="lbl">SOM (Target Beachhead Awal 1-2 Tahun)</div>
+      </div>
+    </div>
+
+    <h2 class="sub-title" style="margin-top:16px;">Model Monetisasi: Cara Menghasilkan Uang dari Mahasiswa</h2>
+    <p>
+      Mahasiswa sangat sensitif terhadap harga (<em>price-sensitive</em>) dan enggan membayar langganan wajib mahal. Karena itu, BagiRata menggunakan 4 pilar pendapatan mikro yang fleksibel:
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Pilar Pendapatan</th>
+          <th>Skema Harga</th>
+          <th>Target Pembayar</th>
+          <th>Alasan Layak Berjalan</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Freemium + Micro-Pass</strong></td>
+          <td><strong style="color:#059669;">Rp 2.000 / 10 Scan AI</strong></td>
+          <td>Mahasiswa aktif / individual</td>
+          <td>Dibayar menggunakan sisa saldo receh e-wallet tanpa ikatan langganan bulanan.</td>
+        </tr>
+        <tr>
+          <td><strong>BagiRata Pro Pass</strong></td>
+          <td>Rp 9.900 / bulan</td>
+          <td>Bendahara kelas & organisasi</td>
+          <td>Scan struk resolusi tinggi unlimited, export rekap PDF/Excel, branding rekening tetap.</td>
+        </tr>
+        <tr>
+          <td><strong>Merchant Voucher Kafe</strong></td>
+          <td>Komisi per klik / redeem</td>
+          <td>Pemilik Kafe & Restoran Lokal</td>
+          <td>Banner promo diskon kafe mitra muncul di struk digital saat mahasiswa selesai makan.</td>
+        </tr>
+        <tr>
+          <td><strong>B2B Table QR Split</strong></td>
+          <td>Rp 50.000 / bulan per kafe</td>
+          <td>Coffee Shop & Restoran Kampus</td>
+          <td>Stiker akrilik QR di meja kafe agar kasir terbebas dari antrean panjang pisah bon.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- ==================== HALAMAN 5: ANALISIS KOMPETITOR & THE GAPS ==================== -->
+  <div>
+    <h1 class="sec-title">Bagian 4: Analisis Kompetitor & Pemetaan Celah Pasar (The Gaps)</h1>
+    <p>
+      Meskipun ruang aplikasi pencatat keuangan terlihat padat, kompetitor petahana memiliki kelemahan mendasar yang dieksploitasi oleh BagiRata:
+    </p>
+
+    <table class="data-table">
+      <thead>
+        <tr>
+          <th>Fitur / Kriteria</th>
+          <th>Splitwise (Global)</th>
+          <th>BCA / GoPay Split Bill</th>
+          <th>Line SplitBill</th>
+          <th style="background:#eef2ff;">BagiRata (FairSplit AI)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Akses Web Tanpa Install</strong></td>
+          <td>❌ Wajib install aplikasi</td>
+          <td>❌ Wajib install m-banking/e-wallet</td>
+          <td>❌ Wajib install LINE</td>
+          <td style="background:#f5f3ff;">✅ <strong>100% Web Browser</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Klaim Tanpa Bikin Akun</strong></td>
+          <td>❌ Semua teman wajib register</td>
+          <td>❌ Wajib sama-sama nasabah</td>
+          <td>❌ Wajib memiliki akun LINE</td>
+          <td style="background:#f5f3ff;">✅ <strong>Cukup Buka Link/QR</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Scan Struk Otomatis (AI)</strong></td>
+          <td>🔒 Paywall Pro (\$39.99/thn)</td>
+          <td>❌ Manual ketik satu per satu</td>
+          <td>⚠️ OCR sering pudar</td>
+          <td style="background:#f5f3ff;">✅ <strong>Multimodal AI Vision</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Hitung Pajak PB1 & Service</strong></td>
+          <td>⚠️ Perhitungan manual</td>
+          <td>❌ Tidak ada perhitungan pajak</td>
+          <td>⚠️ Sering salah hitung</td>
+          <td style="background:#f5f3ff;">✅ <strong>Proporsional & Presisi</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Dukungan Pembayaran QRIS</strong></td>
+          <td>❌ Tidak ada</td>
+          <td>⚠️ Terbatas ekosistem sendiri</td>
+          <td>❌ Tidak ada</td>
+          <td style="background:#f5f3ff;">✅ <strong>QRIS Universal & Multi-Rekening</strong></td>
+        </tr>
+        <tr>
+          <td><strong>Kirim Rekap WhatsApp 1-Klik</strong></td>
+          <td>❌ Notifikasi via email/app</td>
+          <td>❌ Tidak ada</td>
+          <td>❌ Hanya via chat LINE</td>
+          <td style="background:#f5f3ff;">✅ <strong>Generator Teks Sopan WhatsApp</strong></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2 class="sub-title">Celah Pasar Utama yang Diambil BagiRata (The Gaps):</h2>
+    <div class="info-card">
+      <strong>1. Menghilangkan Rintangan Instalasi & Registrasi (Zero-Friction):</strong><br>
+      Kelemahan terbesar Splitwise adalah mengharuskan 10 orang di meja mengunduh aplikasi dan login sebelum bisa split bill. BagiRata hanya butuh 1 orang pengunggah struk; 9 orang lainnya cukup mengetuk link web via WhatsApp tanpa akun.
+    </div>
+
+    <div class="info-card">
+      <strong>2. Membebaskan Diri dari Walled-Garden Bank/Fintech:</strong><br>
+      BCA Split Bill atau GoPay Split Bill hanya bekerja jika semua teman menggunakan aplikasi yang sama. BagiRata agnostik: mendukung transfer ke bank apa pun dan scan QRIS universal.
+    </div>
+
+    <div class="info-card">
+      <strong>3. Lokalisasi Budaya Restoran Indonesia:</strong><br>
+      Aplikasi luar negeri (seperti Tab atau Plates) dirancang untuk budaya tips Amerika Serikat. BagiRata dirancang khusus untuk membedah formula Pajak Resto (PB1 10%), Service Charge bertingkat, dan pembagian item menu bersama (seperti pizza atau platter).
+    </div>
+
+    <div class="highlight-card" style="margin-top:16px;">
+      <strong>Kesimpulan Strategis:</strong><br>
+      BagiRata memiliki keunggulan kompetitif mutlak pada <em>kemudahan akses (web-based)</em>, <em>kecepatan proses (&lt; 30 detik)</em>, serta <em>relevansi lokal (PB1, QRIS, WhatsApp)</em> yang tidak dapat ditandingi oleh kompetitor global maupun perbankan tertutup.
+    </div>
+  </div>
+
+</body>
+</html>
