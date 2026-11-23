@@ -5,7 +5,7 @@
 - **NIM:** 12010224130039
 - **Fokus Ide Bisnis:** Manajemen Kebiasaan Sehat & Kebugaran (Health & Daily Habit Tracker)
 - **10 Ide Riset Awal (01–10):** [Lihat di research/phase-1-50-ide/ide-01-10-royhan.md](../../research/phase-1-50-ide/ide-01-10-royhan.md)
-- **Dokumen Masalah & Seleksi Ide:** [Lihat di research/phase-2-seleksi/seleksi-royhan.md](../../research/phase-2-seleksi/seleksi-royhan.md) / [Berkas TXT](../../research/phase-2-seleksi/Kesehatan,%20Kebugaran,%20&%20Kesejahteraan%20Mental%20(royhan).txt)
+- **Daftar 10 Masalah Awal (Tahap 1: Kesehatan):** [Lihat di research/phase-1-50-ide/masalah-kesehatan-royhan.md](../../research/phase-1-50-ide/masalah-kesehatan-royhan.md) / [Berkas TXT di phase-2](../../research/phase-2-seleksi/Kesehatan,%20Kebugaran,%20&%20Kesejahteraan%20Mental%20(royhan).txt)
 
 ---
 
