@@ -1,142 +1,114 @@
-# Laporan Riset Pasar Indonesia, Audit Kompetitor, dan Rancangan Validasi Lapangan
+# Laporan Riset Pasar, Audit Kompetitor, dan Rancangan Validasi B2B SaaS
 
 | Identitas Laporan | Keterangan |
 | :--- | :--- |
 | Penulis | Muhammad Royhan AFN (NIM 12010224130039) |
 | Mata Kuliah | Bisnis Digital (2024), Kelompok 3 |
-| Tema Riset | Kesehatan, Kebugaran, dan Kesejahteraan Mental |
+| Tema Riset | B2B Compliance dan Operational SaaS |
 | Tanggal | 23 November 2026 |
-| Dokumen Terkait | [masalah-kesehatan-royhan.md](../phase-1-50-ide/masalah-kesehatan-royhan.md) dan [seleksi-royhan.md](./seleksi-royhan.md) |
+| Dokumen Terkait | [ide-01-10-royhan.md](../phase-1-50-ide/ide-01-10-royhan.md) dan [seleksi-royhan.md](./seleksi-royhan.md) |
 
 ## 1. Pendahuluan, Cakupan Data, dan Batasan Riset
 
-Telaah 23 artikel ilmiah global pada [seleksi-royhan.md](./seleksi-royhan.md) menyaring sepuluh keluhan harian menjadi lima kandidat terkuat: pengingat peregangan layar (#5), estimasi kalori makanan lokal (#7), penundaan jam tidur (#6), pelacakan pemicu keluhan fisik (#3), dan *micro-journaling* malam (#4). Pada tahap literatur tersebut, pengingat peregangan layar menempati skor tertinggi berkat dukungan meta-analisis yang matang dan kemudahan teknis.
+Matriks seleksi pada [seleksi-royhan.md](./seleksi-royhan.md) menyaring sepuluh ide B2B dari [ide-01-10-royhan.md](../phase-1-50-ide/ide-01-10-royhan.md) menjadi lima kandidat paling potensial: **PotongIn (#2)**, **PajakSiap (#1)**, **KlaimLacak (#9)**, **StokObat (#10)**, dan **HalalSiap (#4)**. Kelima produk ini unggul secara skor karena menyentuh kewajiban regulasi rutin atau kebocoran kas langsung di pihak pembayar.
 
-Kuat secara literatur klinis belum otomatis berarti sehat secara bisnis saat dibawa ke pasar Indonesia. Untuk menguji sisi komersialnya, saya menelusuri data epidemiologi lokal dari Laporan Survei Kesehatan Indonesia (SKI) 2023 Kementerian Kesehatan RI serta lima artikel jurnal Indonesia yang metadata DOI-nya telah diverifikasi melalui registri Crossref, lalu menyandingkannya langsung dengan fitur dan tarif produk pesaing yang beredar sekarang.
+Skor literatur tetap perlu diuji terhadap kondisi persaingan riil di Indonesia sebelum kode prototipe ditulis. Untuk itu, saya menyandingkan temuan jurnal Indonesia terverifikasi dan aturan pelaksana masing-masing sektor dengan fitur serta tarif layanan B2B yang sudah beredar di pasar. Satu batasan perlu dicatat secara terbuka: laporan ini memetakan data sekunder dan audit kompetitor nyata, sementara konfirmasi langsung dari minimal 30 pelaku usaha, konsultan pajak, maupun admin faskes disiapkan sebagai langkah lapangan memakai instrumen pada Bab 4.
 
-Satu batasan tetap berlaku pada laporan ini: seluruh angka empiris berasal dari data sekunder dan audit pasar terbuka, belum dari penyebaran kuesioner ke responden langsung. Pengumpulan data primer terhadap minimal 50 mahasiswa serta pekerja muda dan wawancara mendalam bersama 10 hingga 15 narasumber menjadi langkah lapangan berikutnya memakai instrumen pada Bab 4 sebelum penulisan kode prototipe dimulai.
+## 2. Peta Masalah Operasional dan Persaingan Pasar di Indonesia
 
-## 2. Peta Masalah dan Persaingan Pasar di Indonesia
+Kelima kandidat terpilih tersebar di tiga segmen pembayar yang struktur kompetisinya berbeda jauh satu sama lain. Menggabungkan bukti lokal dengan posisi para pemain eksisting di tiap klaster memperlihatkan di mana celah produk yang benar-benar bisa dimasuki oleh tim kecil.
 
-Kelima masalah prioritas sejatinya membentuk satu siklus keseharian yang saling berkaitan pada mahasiswa dan pekerja muda urban: duduk berjam-jam di depan laptop sejak pagi, makan praktis di warteg atau kaki lima tanpa tahu komposisinya, menghadapi keluhan lambung maupun sakit kepala yang kambuh saat tekanan kerja meningkat, lalu menebus lelah pada larut malam dengan menggulir ponsel di tengah pikiran yang belum tenang. Membaca data lokal sekaligus peta pesaingnya mengikuti alur harian ini memperlihatkan secara gamblang di mana ruang pasar benar-benar terbuka.
+### 2.1 Klaster Pajak B2B: PotongIn (#2) dan PajakSiap (#1)
 
-### 2.1 Duduk Lama di Depan Layar dan Nyeri Leher atau Punggung (#5)
+Transisi menuju Coretax DJP dan implementasi PMK 81/2024 mendorong perusahaan maupun UMKM menertibkan pencatatan pajak mereka, sebagaimana terlihat dalam kajian Artha Aryasa dan Sari Dewi (2025) mengenai dampak modernisasi Coretax terhadap kepatuhan UMKM ([DOI: 10.32534/jpk.v12i4.7992](https://doi.org/10.32534/jpk.v12i4.7992)). Pada sisi pelaksanaannya, Dewi, Lukman, dan Henny (2026) masih mencatat hambatan teknis aplikasi serta kebingungan wajib pajak dalam menyesuaikan alur pelaporan baru ([DOI: 10.65307/je.v1i4.156](https://doi.org/10.65307/je.v1i4.156)). Untuk PPh Pasal 23, penelitian Fitriani dan Muslimin (2024) memang membuktikan e-Bupot Unifikasi menertibkan proses pembuatan bukti potong di pihak pemotong ([DOI: 10.30640/akuntansi45.v5i2.3339](https://doi.org/10.30640/akuntansi45.v5i2.3339)), namun pihak vendor yang menerima potongan 2% tersebut justru sering kewalahan mengumpulkan berkas PDF bukti potong dari puluhan klien melalui email dan grup WhatsApp.
 
-Aktivitas kuliah dan kerja pengetahuan membuat banyak anak muda duduk statis enam hingga sepuluh jam sehari, dan dampaknya tercatat jelas dalam studi lokal. Penelitian Samaha (2022) menemukan prevalensi nyeri punggung bawah pada mahasiswa yang berhubungan dengan lamanya waktu duduk mencapai 69,1% selama masa pembelajaran daring ([DOI: 10.22487/preventif.v13i3.291](https://doi.org/10.22487/preventif.v13i3.291)). Kondisi serupa terjadi di lingkungan kantor: studi Jufri dan Indriani (2023) pada pekerja operator komputer menunjukkan hubungan bermakna antara durasi kerja harian maupun masa kerja terhadap risiko keluhan nyeri leher ([DOI: 10.51171/jms.v12i2.337](https://doi.org/10.51171/jms.v12i2.337)).
+Menariknya, peta penyedia jasa aplikasi perpajakan (PJAP) resmi mitra DJP yang sudah mapan seperti **Mekari Klikpajak** (paket gratis terbatas hingga paket berbayar mulai sekitar Rp250.000 per bulan, terintegrasi dengan Mekari Jurnal) dan **OnlinePajak** (skema freemium hingga tier perusahaan) berfokus pada sisi *penerbitan* faktur, e-Billing, dan e-Bupot oleh perusahaan pemotong. Celah di sisi *penerima bukti potong* (PotongIn) justru dibiarkan kosong dan masih ditangani secara manual memakai folder PDF serta rekap Excel bulanan. Adapun untuk **PajakSiap**, persaingan langsung dengan Mekari Klikpajak atau OnlinePajak terlalu berat bila memosisikan diri sebagai alat setor dan lapor resmi; peluang yang jauh lebih aman ada pada lapisan asisten pra-pelaporan bagi konsultan pajak kecil yang menangani puluhan klien UMKM sekaligus.
 
-Masalahnya memang nyata, tetapi begitu melihat produk yang sudah beredar, ruang jualan ke konsumen perorangan langsung menyempit. Tiga aplikasi pengingat jeda desktop yang paling dikenal, yakni Stretchly, Workrave, dan BreakTimer, seluruhnya tersedia gratis dan *open-source* untuk Windows, macOS, maupun Linux. Stretchly sudah menyediakan jeda mikro, saran gerak, dan *strict mode*; Workrave fokus pada pencegahan cedera kerja berulang meski tampilannya kaku; sedangkan BreakTimer dilengkapi deteksi aktivitas otomatis. Meminta mahasiswa atau pekerja individu berlangganan bulanan untuk pengingat jeda komputer terasa berat ketika alternatif lintas platform tersedia tanpa biaya dan tanpa iklan. Peluang komersial pada segmen ini baru masuk akal apabila posisinya bergeser ke organisasi lewat paket ergonomi B2B2C untuk kampus atau perusahaan rintisan, dilengkapi panduan peregangan duduk berbahasa Indonesia yang peka jadwal rapat.
+### 2.2 Klaster Klinik dan Apotek: KlaimLacak (#9) dan StokObat (#10)
 
-### 2.2 Pola Makan Harian dan Estimasi Kalori Makanan Lokal (#7)
+Di sektor layanan kesehatan tingkat pertama dan lanjutan, persoalan administrasi langsung memukul arus kas. Analisis Juliansyah (2025) mencatat bahwa penerapan Rekam Medis Elektronik (RME) di Indonesia memang membawa manfaat integrasi data, namun kendala jaringan dan kesiapan sumber daya manusia masih sering menghambat alur kerja di fasilitas kesehatan ([DOI: 10.7454/ihpa.v10i1.1140](https://doi.org/10.7454/ihpa.v10i1.1140)). Sumbatan paling mahal terlihat pada pembiayaan JKN: studi Kharisma Sendy dkk. (2026) mendapati bahwa berkas penunjang medis yang kurang lengkap dan ketidaktepatan pengkodean INA-CBGs terus membuat klaim BPJS Kesehatan berstatus *pending* ([DOI: 10.7454/eki.v11i1.1185](https://doi.org/10.7454/eki.v11i1.1185)). Sementara pada lini farmasi, tinjauan Danishara dan Lestari (2026) menekankan pentingnya disiplin metode *First Expired First Out* (FEFO) agar stok obat kedaluwarsa tidak menggerus margin apotek ([DOI: 10.61132/obat.v4i5.2427](https://doi.org/10.61132/obat.v4i5.2427)).
 
-Dari meja kerja, persoalan harian segera berpindah ke jam makan siang dan makan malam. Laporan SKI 2023 Kementerian Kesehatan RI mencatat prevalensi obesitas penduduk dewasa berusia di atas 18 tahun naik menjadi 23,4% dari angka Riskesdas 2018 sebesar 21,8%, yang berarti hampir satu dari empat orang dewasa di Indonesia hidup dengan obesitas. Kesadaran mengatur asupan makan ikut meningkat, padahal begitu seseorang mencoba mencatat porsi harian, ia langsung berbenturan dengan realitas kuliner lokal: menu warteg, soto, pecel, hingga gorengan kaki lima jarang memiliki label gizi maupun gramasi seragam seperti makanan kemasan.
+Ketika ditinjau dari sisi kompetitor, pasar software klinik di Indonesia ternyata sudah terisi penuh oleh pemain besar. **Klinik Pintar** menyediakan RME terintegrasi SATUSEHAT dan PCare BPJS dengan **Paket Mandiri gratis** untuk praktik dokter perorangan, **Assist.id** menawarkan ERP klinik lengkap beserta modul apotek FEFO dan *bridging* BPJS, dan **Trustmedis** memasarkan SIM klinik maupun apotek mulai kisaran Rp500.000 per bulan. Situasi ini menyiratkan dua implikasi bisnis. Pertama, **KlaimLacak** tetap bernilai tinggi bagi klinik atau RS kecil selama diposisikan sebagai *alat audit kelengkapan berkas pra-klaim* dan pelacak umur piutang berbasis ekspor data, tanpa mewajibkan klinik membongkar SIM utama mereka. Kedua, **StokObat** harus menyasar apotek mandiri atau toko obat kecil yang enggan mengadopsi ERP penuh, dengan antarmuka input batch kedaluwarsa yang secepat kasir biasa.
 
-Di titik inilah peta kompetitor memperlihatkan jurang paling lebar di antara seluruh segmen riset. Pada kutub gratis, MyFitnessPal miskin pilihan menu lokal Indonesia dan mengunci pemindai *barcode* di balik paket berbayar, sementara FatSecret Indonesia memang menggratiskan pemindai produk kemasan, namun basis data masakan tradisionalnya yang bergantung pada input komunitas (*crowdsourcing*) kerap ganda, keliru hitung makronutrisi, dan kabur takaran porsinya. Pada kutub seberang, layanan klinik metabolik lokal seperti Sirka menawarkan pendampingan dokter dan nutrisionis dengan tarif program mulai Rp1.125.000. Di antara aplikasi gratis yang datanya berantakan dan program klinis jutaan rupiah tersebut, ruang menengah pada kisaran Rp15.000 hingga Rp39.000 per bulan untuk pelacak porsi visual warteg berbasis Tabel Komposisi Pangan Indonesia (TKPI) masih nyaris kosong.
+### 2.3 Klaster Kepatuhan Pangan UMKM: HalalSiap (#4)
 
-### 2.3 Keluhan Fisik Kambuhan Akibat Stres dan Pola Makan (#3)
+Di luar pajak dan klinik, mandat sertifikasi halal di bawah BPJPH dan PP Nomor 42 Tahun 2024 terus memperluas pasar pendampingan dokumen usaha pangan. Gustiana (2023) mengulas peran BPJPH dalam mempercepat sertifikasi halal UMKM sekaligus menyoroti hambatan teknis pelaku usaha kecil ketika merapikan dokumen persyaratan ([DOI: 10.32493/amq.v1i1.31673](https://doi.org/10.32493/amq.v1i1.31673)). Kanal resmi pemerintah seperti portal SiHalal dan program fasilitasi SEHATI memang tersedia gratis untuk pengajuan, tetapi sistem tersebut berfokus pada tahap registrasi akhir. Sebelum mendaftar, UMKM pangan menengah maupun pendamping proses produk halal (P3H) tetap harus menyusun daftar bahan baku, memantau masa berlaku sertifikat pemasok, dan merapikan alur produksi SJPH. Ruang bagi **HalalSiap** terbuka pada sisi *alat kerja pra-pengajuan* bagi koordinator pendamping halal atau UMKM dengan puluhan varian bahan baku.
 
-Tekanan jam kerja dan pola makan yang serba terburu-buru kerap berujung pada gangguan fisik berulang, terutama keluhan lambung dan sakit kepala. Riset Royani et al. (2024) pada mahasiswa mengaitkan kejadian *Gastroesophageal Reflux Disease* (GERD) secara langsung dengan menurunnya konsentrasi belajar ([DOI: 10.33096/fmj.v4i3.410](https://doi.org/10.33096/fmj.v4i3.410)), sejalan dengan temuan Ashari, Yuniati, dan Murti (2021) yang membuktikan keterkaitan tingkat stres akademik dengan kejadian dispepsia fungsional pada mahasiswa ([DOI: 10.31004/jkt.v2i2.1826](https://doi.org/10.31004/jkt.v2i2.1826)). Ketika maag, migrain, atau jerawat mendadak kambuh, penderita biasanya hanya mengira-ngira penyebabnya dari ingatan seminggu terakhir tanpa catatan sistematis.
+### 2.4 Ringkasan Peta Pasar 5 Kandidat Prioritas
 
-Menariknya, pasar global sudah membuktikan bahwa pengguna bersedia membayar untuk alat pelacak pemicu keluhan fisik. Migraine Buddy mematok paket berbayar MBplus sekitar USD 7.49 per bulan untuk tagihan tahunan (USD 89.99 per tahun) hingga USD 12.49 per bulan pada skema jangka pendek. Bagi pengguna muda Indonesia, tarif dalam dolar tersebut terasa mahal, antarmukanya berbahasa Inggris, dan cakupannya terbatas pada migrain. Ruang diferensiasi terbuka bagi catatan malam 30 detik berbahasa Indonesia dengan korelasi personal N-of-1 yang merangkum pemicu GERD, sakit kepala, dan jerawat sekaligus pada harga lokal.
-
-### 2.4 Penundaan Tidur Malam dan Pikiran Penuh Menjelang Tidur (#6 dan #4)
-
-Rangkaian kelelahan sepanjang siang sering ditutup oleh dua masalah yang saling mengunci pada malam hari: menunda tidur demi mencari hiburan pribadi, serta rasa cemas yang membuat pikiran sulit berhenti berputar. Studi Khou, Sahrani, dan Marella (2024) mendapati 59,5% mahasiswa Indonesia berada pada kategori *revenge bedtime procrastination* tingkat tinggi dan 39,6% lainnya pada kategori sedang ([DOI: 10.24912/provitae.v17i1.29995](https://doi.org/10.24912/provitae.v17i1.29995)). Hampir seluruh responden (93,8%) menyebut jadwal harian yang padat sebagai pemicu penundaan tidur, sementara 63,2% memilih bertahan melek demi aktivitas hiburan malam. Di lapis emosionalnya, SKI 2023 Kementerian Kesehatan RI menempatkan kelompok usia 15 hingga 24 tahun sebagai rentang dengan prevalensi depresi tertinggi sebesar 2%, melampaui rata-rata nasional 1,4%, dengan kesenjangan pengobatan (*treatment gap*) di atas 87% atau sekitar sembilan dari sepuluh penderita belum mendapat layanan memadai.
-
-Meski kedua persoalan malam hari ini sangat dekat dengan keseharian mahasiswa, posisi produk pesaing membuat jalur monetisasinya lebih menantang dibandingkan #7 maupun #3. Untuk urusan tidur (#6), alarm bawaan iOS dan Android sudah terpasang gratis di setiap ponsel meski sifatnya pasif dan mudah dimatikan sekali usap, sedangkan aplikasi relaksasi tidur global bertarif USD hanya menawarkan audio pengantar tidur tanpa protokol pengalih kebiasaan sebelum gulir media sosial dimulai. Untuk kecemasan malam (#4), ekosistem lokal sudah mengenal Riliv yang berfokus pada konseling psikolog berlisensi serta meditasi berbayar, berdampingan dengan Daylio sebagai pelacak *mood* harian gratis-berbayar yang bersifat umum. Celah produk tetap ada pada protokol transisi tidur tiga menit maupun pemandu *brain-dump* satu hingga dua menit berbahasa Indonesia, namun tingkat kesediaan membayar konsumen muda untuk layanan perilaku malam hari masih perlu dibuktikan lebih ketat di lapangan.
-
-### 2.5 Ringkasan Peta Pasar dan Posisi Kompetitif
-
-| Masalah | Bukti Lokal Kunci | Pesaing Utama & Tarif Riil | Kelemahan di Pasar Indonesia | Celah Produk |
+| Peringkat & Ide | Target Pembayar Utama | Pesaing Eksisting & Tarif Riil | Celah Kerja yang Belum Terisi | Hambatan Utama |
 | :--- | :--- | :--- | :--- | :--- |
-| #5 Nyeri Layar | 69,1% nyeri punggung bawah mahasiswa; nyeri leher terkait lama kerja komputer | Stretchly, Workrave, BreakTimer (gratis, *open-source*) | Tampilan Workrave kaku; minim panduan gerak bahasa Indonesia peka rapat | Jalur B2B2C ergonomi kampus/kantor dan kartu gerak duduk singkat |
-| #7 Kalori Lokal | Obesitas dewasa SKI 2023 naik ke 23,4% (dari 21,8%) | MyFitnessPal & FatSecret (freemium); Sirka mulai Rp1.125.000 | Data lokal MyFitnessPal minim; entri komunitas FatSecret sering keliru; Sirka mahal | Pelacak porsi visual warteg berbasis TKPI (freemium atau Rp15.000 hingga Rp39.000/bulan) |
-| #3 Pemicu Fisik | GERD ganggu konsentrasi belajar; stres berkaitan dengan dispepsia mahasiswa | Migraine Buddy MBplus (USD 7.49/bln tahunan atau USD 89.99/thn, s.d. USD 12.49/bln) | Berbahasa Inggris, mahal bagi mahasiswa, hanya khusus migrain | Log malam 30 detik bahasa Indonesia berkorelasi N-of-1 untuk GERD, sakit kepala, jerawat |
-| #6 Begadang | 59,5% mahasiswa kategori tinggi, 39,6% sedang; 93,8% jadwal padat | Alarm bawaan OS (gratis); aplikasi relaksasi tidur (USD bulanan) | Alarm OS pasif; fokus audio tidur tanpa substitusi kebiasaan layar | Protokol penutupan hari 3 menit dan aktivitas pengalih bebas layar |
-| #4 Cemas Malam | Depresi tertinggi usia 15 hingga 24 tahun (2%, nasional 1,4%); *treatment gap* > 87% | Riliv (per sesi/paket konseling); Daylio (freemium) | Riliv fokus terapi formal; Daylio terlalu umum tanpa alur cemas malam | Pemandu *brain-dump* 1 hingga 2 menit via suara atau teks sebelum tidur |
+| 1. #2 PotongIn | Vendor B2B jasa/agensi & akuntan | Mekari Klikpajak (mulai ~Rp250.000/bln), OnlinePajak (freemium) | Kotak masuk khusus *penerima* bukti potong PPh 23, OCR, dan cocokkan ke invoice | Akurasi OCR tata letak PDF Coretax/e-Bupot beragam |
+| 2. #1 PajakSiap | Konsultan pajak kecil & UMKM berbadan usaha | Mekari Klikpajak, OnlinePajak, portal DJP Coretax | Asisten pra-pelaporan multi-klien (checklist dokumen & validasi format sebelum impor) | Perubahan berkala aturan dan skema impor Coretax |
+| 3. #9 KlaimLacak | Admin casemix klinik & RS kecil | Assist.id, Trustmedis (~Rp500.000+/bln), VClaim BPJS | Checklist kelengkapan berkas pra-klaim dan pelacak umur klaim *pending* di luar ERP berat | Akses data klinis sensitif dan batas integrasi VClaim |
+| 4. #10 StokObat | Pemilik apotek mandiri & toko obat | Assist.id (modul farmasi), Trustmedis, Excel manual | Pengingat kedaluwarsa FEFO ringan tanpa biaya dan kerumitan ERP rumah sakit | Disiplin staf menginput nomor batch & tanggal kedaluwarsa saat barang datang |
+| 5. #4 HalalSiap | Pendamping halal (P3H) & UMKM pangan menengah | Portal SiHalal BPJPH & program SEHATI (gratis pemerintah) | Manajemen daftar bahan, dokumen pemasok, dan pengingat perpanjangan SJPH sebelum unggah | Kemauan membayar rendah pada usaha mikro skala rumahan |
 
-## 3. Arah Implementasi dan Pemilihan Kandidat MVP
+## 3. Arah Implementasi dan Penentuan Kandidat Utama MVP
 
-Menyandingkan skala masalah lokal dengan struktur harga pesaing mengubah urutan prioritas dari tahap seleksi literatur sebelumnya. Dua kandidat yang sempat berada di puncak kini memiliki jalur bisnis yang sangat berbeda, sementara satu kandidat lain menguat sebagai opsi *niche* yang sehat.
+Hasil audit di Bab 2 menegaskan catatan penting pada [ide-01-10-royhan.md](../phase-1-50-ide/ide-01-10-royhan.md): agar cepat dipakai oleh staf keuangan maupun operasional di Indonesia tanpa proses migrasi sistem yang berat, versi awal produk harus menyatu dengan kebiasaan kerja mereka saat ini, yakni **jalur masuk lewat WhatsApp/email** dan **keluaran langsung ke Excel**.
 
-### 3.1 Kandidat Utama Jalur B2C: Pelacak Kalori Makanan Lokal (#7)
+### 3.1 Kandidat Utama MVP: PotongIn (#2)
 
-Jika sasaran utamanya adalah produk konsumen langsung (B2C) yang punya peluang monetisasi organik di Indonesia, Masalah #7 menjadi pilihan paling rasional. Kekosongan pasar menengah antara FatSecret dan Sirka memberi ruang posisi yang jelas, sekaligus ditopang frekuensi penggunaan alami dua hingga tiga kali setiap hari saat jam makan.
+Dari kelima kandidat terpilih, **PotongIn** memiliki kombinasi paling bersih antara nilai ekonomi langsung, minimnya perang fitur melawan raksasa PJAP, dan kemudahan pembangunan prototipe. Setiap satu bukti potong PPh 23 sebesar 2% yang terselip berarti vendor jasa langsung kehilangan hak kredit pajak tahunan senilai 2% dari nilai tagihan tersebut. Pada sisi teknis, PotongIn berperan sebagai pengelola arsip dan rekonsiliasi bukti potong yang diterima vendor, sehingga tidak membutuhkan lisensi resmi PJAP DJP untuk berjalan.
 
-Agar realistis dikerjakan pada fase prototipe *vibe coding*, ruang lingkup MVP harus dibatasi secara disiplin pada kurasi 100 hingga 150 menu harian paling akrab (warteg, soto, pecel, gorengan, dan minuman manis) dengan rujukan TKPI. Kuncinya berada pada penghapusan friksi timbangan gram: pengguna cukup mengetuk satuan visual seperti centong nasi, potong lauk, sendok sayur, atau porsi mangkuk. Mengingat takaran minyak, gula, dan santan tiap pedagang kaki lima pasti berbeda, penyajian kalori sebaiknya memakai rentang realistis disertai tanda kepadatan minyak atau gula supaya pengguna tetap mendapat panduan porsi yang jujur tanpa ilusi presisi palsu.
+Alur MVP yang realistis dibangun cukup terdiri atas empat langkah: vendor atau staf keuangan meneruskan PDF bukti potong dari WhatsApp atau email masuk ke ruang kerja PotongIn; sistem membaca data inti (NPWP pemotong, nomor bukti potong, masa pajak, nominal DPP, dan PPh 23 terpotong) secara otomatis; sistem mencocokkan bukti potong tersebut dengan daftar invoice tagihan yang diunggah dari Excel sehingga langsung terlihat klien mana yang belum mengirim bukti potong; lalu pengguna dapat mengekspor rekap kredit pajak siap pakai ke Excel beserta pengingat penagihan sopan untuk klien yang menunggak bukti potong.
 
-### 3.2 Kandidat Eksekusi Tercepat dan Jalur B2B2C: Pengingat Peregangan Layar (#5)
+### 3.2 Kandidat Kedua: PajakSiap (#1)
 
-Dari sisi kecepatan bangun dan minimnya ketergantungan data eksternal, Masalah #5 tetap menjadi prototipe paling cepat diwujudkan sebagai aplikasi web desktop maupun ekstensi peramban. Aplikasi ini bebas dari risiko akurasi basis data makanan maupun sensitivitas klaim kesehatan medis.
+**PajakSiap** paling tepat diposisikan bagi konsultan pajak independen atau biro pembukuan kecil yang mengurus sepuluh hingga lima puluh klien UMKM sekaligus. Untuk menghindari perang fitur setor-lapor langsung melawan Mekari Klikpajak dan OnlinePajak, prototipe difokuskan pada satu dasbor kendali multi-klien: daftar cek dokumen bulanan per klien, validasi kelengkapan kolom faktur sebelum diimpor ke Coretax, serta pengingat tenggat via WhatsApp kepada pemilik UMKM yang sering terlambat mengirim nota.
 
-Konsekuensi dari hadirnya Stretchly dan BreakTimer secara gratis adalah penyesuaian target pembeli sejak hari pertama. Mengandalkan langganan mahasiswa perorangan berisiko macet, sehingga nilai jualnya perlu diarahkan ke skema B2B2C untuk tim perusahaan rintisan atau unit kemahasiswaan, bertumpu pada pengingat peka jadwal rapat agar presentasi tidak terpotong, kartu peregangan duduk 60 detik berbahasa Indonesia, serta ringkasan kepatuhan jeda mingguan.
+### 3.3 Pilihan Sektor Kesehatan: KlaimLacak (#9) vs StokObat (#10)
 
-### 3.3 Alternatif Niche Bernilai Tinggi: Pelacak Pemicu Keluhan Fisik (#3)
+Di klaster kesehatan, **KlaimLacak** menyasar kerugian kas terbesar bagi klinik peserta BPJS, namun implementasinya terbentur ketatnya izin integrasi VClaim apabila ingin otomatis membaca status klaim. **StokObat** jauh lebih cepat dibangun dan diuji langsung bersama apotek independen di sekitar kampus atau pemukiman, asalkan proses masuk barang barunya dibuat sepraktis memfoto faktur pembelian PBF atau memindai barcode kemasan, lalu otomatis mengurutkan jadwal jual FEFO dan mengirim peringatan H-90 sebelum obat kedaluwarsa.
 
-Masalah #3 layak dipertahankan sebagai opsi cadangan bernilai tinggi berkat kemauan membayar yang sudah terbukti oleh tarif Migraine Buddy sekaligus tingginya keluhan GERD dan dispepsia di kalangan mahasiswa. Prototipe log malam berdurasi 30 detik yang mengolah pola korelasi pribadi setelah 14 hari cukup ringan dibangun secara lokal. Batas desainnya wajib tegas: aplikasi berperan murni sebagai catatan observasi harian non-diagnosis tanpa rekomendasi obat, dengan keluaran utama berupa ringkasan satu halaman yang mudah dibawa saat berkonsultasi ke dokter.
+## 4. Rencana dan Instrumen Validasi Lapangan B2B
 
-## 4. Rencana dan Instrumen Validasi Lapangan
+Sebelum menulis kode prototipe PotongIn maupun kandidat lainnya, seluruh asumsi di Bab 3 harus dikonfirmasi langsung oleh orang yang sehari-hari memegang faktur, bukti potong, stok obat, atau berkas klaim. Saya merancang instrumen survei singkat bagi minimal 30 responden pelaku usaha/staf operasional B2B serta panduan wawancara 8 hingga 10 narasumber.
 
-Ketiga jalur di Bab 3 masih menyisakan pertanyaan kunci yang hanya bisa dijawab oleh calon pengguna: seberapa sering keluhan itu benar-benar mengganggu aktivitas mereka, solusi apa yang sedang dipakai sekarang, dan apakah mereka bersedia menguji prototipe secara rutin serta membayar fitur lanjutannya. Untuk menjawabnya sebelum penulisan kode dimulai, saya menyiapkan survei Google Form bagi minimal 50 responden serta panduan wawancara semi-terstruktur untuk 10 hingga 15 mahasiswa dan pekerja muda urban.
+### 4.1 Kuesioner Validasi B2B (12 Pertanyaan)
 
-### 4.1 Kuesioner Survei Kuantitatif (15 Pertanyaan Google Form)
+1. Peran Anda saat ini di organisasi atau usaha: Pemilik UMKM / Staf finance atau akunting vendor B2B / Konsultan pajak / Admin klinik atau apoteker / Pendamping halal (P3H).
+2. Skala usaha atau jumlah transaksi dokumen yang dikelola setiap bulan: kurang dari 20 transaksi / 20 hingga 50 transaksi / 51 hingga 150 transaksi / lebih dari 150 transaksi.
+3. Alat apa yang paling sering Anda gunakan saat ini untuk merekap dokumen administrasi atau kepatuhan tersebut? (Excel atau Google Sheets / WhatsApp dan folder email / Software akuntansi atau PJAP seperti Mekari Klikpajak atau OnlinePajak / SIM klinik atau aplikasi kasir).
+4. Khusus pelaku usaha/finance B2B: seberapa sering bukti potong PPh 23 dari klien terlambat diterima, tercecer di chat/email, atau terlewat direkap untuk kredit pajak? (Tidak pernah atau tidak memakai PPh 23 / 1 hingga 2 kali per kuartal / Hampir setiap bulan / Sering terjadi setiap siklus penagihan).
+5. Khusus wajib pajak UMKM dan konsultan pajak: kendala apa yang paling banyak menyita waktu sejak berlakunya Coretax dan aturan pajak terbaru? (Mengumpulkan data transaksi klien yang berantakan / Memvalidasi kesesuaian format sebelum unggah / Memantau tenggat banyak klien sekaligus / Masih bingung alur aplikasi resmi).
+6. Khusus admin klinik/apotek: masalah operasional mana yang paling terasa merugikan secara kas dalam enam bulan terakhir? (Klaim BPJS berstatus *pending* akibat berkas kurang atau salah kode / Obat mendekati kedaluwarsa menumpuk karena stok keluar tidak urut FEFO / Pencatatan RME lambat atau jaringan terputus / Tidak bekerja di sektor kesehatan).
+7. Khusus UMKM pangan dan pendamping halal: tahapan mana yang paling sering menghambat pengajuan sertifikat halal? (Menata matriks bahan baku dan dokumen halal pemasok / Memantau masa berlaku sertifikat bahan / Menyusun alur dokumen SJPH / Tidak bergerak di sektor pangan halal).
+8. Berapa jam kerja staf yang terbuang setiap bulan hanya untuk mengecek, menagih ulang, atau menyalin data dokumen kepatuhan dari PDF/WhatsApp ke Excel? (Kurang dari 2 jam / 2 hingga 5 jam / 6 hingga 12 jam / Lebih dari 12 jam).
+9. Pernahkah usaha Anda mengalami kerugian finansial nyata dalam satu tahun terakhir akibat masalah tersebut (misalnya kredit pajak PPh 23 hangus, denda pajak, klaim tertunda berbulan-bulan, atau obat kedaluwarsa terbuang)? (Ya, pernah dan nilainya terasa / Pernah tetapi nominal kecil / Tidak pernah / Tidak tahu pasti).
+10. Seandainya tersedia aplikasi web yang menerima PDF langsung dari WhatsApp atau email lalu otomatis merapikan rekap siap unduh ke Excel, apakah Anda bersedia mengujinya selama 14 hari menggunakan sampel data non-rahasia atau yang disamarkan? (Ya, bersedia / Perlu izin atasan terlebih dulu / Tidak bersedia).
+11. Jika alat tersebut terbukti menghemat minimal separuh waktu rekap dan menyelamatkan potensi kerugian kas bulanan, rentang biaya langganan yang paling masuk akal bagi anggaran usaha Anda adalah: Gratis saja / Rp50.000 hingga Rp99.000 per bulan / Rp100.000 hingga Rp249.000 per bulan / Rp250.000 atau lebih per bulan.
+12. Cantumkan kontak WhatsApp atau email kerja (opsional) apabila bersedia dikirimi tautan uji coba prototipe.
 
-#### Bagian A: Profil Demografi Responden
+### 4.2 Panduan Wawancara Mendalam B2B (8 hingga 10 Narasumber)
 
-1. Rentang usia saat ini: 18 hingga 21 tahun / 22 hingga 25 tahun / 26 hingga 30 tahun / di atas 30 tahun.
-2. Aktivitas utama saat ini: Mahasiswa S1 / Mahasiswa pascasarjana / Pekerja penuh waktu (*office* atau *remote*) / Pekerja lepas (*freelancer*).
-3. Rata-rata durasi menatap layar laptop atau ponsel untuk kerja dan kuliah per hari: kurang dari 4 jam / 4 hingga 6 jam / 7 hingga 9 jam / 10 jam atau lebih.
-
-#### Bagian B: Frekuensi Masalah Harian dalam 14 Hari Terakhir
-
-Pilihan skala seragam untuk nomor 4 hingga 8: Tidak pernah / 1 hingga 2 hari per minggu / 3 hingga 4 hari per minggu / 5 hingga 7 hari per minggu.
-
-4. Seberapa sering Anda merasakan tegang atau pegal di leher, bahu, atau punggung bawah akibat duduk terlalu lama di depan layar? (Mengukur Masalah #5)
-5. Seberapa sering Anda kesulitan mengetahui perkiraan kalori atau porsi gizi makanan warteg, soto, pecel, gorengan, atau jajanan kaki lima saat mencoba menjaga pola makan? (Mengukur Masalah #7)
-6. Seberapa sering Anda menunda jam tidur pada malam hari untuk bermain media sosial atau hiburan meski sebenarnya sudah merasa lelah? (Mengukur Masalah #6)
-7. Seberapa sering Anda mengalami keluhan fisik berulang seperti maag/asam lambung, sakit kepala/migrain, atau jerawat mendadak tanpa tahu pasti pemicunya? (Mengukur Masalah #3)
-8. Seberapa sering Anda merasa cemas atau *overthinking* pada malam hari sehingga sulit menenangkan pikiran sebelum tidur? (Mengukur Masalah #4)
-
-#### Bagian C: Solusi Pengganti dan Friksi Produk Saat Ini
-
-9. Dari kelima keluhan pada Bagian B, mana satu keluhan yang paling mengganggu produktivitas atau kenyamanan Anda saat ini? (Pilihan tunggal: Pegal layar / Bingung kalori makanan lokal / Begadang gulir layar / Keluhan fisik kambuhan / Overthinking malam).
-10. Cara apa yang biasa Anda lakukan sekarang untuk mengatasi keluhan pilihan nomor 9? (Kotak centang: Membiarkannya sampai hilang sendiri / Mencari panduan di TikTok atau YouTube / Memakai aplikasi kesehatan global / Mencatat di Notes atau WhatsApp pribadi / Berkonsultasi ke tenaga medis).
-11. Jika Anda pernah mengunduh aplikasi kesehatan, diet, tidur, atau jurnal lalu berhenti memakainya, apa alasan utamanya? (Kotak centang: Input data terlalu ribet dan lama / Terlalu banyak notifikasi mengganggu / Menu atau bahasanya kurang sesuai kebiasaan Indonesia / Fitur pentingnya terkunci berbayar mahal / Tidak pernah mengunduh aplikasi sejenis).
-12. Khusus untuk pencatatan makanan lokal, metode mana yang paling mungkin Anda pakai secara konsisten setiap hari? (Pilihan tunggal: Pilih cepat porsi visual seperti centong, potong, atau mangkuk / Ketik kalimat bebas misalnya "nasi uduk telur dadar tempe orek" / Foto piring makanan lalu dikoreksi singkat / Tidak tertarik mencatat makanan).
-
-#### Bagian D: Uji Coba Prototipe 7 Hari dan Kesediaan Membayar
-
-13. Jika tersedia aplikasi web gratis berbahasa Indonesia yang dirancang khusus untuk keluhan pilihan Anda pada nomor 9 (dengan waktu pakai di bawah 1 menit per sesi), apakah Anda bersedia mencobanya selama 7 hari berturut-turut dan mengisi umpan balik singkat? (Ya, bersedia / Mungkin, lihat tampilannya dulu / Tidak bersedia).
-14. Jika aplikasi tersebut benar-benar meringankan keluhan pilihan Anda dan menyediakan fitur lanjutan (seperti laporan PDF konsultasi dokter, scan foto cepat, atau analitik mingguan), berapa rentang biaya langganan bulanan yang terasa wajar? (Gratis saja / Rp10.000 hingga Rp19.000 per bulan / Rp20.000 hingga Rp39.000 per bulan / Rp40.000 atau lebih per bulan).
-15. Tuliskan alamat email atau nomor WhatsApp (opsional) bila bersedia dihubungi untuk tautan uji coba prototipe tahap awal.
-
-### 4.2 Panduan Wawancara Semi-Terstruktur (10 hingga 15 Narasumber)
-
-1. Ceritakan aktivitas harian Anda dari sore hingga menjelang tidur dalam tiga hari kerja terakhir; kapan rasa lelah fisik, pegal layar, atau keluhan makan paling terasa?
-2. Saat keluhan yang paling sering mengganggu itu muncul, tindakan apa yang terakhir kali Anda coba, dan di titik mana Anda memutuskan berhenti melakukannya?
-3. Jika pernah memakai FatSecret, MyFitnessPal, pengingat peregangan, atau aplikasi jurnal, langkah mana yang paling terasa membuang waktu?
-4. Bagaimana kebiasaan makan siang dan makan malam Anda dalam seminggu (masak sendiri, beli di warteg/kaki lima, atau pesan antar daring)?
-5. Ketika mencoba menjaga pola makan dengan hidangan lokal seperti soto atau nasi padang, seberapa penting bagi Anda mengetahui angka kalori pasti dibandingkan rentang perkiraan dan peringatan minyak/gula?
-6. Pada momen malam hari sebelum tidur, pemicu apa yang paling sering membuat Anda menunda tidur atau terus menggulir ponsel melewati pukul 23.00?
-7. Untuk keluhan fisik seperti maag, migrain, atau kulit berjerawat, seandainya aplikasi memberi ringkasan pola pemicu setelah 14 hari mencatat 30 detik per malam, faktor apa yang membuat Anda mau atau malas mengisi catatan di minggu pertama?
-8. Fitur spesifik apa yang membuat Anda rela membayar Rp15.000 hingga Rp30.000 per bulan atau merekomendasikan aplikasi tersebut ke teman satu kos maupun rekan kerja?
+1. Boleh ceritakan alur dokumen dari awal sampai selesai setiap kali Anda mengurus bukti potong PPh 23, pelaporan pajak klien, berkas klaim BPJS, atau stok obat masuk?
+2. Pada tahap mana dokumen paling sering tersangkut, hilang, atau harus ditagih berulang kali ke pihak lain?
+3. Bagaimana cara tim Anda hari ini melacak mana klien yang sudah mengirim bukti potong atau berkas mana yang belum lengkap sebelum tanggal tutup buku?
+4. Dalam satu tahun terakhir, seberapa besar kira-kira nilai kredit pajak yang gagal dikreditkan, piutang klaim yang tertahan, atau stok barang kedaluwarsa yang akhirnya dihapuskan?
+5. Jika Anda sudah memakai Mekari Klikpajak, OnlinePajak, Assist.id, atau Excel, pekerjaan manual apa yang tetap harus Anda kerjakan sendiri di luar aplikasi tersebut?
+6. Seberapa nyaman Anda bila alur awalnya hanya meneruskan berkas lewat email atau WhatsApp lalu mengunduh hasilnya sebagai file Excel, dibandingkan harus masuk ke portal baru setiap hari?
+7. Syarat keamanan dan privasi apa (seperti penghapusan file otomatis atau penyamaran data sensitif) yang wajib dipenuhi sebelum kantor Anda mau mencoba alat baru?
+8. Siapa di perusahaan atau klinik Anda yang menyetujui pembelian software operasional seharga Rp100.000 hingga Rp250.000 per bulan, dan metrik penghematan apa yang mereka minta sebagai bukti?
 
 ### 4.3 Kriteria Keputusan Lanjut atau Berhenti (*Go/No-Go*)
 
-Begitu minimal 50 tanggapan survei terkumpul, hasil pertanyaan 4 hingga 8 dan pertanyaan 13 diukur terhadap pagar keputusan yang ditetapkan pada [seleksi-royhan.md](./seleksi-royhan.md). Sebuah masalah layak masuk ke tahap pengembangan MVP apabila memenuhi dua syarat sekaligus: minimal 60% responden mengalami keluhan tersebut sedikitnya tiga hari per minggu (gabungan pilihan "3 hingga 4 hari" dan "5 hingga 7 hari") serta minimal 30% pemilih keluhan menyatakan "Ya, bersedia" mengikuti uji coba prototipe tujuh hari.
-
-Apabila Masalah #7 dan Masalah #5 sama-sama melewati ambang tersebut, penentuan final akan bertumpu pada respons kesediaan membayar pada pertanyaan 14 untuk menguji daya tarik jalur B2C, ditimbang terhadap kesiapan akses mitra kampus atau perusahaan rintisan pada jalur B2B2C.
+Sesudah minimal 30 tanggapan survei B2B dan 8 wawancara terkumpul, keputusan melanjutkan **PotongIn (#2)** sebagai MVP utama ditetapkan bila memenuhi dua syarat: minimal 50% responden pada segmen sasaran melaporkan kebocoran dokumen atau keterlambatan bukti potong minimal setiap bulan, serta minimal lima perusahaan vendor B2B atau biro konsultan pajak bersedia mengikuti uji coba prototipe selama 14 hari menggunakan sampel dokumen yang disamarkan. Apabila syarat di klaster pajak belum terpenuhi sementara klaster apotek/klinik justru melampaui ambang yang sama, fokus eksekusi akan dialihkan ke **StokObat (#10)**.
 
 ## 5. Daftar Pustaka
 
 ### Artikel Jurnal Indonesia Terverifikasi
 
-1. Samaha, R. (2022). Nyeri Punggung Bawah dan Hubungannya dengan Lama Duduk pada Mahasiswa di Masa Pandemi COVID-19. *Preventif : Jurnal Kesehatan Masyarakat*. [https://doi.org/10.22487/preventif.v13i3.291](https://doi.org/10.22487/preventif.v13i3.291)
-2. Jufri, & Indriani. (2023). Hubungan Waktu Kerja Dan Masa Kerja Dengan Risiko Keluhan Nyeri Leher (Neck Pain) Pada Pekerja Operator Komputer Di PT. Sucofindo Makassar Tahun 2022. *Jurnal Mitrasehat*. [https://doi.org/10.51171/jms.v12i2.337](https://doi.org/10.51171/jms.v12i2.337)
-3. Khou, M. A., Sahrani, R., & Marella, B. (2024). Gambaran revenge bedtime procrastination pada mahasiswa. *Provitae: Jurnal Psikologi Pendidikan*, 17(1), 39-51. [https://doi.org/10.24912/provitae.v17i1.29995](https://doi.org/10.24912/provitae.v17i1.29995)
-4. Royani, I., Syafitri, K., Hamzah, P. N., Kanang, I. L. D., & Mokhtar, S. (2024). Hubungan Gastroesophageal Reflux Disease (GERD) dengan Konsentrasi Belajar Mahasiswa Angkatan 2021. *Fakumi Medical Journal: Jurnal Mahasiswa Kedokteran*. [https://doi.org/10.33096/fmj.v4i3.410](https://doi.org/10.33096/fmj.v4i3.410)
-5. Ashari, A. N., Yuniati, Y., & Murti, I. S. (2021). Hubungan tingkat stres dengan kejadian dispepsia fungsional pada mahasiswa Fakultas Kedokteran Universitas Mulawarman. *Jurnal Kesehatan Tambusai*. [https://doi.org/10.31004/jkt.v2i2.1826](https://doi.org/10.31004/jkt.v2i2.1826)
+1. Artha Aryasa, I. P. G. C., & Sari Dewi, C. I. R. (2025). Pengaruh Sosialisasi PMK 81/2024 dan Modernisasi Coretax terhadap Kepatuhan Wajib Pajak UMKM di Tabanan. *Jurnal Proaksi*, 12(4), 694-711. [https://doi.org/10.32534/jpk.v12i4.7992](https://doi.org/10.32534/jpk.v12i4.7992)
+2. Dewi, M. R. P., Lukman, H., & Henny. (2026). Analisis hambatan dalam implementasi aplikasi Coretax terhadap kepatuhan pajak oleh wajib pajak. *Jelajah Ekonomi: Jurnal Ekonomi dan Bisnis Indonesia*, 1(4), 151-162. [https://doi.org/10.65307/je.v1i4.156](https://doi.org/10.65307/je.v1i4.156)
+3. Fitriani, N., & Muslimin. (2024). Analisis implementasi e-Bupot Unifikasi terhadap kepatuhan pajak dalam pelaksanaan pengisian dan pelaporan Pajak Penghasilan Pasal 23 di PT HD Surabaya. *AKUNTANSI 45*, 5(2), 75-85. [https://doi.org/10.30640/akuntansi45.v5i2.3339](https://doi.org/10.30640/akuntansi45.v5i2.3339)
+4. Juliansyah, R. (2025). Implementation of EMR System in Indonesian Health Facilities: Benefits and Constraints. *Journal of Indonesian Health Policy and Administration*, 10(1). [https://doi.org/10.7454/ihpa.v10i1.1140](https://doi.org/10.7454/ihpa.v10i1.1140)
+5. Kharisma Sendy, J. S., dkk. (2026). Gambaran Penyebab Klaim BPJS Rawat Inap Berstatus Pending di Rumah Sakit Ciremai Kota Cirebon Tahun 2025. *Jurnal Ekonomi Kesehatan Indonesia*, 11(1). [https://doi.org/10.7454/eki.v11i1.1185](https://doi.org/10.7454/eki.v11i1.1185)
+6. Danishara, A., & Lestari, K. (2026). Penerapan Metode FIFO dan FEFO dalam Pengelolaan Obat di Apotek: Literatur Review. *OBAT: Jurnal Riset Ilmu Farmasi dan Kesehatan*, 4(5), 103-114. [https://doi.org/10.61132/obat.v4i5.2427](https://doi.org/10.61132/obat.v4i5.2427)
+7. Gustiana, R. (2023). Efektifitas BPJPH terhadap Sertifikasi Halal Produk UMKM Indonesia. *Al-Maqrizi: Jurnal Ekonomi Syariah dan Studi Islam*, 1(1), 1-21. [https://doi.org/10.32493/amq.v1i1.31673](https://doi.org/10.32493/amq.v1i1.31673)
 
-### Laporan Nasional dan Rujukan Literatur Global
+### Rujukan Seleksi Penuh dan Regulasi Nasional
 
-1. Kementerian Kesehatan Republik Indonesia (2024). Laporan Survei Kesehatan Indonesia (SKI) 2023 (prevalensi obesitas dewasa 23,4%, depresi nasional 1,4%, kelompok usia 15 hingga 24 tahun sebesar 2%, serta *treatment gap* di atas 87%).
-2. Rujukan 23 artikel ilmiah global tervalidasi Crossref dan PubMed untuk analisis klinis dan perilaku ke-10 masalah awal tercantum lengkap pada Bagian 5 dokumen [seleksi-royhan.md](./seleksi-royhan.md).
+1. Seluruh 18 artikel ilmiah terverifikasi untuk sepuluh ide SaaS B2B tercantum lengkap pada Bab 4 dokumen [seleksi-royhan.md](./seleksi-royhan.md).
+2. Payung regulasi rujukan: PMK Nomor 81 Tahun 2024 dan sistem Coretax DJP, UU Nomor 27 Tahun 2022 tentang Pelindungan Data Pribadi, PP Nomor 42 Tahun 2024 tentang Penyelenggaraan Bidang Jaminan Produk Halal, serta Permenkes Nomor 24 Tahun 2022 tentang Rekam Medis Elektronik.
