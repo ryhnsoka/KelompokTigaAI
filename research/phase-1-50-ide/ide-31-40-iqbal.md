@@ -1,60 +1,12 @@
-```txt
-10 IDE BISNIS: FINANCE DAN HR
-==============================
+Administrasi Pribadi dan Manajemen Barang
 
-31. *Gaji dan potongan pajak*
-   - Masalah: Kesalahan hitung gaji dan pajak.
-   - Solusi: Payroll otomatis dan slip gaji digital.
-   - Pembayar: Pabrik, outsourcing, dan retail (20–500 karyawan).
-
-32. *Ganti uang dan struk karyawan*
-   - Masalah: Struk hilang dan laporan terlambat.
-   - Solusi: Foto struk, approval, dan rekap otomatis.
-   - Pembayar: Kontraktor, distributor, dan perusahaan sales lapangan.
-
-33. *Proyeksi arus kas*
-   - Masalah: Pemilik terlambat mengetahui kas menipis.
-   - Solusi: Prediksi arus kas dan peringatan saldo.
-   - Pembayar: UMKM grosir, distributor, dan bisnis musiman.
-
-34. *Anggaran lawan realisasi*
-   - Masalah: Pengeluaran divisi melebihi anggaran.
-   - Solusi: Monitoring anggaran dan approval belanja.
-   - Pembayar: Perusahaan keluarga dan manufaktur menengah.
-
-35. *Daftar aset dan penyusutan*
-   - Masalah: Aset hilang dan penyusutan tidak akurat.
-   - Solusi: Database aset dan penyusutan otomatis.
-   - Pembayar: Pabrik, rumah sakit, dan perusahaan logistik.
-
-36. *Kontrak dan tanda tangan digital*
-   - Masalah: Kontrak hilang dan masa berlaku terlewat.
-   - Solusi: Penyimpanan digital dan pengingat kontrak.
-   - Pembayar: Perusahaan outsourcing, properti, dan konsultan.
-
-37. *Komisi agen dan royalti franchise*
-   - Masalah: Perhitungan komisi manual dan tidak transparan.
-   - Solusi: Kalkulasi komisi dan laporan otomatis.
-   - Pembayar: Franchise F&B, agensi, dan perusahaan properti.
-
-## Kerja dan Tim
-
-38. *Absensi dan jadwal shift*
-   - Masalah: Jadwal bentrok dan lembur tidak tercatat.
-   - Solusi: Absensi digital dan pengaturan shift.
-   - Pembayar: Restoran, coffee shop, hotel, dan minimarket.
-
-39. *Pengajuan cuti dan izin*
-   - Masalah: Pengajuan menumpuk dan saldo cuti tidak jelas.
-   - Solusi: Pengajuan digital dan approval otomatis.
-   - Pembayar: Perusahaan dengan 50–500 karyawan.
-
-40. *Rekrutmen karyawan lapangan*
-   - Masalah: Seleksi pelamar lambat dan kandidat sering mangkir.
-   - Solusi: Screening, jadwal wawancara, dan pengingat.
-   - Pembayar: Pabrik, outsourcing, retail, dan logistik.
-
-==============================
-END OF LIST
-==============================
-```
+1. Lupa kata sandi (*password*) berbagai akun sekunder, tapi merasa aplikasi *password manager* yang ada di pasaran terlalu mahal/rumit untuk orang awam.
+2. Dokumen penting (KTP, KK, ijazah) tercecer di galeri foto HP, sehingga panik dan lama saat butuh diunggah cepat untuk pendaftaran.
+3. Sering terkena denda pajak kendaraan (STNK tahunan/5 tahunan) karena murni lupa tanggal jatuh tempo.
+24. Struk garansi barang elektronik sering hilang atau tintanya pudar saat barang rusak dan ingin diklaim ke *service center*.
+5. Berhenti berlangganan aplikasi (*free trial* atau langganan bulanan) sering terlupa, sehingga saldo terpotong otomatis tanpa disadari.
+6. Repot menagih dan menghitung uang patungan langganan layanan digital (Netflix, Spotify, Canva) dengan teman setiap bulannya.
+7. Lemari penuh tapi selalu merasa "tidak punya baju", karena tidak bisa memvisualisasikan padu padan (*mix and match*) isi lemarinya sendiri.
+8. Sering kehilangan buku, helm, atau barang lain karena lupa mencatat siapa teman yang sedang meminjamnya.
+9. Riwayat servis motor/mobil (ganti oli, kampas rem) tidak dicatat, membuat pemilik kendaraan awam sering tertipu rayuan bengkel.
+10. Sulit menyimpan dan menemukan kembali tautan, artikel, atau video edukasi yang di-*bookmark* dari berbagai platform (Instagram, TikTok, Twitter).
