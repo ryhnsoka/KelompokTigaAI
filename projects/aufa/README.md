@@ -51,8 +51,17 @@ Berikut ringkasan kelemahan kompetitor utama dan celah pasar yang diambil oleh *
 projects/aufa/
 ├── README.md               # Dokumentasi workspace, winning SaaS, dan riset kompetitor
 ├── AGENTS.md               # Aturan isolasi pengerjaan AI harness agent
-└── (prototipe aplikasi)    # Prototipe web BagiRata (akan dibangun secara bertahap)
+├── index.html              # Dashboard interaktif web (Tabel Penilaian, Riset Pasar, Demo Split Bill)
+├── Laporan_Seleksi_MVP_BagiRata_Aufa.pdf  # Dokumen laporan resmi PDF siap cetak / presentasi
+└── (prototipe aplikasi)    # Pengembangan lanjutan prototipe web BagiRata
 ```
+
+---
+
+## 📄 Berkas Laporan Resmi & Interaktif
+
+1. 📑 **Laporan PDF Siap Cetak/Kumpul**: [Laporan_Seleksi_MVP_BagiRata_Aufa.pdf](file:///D:/CODING/KelompokTigaAI/projects/aufa/Laporan_Seleksi_MVP_BagiRata_Aufa.pdf)
+2. 🌐 **Dashboard Interaktif Web & Simulator**: [index.html](file:///D:/CODING/KelompokTigaAI/projects/aufa/index.html) (Buka langsung di browser Chrome/Edge untuk melihat simulasi bagi tagihan dan generator pesan WhatsApp).
 
 ---
 
