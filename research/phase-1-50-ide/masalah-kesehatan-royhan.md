@@ -1,7 +1,13 @@
 # 10 Masalah Awal: Kesehatan, Kebugaran, dan Kesejahteraan Mental
 
-Anggota: Muhammad Royhan AFN (NIM 12010224130039)
-Kategori: Kesehatan, Kebugaran, dan Kesejahteraan Mental (Tahap 1)
+| Identitas Berkas | Keterangan |
+| :--- | :--- |
+| Penulis | Muhammad Royhan AFN (NIM 12010224130039) |
+| Mata Kuliah | Bisnis Digital (2024), Kelompok 3 |
+| Kategori | Kesehatan, Kebugaran, dan Kesejahteraan Mental (Tahap 1) |
+| Tindak Lanjut Tahap 2 | [seleksi-royhan.md](../phase-2-seleksi/seleksi-royhan.md) dan [hasil-riset-royhan.md](../phase-2-seleksi/hasil-riset-royhan.md) |
+
+## Daftar 10 Masalah Harian
 
 1. Banyak orang berniat olahraga di rumah, tetapi urung berjalan karena bingung menentukan urutan gerakan yang aman dilakukan tanpa alat berat.
 2. Kebiasaan minum air putih sering putus di tengah jalan sebab aplikasi pengingat yang tersedia terasa terlalu kaku dan cepat membosankan.
