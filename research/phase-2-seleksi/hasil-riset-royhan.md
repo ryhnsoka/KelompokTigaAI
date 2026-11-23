@@ -1,4 +1,4 @@
-# Laporan Riset Pasar, Audit Kompetitor, dan Rancangan Validasi Lapangan
+# Laporan Riset Pasar Indonesia, Audit Kompetitor, dan Rancangan Validasi Lapangan
 
 | Identitas Laporan | Keterangan |
 | :--- | :--- |
@@ -8,81 +8,77 @@
 | Tanggal | 23 November 2026 |
 | Dokumen Terkait | [masalah-kesehatan-royhan.md](../phase-1-50-ide/masalah-kesehatan-royhan.md) dan [seleksi-royhan.md](./seleksi-royhan.md) |
 
-## 1. Pendahuluan dan Ringkasan Temuan
+## 1. Pendahuluan, Cakupan Data, dan Batasan Riset
 
-Pemetaan 23 studi global pada [seleksi-royhan.md](./seleksi-royhan.md) menempatkan pengingat peregangan layar (#5), estimasi kalori makanan lokal (#7), penundaan tidur malam (#6), pelacakan pemicu keluhan fisik (#3), dan *micro-journaling* kecemasan malam (#4) sebagai lima masalah paling layak diteruskan. Pertanyaannya sekarang bergeser ke lapangan Indonesia: apakah keluhan yang kuat secara literatur klinis itu juga menyisakan ruang komersial ketika berhadapan dengan produk yang sudah dipakai mahasiswa dan pekerja muda saat ini?
+Telaah 23 artikel ilmiah global pada [seleksi-royhan.md](./seleksi-royhan.md) menyaring sepuluh keluhan harian menjadi lima kandidat terkuat: pengingat peregangan layar (#5), estimasi kalori makanan lokal (#7), penundaan jam tidur (#6), pelacakan pemicu keluhan fisik (#3), dan *micro-journaling* malam (#4). Pada tahap literatur tersebut, pengingat peregangan layar menempati skor tertinggi berkat dukungan meta-analisis yang matang dan kemudahan teknis.
 
-Hasil penelusuran data epidemiologi nasional dan audit kompetitor nyata membalik urutan eksekusi di level produk konsumen. Masalah #5 memang tetap paling matang landasan ilmiahnya dan paling ringan dikerjakan secara teknis, padahal seluruh aplikasi pengingat desktop utamanya sudah beredar gratis dan *open-source*. Di sisi lain, Masalah #7 justru memperlihatkan celah harga dan fungsi yang sangat lebar di Indonesia. Pengguna terjepit di antara aplikasi gratis dengan basis data kuliner nusantara yang berantakan dan program klinik metabolik bertarif jutaan rupiah.
+Kuat secara literatur klinis belum otomatis berarti sehat secara bisnis saat dibawa ke pasar Indonesia. Untuk menguji sisi komersialnya, saya menelusuri data epidemiologi lokal dari Laporan Survei Kesehatan Indonesia (SKI) 2023 Kementerian Kesehatan RI serta lima artikel jurnal Indonesia yang metadata DOI-nya telah diverifikasi melalui registri Crossref, lalu menyandingkannya langsung dengan fitur dan tarif produk pesaing yang beredar sekarang.
 
-## 2. Metode dan Batasan Riset
+Satu batasan tetap berlaku pada laporan ini: seluruh angka empiris berasal dari data sekunder dan audit pasar terbuka, belum dari penyebaran kuesioner ke responden langsung. Pengumpulan data primer terhadap minimal 50 mahasiswa serta pekerja muda dan wawancara mendalam bersama 10 hingga 15 narasumber menjadi langkah lapangan berikutnya memakai instrumen pada Bab 4 sebelum penulisan kode prototipe dimulai.
 
-Riset ini memadukan penelusuran data sekunder tervalidasi dengan pemetaan langsung produk pesaing yang aktif diakses pengguna Indonesia. Untuk menimbang skala masalah secara empiris, saya merujuk laporan nasional Survei Kesehatan Indonesia (SKI) 2023 dari Kementerian Kesehatan RI serta lima artikel jurnal Indonesia yang metadata DOI-nya telah diverifikasi melalui registri Crossref. Sementara itu, audit kompetitor menelaah fitur inti, model harga riil, dan keluhan struktural pengguna terhadap layanan yang sudah ada pada kelima segmen prioritas.
+## 2. Peta Masalah dan Persaingan Pasar di Indonesia
 
-Satu batasan penting tetap saya jaga secara terbuka: tahap ini belum menyajikan angka survei lapangan dari responden primer. Pengumpulan kuesioner terhadap minimal 50 mahasiswa dan pekerja muda serta wawancara mendalam bersama 10 hingga 15 narasumber dijadwalkan sebagai tahap lanjutan memakai instrumen terstruktur pada Bab 6 sebelum prototipe kode mulai dibangun.
+Kelima masalah prioritas sejatinya membentuk satu siklus keseharian yang saling berkaitan pada mahasiswa dan pekerja muda urban: duduk berjam-jam di depan laptop sejak pagi, makan praktis di warteg atau kaki lima tanpa tahu komposisinya, menghadapi keluhan lambung maupun sakit kepala yang kambuh saat tekanan kerja meningkat, lalu menebus lelah pada larut malam dengan menggulir ponsel di tengah pikiran yang belum tenang. Membaca data lokal sekaligus peta pesaingnya mengikuti alur harian ini memperlihatkan secara gamblang di mana ruang pasar benar-benar terbuka.
 
-## 3. Gambaran Empiris Lima Masalah Prioritas di Indonesia
+### 2.1 Duduk Lama di Depan Layar dan Nyeri Leher atau Punggung (#5)
 
-### 3.1 Masalah #5: Nyeri Leher dan Punggung Akibat Duduk Lama
+Aktivitas kuliah dan kerja pengetahuan membuat banyak anak muda duduk statis enam hingga sepuluh jam sehari, dan dampaknya tercatat jelas dalam studi lokal. Penelitian Samaha (2022) menemukan prevalensi nyeri punggung bawah pada mahasiswa yang berhubungan dengan lamanya waktu duduk mencapai 69,1% selama masa pembelajaran daring ([DOI: 10.22487/preventif.v13i3.291](https://doi.org/10.22487/preventif.v13i3.291)). Kondisi serupa terjadi di lingkungan kantor: studi Jufri dan Indriani (2023) pada pekerja operator komputer menunjukkan hubungan bermakna antara durasi kerja harian maupun masa kerja terhadap risiko keluhan nyeri leher ([DOI: 10.51171/jms.v12i2.337](https://doi.org/10.51171/jms.v12i2.337)).
 
-Pola belajar dan bekerja di depan laptop dalam durasi panjang memunculkan keluhan muskuloskeletal yang berulang hampir setiap hari kerja. Pada populasi mahasiswa, penelitian Samaha (2022) mencatat prevalensi nyeri punggung bawah yang berkaitan dengan lamanya waktu duduk mencapai 69,1% selama pembelajaran daring ([DOI: 10.22487/preventif.v13i3.291](https://doi.org/10.22487/preventif.v13i3.291)). Temuan serupa muncul di lingkungan kerja formal: studi Jufri dan Indriani (2023) pada operator komputer menunjukkan hubungan bermakna antara durasi kerja harian maupun masa kerja dengan risiko keluhan nyeri leher ([DOI: 10.51171/jms.v12i2.337](https://doi.org/10.51171/jms.v12i2.337)).
+Masalahnya memang nyata, tetapi begitu melihat produk yang sudah beredar, ruang jualan ke konsumen perorangan langsung menyempit. Tiga aplikasi pengingat jeda desktop yang paling dikenal, yakni Stretchly, Workrave, dan BreakTimer, seluruhnya tersedia gratis dan *open-source* untuk Windows, macOS, maupun Linux. Stretchly sudah menyediakan jeda mikro, saran gerak, dan *strict mode*; Workrave fokus pada pencegahan cedera kerja berulang meski tampilannya kaku; sedangkan BreakTimer dilengkapi deteksi aktivitas otomatis. Meminta mahasiswa atau pekerja individu berlangganan bulanan untuk pengingat jeda komputer terasa berat ketika alternatif lintas platform tersedia tanpa biaya dan tanpa iklan. Peluang komersial pada segmen ini baru masuk akal apabila posisinya bergeser ke organisasi lewat paket ergonomi B2B2C untuk kampus atau perusahaan rintisan, dilengkapi panduan peregangan duduk berbahasa Indonesia yang peka jadwal rapat.
 
-### 3.2 Masalah #7: Estimasi Kalori Makanan Lokal dan Kaki Lima
+### 2.2 Pola Makan Harian dan Estimasi Kalori Makanan Lokal (#7)
 
-Di tingkat populasi dewasa, persoalan kelebihan berat badan bergerak ke arah yang semakin mengkhawatirkan. Laporan SKI 2023 Kementerian Kesehatan RI mencatat prevalensi obesitas penduduk dewasa di atas 18 tahun mencapai 23,4%, meningkat dari catatan Riskesdas 2018 sebesar 21,8%, atau kurang lebih satu dari empat orang dewasa di Indonesia.
+Dari meja kerja, persoalan harian segera berpindah ke jam makan siang dan makan malam. Laporan SKI 2023 Kementerian Kesehatan RI mencatat prevalensi obesitas penduduk dewasa berusia di atas 18 tahun naik menjadi 23,4% dari angka Riskesdas 2018 sebesar 21,8%, yang berarti hampir satu dari empat orang dewasa di Indonesia hidup dengan obesitas. Kesadaran mengatur asupan makan ikut meningkat, padahal begitu seseorang mencoba mencatat porsi harian, ia langsung berbenturan dengan realitas kuliner lokal: menu warteg, soto, pecel, hingga gorengan kaki lima jarang memiliki label gizi maupun gramasi seragam seperti makanan kemasan.
 
-Angka tersebut berdampak langsung pada kebutuhan alat bantu pengaturan makan harian. Begitu mahasiswa kos atau pekerja muda mulai mengontrol porsi makan, mereka langsung berbenturan dengan kenyataan sehari-hari: menu warteg, warung tenda, maupun jajanan kaki lima hampir tidak pernah mengikuti gramasi seragam kemasan pabrik.
+Di titik inilah peta kompetitor memperlihatkan jurang paling lebar di antara seluruh segmen riset. Pada kutub gratis, MyFitnessPal miskin pilihan menu lokal Indonesia dan mengunci pemindai *barcode* di balik paket berbayar, sementara FatSecret Indonesia memang menggratiskan pemindai produk kemasan, namun basis data masakan tradisionalnya yang bergantung pada input komunitas (*crowdsourcing*) kerap ganda, keliru hitung makronutrisi, dan kabur takaran porsinya. Pada kutub seberang, layanan klinik metabolik lokal seperti Sirka menawarkan pendampingan dokter dan nutrisionis dengan tarif program mulai Rp1.125.000. Di antara aplikasi gratis yang datanya berantakan dan program klinis jutaan rupiah tersebut, ruang menengah pada kisaran Rp15.000 hingga Rp39.000 per bulan untuk pelacak porsi visual warteg berbasis Tabel Komposisi Pangan Indonesia (TKPI) masih nyaris kosong.
 
-### 3.3 Masalah #6: Revenge Bedtime Procrastination
+### 2.3 Keluhan Fisik Kambuhan Akibat Stres dan Pola Makan (#3)
 
-Kebiasaan menggulir ponsel pada larut malam ternyata mencerminkan fenomena psikologis yang sangat luas di kampus Indonesia. Riset Khou, Sahrani, dan Marella (2024) melaporkan 59,5% mahasiswa berada pada kategori *revenge bedtime procrastination* tingkat tinggi dan 39,6% lainnya masuk kategori sedang ([DOI: 10.24912/provitae.v17i1.29995](https://doi.org/10.24912/provitae.v17i1.29995)). Sebanyak 93,8% responden menyebut jadwal harian yang padat memicu penundaan tidur, sementara 63,2% memilih menunda jam tidur demi aktivitas hiburan. Artinya, akar persoalan pada dasarnya terletak pada kompensasi waktu santai yang hilang sepanjang siang hari.
+Tekanan jam kerja dan pola makan yang serba terburu-buru kerap berujung pada gangguan fisik berulang, terutama keluhan lambung dan sakit kepala. Riset Royani et al. (2024) pada mahasiswa mengaitkan kejadian *Gastroesophageal Reflux Disease* (GERD) secara langsung dengan menurunnya konsentrasi belajar ([DOI: 10.33096/fmj.v4i3.410](https://doi.org/10.33096/fmj.v4i3.410)), sejalan dengan temuan Ashari, Yuniati, dan Murti (2021) yang membuktikan keterkaitan tingkat stres akademik dengan kejadian dispepsia fungsional pada mahasiswa ([DOI: 10.31004/jkt.v2i2.1826](https://doi.org/10.31004/jkt.v2i2.1826)). Ketika maag, migrain, atau jerawat mendadak kambuh, penderita biasanya hanya mengira-ngira penyebabnya dari ingatan seminggu terakhir tanpa catatan sistematis.
 
-### 3.4 Masalah #3: Pelacakan Pemicu Keluhan Fisik Harian
+Menariknya, pasar global sudah membuktikan bahwa pengguna bersedia membayar untuk alat pelacak pemicu keluhan fisik. Migraine Buddy mematok paket berbayar MBplus sekitar USD 7.49 per bulan untuk tagihan tahunan (USD 89.99 per tahun) hingga USD 12.49 per bulan pada skema jangka pendek. Bagi pengguna muda Indonesia, tarif dalam dolar tersebut terasa mahal, antarmukanya berbahasa Inggris, dan cakupannya terbatas pada migrain. Ruang diferensiasi terbuka bagi catatan malam 30 detik berbahasa Indonesia dengan korelasi personal N-of-1 yang merangkum pemicu GERD, sakit kepala, dan jerawat sekaligus pada harga lokal.
 
-Gangguan saluran cerna atas menjadi keluhan yang kerap mengganggu ritme kuliah dan kerja mahasiswa. Studi Royani et al. (2024) mengaitkan kejadian *Gastroesophageal Reflux Disease* (GERD) dengan penurunan konsentrasi belajar mahasiswa ([DOI: 10.33096/fmj.v4i3.410](https://doi.org/10.33096/fmj.v4i3.410)). Di jalur yang berdekatan, Ashari, Yuniati, dan Murti (2021) membuktikan keterkaitan antara tingkat stres akademik dan kejadian dispepsia fungsional pada mahasiswa ([DOI: 10.31004/jkt.v2i2.1826](https://doi.org/10.31004/jkt.v2i2.1826)). Ketika keluhan seperti maag, migrain, atau jerawat kambuh berulang, penderita umumnya hanya menebak pemicunya tanpa catatan harian yang rapi.
+### 2.4 Penundaan Tidur Malam dan Pikiran Penuh Menjelang Tidur (#6 dan #4)
 
-### 3.5 Masalah #4: Kecemasan dan Overthinking Malam Hari
+Rangkaian kelelahan sepanjang siang sering ditutup oleh dua masalah yang saling mengunci pada malam hari: menunda tidur demi mencari hiburan pribadi, serta rasa cemas yang membuat pikiran sulit berhenti berputar. Studi Khou, Sahrani, dan Marella (2024) mendapati 59,5% mahasiswa Indonesia berada pada kategori *revenge bedtime procrastination* tingkat tinggi dan 39,6% lainnya pada kategori sedang ([DOI: 10.24912/provitae.v17i1.29995](https://doi.org/10.24912/provitae.v17i1.29995)). Hampir seluruh responden (93,8%) menyebut jadwal harian yang padat sebagai pemicu penundaan tidur, sementara 63,2% memilih bertahan melek demi aktivitas hiburan malam. Di lapis emosionalnya, SKI 2023 Kementerian Kesehatan RI menempatkan kelompok usia 15 hingga 24 tahun sebagai rentang dengan prevalensi depresi tertinggi sebesar 2%, melampaui rata-rata nasional 1,4%, dengan kesenjangan pengobatan (*treatment gap*) di atas 87% atau sekitar sembilan dari sepuluh penderita belum mendapat layanan memadai.
 
-Pada aspek kesehatan jiwa, SKI 2023 Kementerian Kesehatan RI menempatkan kelompok usia 15 hingga 24 tahun sebagai rentang dengan prevalensi depresi tertinggi sebesar 2%, melampaui angka nasional sebesar 1,4%. Persoalan lebih serius terlihat pada akses layanan: kesenjangan pengobatan (*treatment gap*) di Indonesia tercatat masih di atas 87%, sehingga sekitar sembilan dari sepuluh penduduk dengan keluhan tersebut belum mendapatkan penanganan memadai. Ruang ini membutuhkan sarana regulasi emosi awal yang ringan, privat, dan mudah dijangkau sebelum seseorang siap mengakses psikolog.
+Meski kedua persoalan malam hari ini sangat dekat dengan keseharian mahasiswa, posisi produk pesaing membuat jalur monetisasinya lebih menantang dibandingkan #7 maupun #3. Untuk urusan tidur (#6), alarm bawaan iOS dan Android sudah terpasang gratis di setiap ponsel meski sifatnya pasif dan mudah dimatikan sekali usap, sedangkan aplikasi relaksasi tidur global bertarif USD hanya menawarkan audio pengantar tidur tanpa protokol pengalih kebiasaan sebelum gulir media sosial dimulai. Untuk kecemasan malam (#4), ekosistem lokal sudah mengenal Riliv yang berfokus pada konseling psikolog berlisensi serta meditasi berbayar, berdampingan dengan Daylio sebagai pelacak *mood* harian gratis-berbayar yang bersifat umum. Celah produk tetap ada pada protokol transisi tidur tiga menit maupun pemandu *brain-dump* satu hingga dua menit berbahasa Indonesia, namun tingkat kesediaan membayar konsumen muda untuk layanan perilaku malam hari masih perlu dibuktikan lebih ketat di lapangan.
 
-## 4. Audit Kompetitor di Pasar Indonesia
+### 2.5 Ringkasan Peta Pasar dan Posisi Kompetitif
 
-| Masalah | Kompetitor Utama | Model Harga Riil | Kekuatan Utama | Kelemahan di Pasar Indonesia | Celah Diferensiasi |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| #5 Pengingat Peregangan Layar | Stretchly, Workrave, BreakTimer | Gratis dan *open-source* | Stabil lintas desktop (Windows, macOS, Linux); dilengkapi *strict mode* dan deteksi aktivitas | Antarmuka Workrave terkesan kaku; minim panduan peregangan visual bahasa Indonesia yang peka jadwal rapat | Jalur B2B2C ergonomi kampus/kantor dengan panduan gerak duduk singkat berbahasa Indonesia |
-| #7 Estimasi Kalori Makanan Lokal | MyFitnessPal, FatSecret Indonesia, Sirka | MyFitnessPal dan FatSecret freemium (*barcode* FatSecret gratis); Sirka mulai Rp1.125.000 | FatSecret memiliki pemindai kemasan lokal gratis; Sirka menyediakan pendampingan dokter dan nutrisionis | MyFitnessPal minim menu lokal; data *crowdsourced* FatSecret sering ganda/keliru; tarif Sirka jutaan rupiah | Pelacak porsi visual warteg dan kaki lima berbasis TKPI pada segmen freemium atau Rp15.000 hingga Rp39.000 per bulan |
-| #6 Penghenti *Bedtime Procrastination* | Alarm tidur bawaan iOS/Android, aplikasi relaksasi tidur global | Gratis (bawaan OS) hingga langganan bulanan dalam USD | Terpasang langsung di sistem operasi ponsel tanpa instalasi baru | Alarm bawaan bersifat pasif dan mudah dimatikan sekali usap; fokus ke audio tidur pasif tanpa pengalihan kebiasaan | Protokol transisi tiga menit dan aktivitas pengalih bebas layar sebelum jam gulir media sosial dimulai |
-| #3 Pelacak Pemicu Keluhan N-of-1 | Migraine Buddy | Freemium; paket MBplus USD 7.49 per bulan (USD 89.99 per tahun) hingga USD 12.49 per bulan | Analisis pemicu migrain dan faktor cuaca yang sangat terperinci | Berbahasa Inggris, mahal untuk daya beli mahasiswa Indonesia, dan terbatas pada migrain | Log 30 detik berbahasa Indonesia dengan korelasi N-of-1 untuk GERD/dispepsia, sakit kepala, dan jerawat sekaligus |
-| #4 *Micro-Journaling* Malam | Riliv, Daylio | Riliv berbayar per sesi konseling atau paket; Daylio freemium | Riliv terhubung ke psikolog lokal berlisensi; Daylio ringan untuk melacak *mood* | Riliv berfokus pada konseling dan meditasi; Daylio terlalu umum tanpa alur khusus *brain-dump* cemas malam | Pemandu *brain-dump* satu hingga dua menit via suara atau teks untuk mengurai *overthinking* sebelum tidur |
+| Masalah | Bukti Lokal Kunci | Pesaing Utama & Tarif Riil | Kelemahan di Pasar Indonesia | Celah Produk |
+| :--- | :--- | :--- | :--- | :--- |
+| #5 Nyeri Layar | 69,1% nyeri punggung bawah mahasiswa; nyeri leher terkait lama kerja komputer | Stretchly, Workrave, BreakTimer (gratis, *open-source*) | Tampilan Workrave kaku; minim panduan gerak bahasa Indonesia peka rapat | Jalur B2B2C ergonomi kampus/kantor dan kartu gerak duduk singkat |
+| #7 Kalori Lokal | Obesitas dewasa SKI 2023 naik ke 23,4% (dari 21,8%) | MyFitnessPal & FatSecret (freemium); Sirka mulai Rp1.125.000 | Data lokal MyFitnessPal minim; entri komunitas FatSecret sering keliru; Sirka mahal | Pelacak porsi visual warteg berbasis TKPI (freemium atau Rp15.000 hingga Rp39.000/bulan) |
+| #3 Pemicu Fisik | GERD ganggu konsentrasi belajar; stres berkaitan dengan dispepsia mahasiswa | Migraine Buddy MBplus (USD 7.49/bln tahunan atau USD 89.99/thn, s.d. USD 12.49/bln) | Berbahasa Inggris, mahal bagi mahasiswa, hanya khusus migrain | Log malam 30 detik bahasa Indonesia berkorelasi N-of-1 untuk GERD, sakit kepala, jerawat |
+| #6 Begadang | 59,5% mahasiswa kategori tinggi, 39,6% sedang; 93,8% jadwal padat | Alarm bawaan OS (gratis); aplikasi relaksasi tidur (USD bulanan) | Alarm OS pasif; fokus audio tidur tanpa substitusi kebiasaan layar | Protokol penutupan hari 3 menit dan aktivitas pengalih bebas layar |
+| #4 Cemas Malam | Depresi tertinggi usia 15 hingga 24 tahun (2%, nasional 1,4%); *treatment gap* > 87% | Riliv (per sesi/paket konseling); Daylio (freemium) | Riliv fokus terapi formal; Daylio terlalu umum tanpa alur cemas malam | Pemandu *brain-dump* 1 hingga 2 menit via suara atau teks sebelum tidur |
 
-Membandingkan kelima baris di atas memperlihatkan kontras struktural yang menentukan nasib monetisasi. Pada Masalah #5, kehadiran Stretchly, Workrave, dan BreakTimer secara gratis mematok batas atas harga di angka nol bagi pengguna perorangan. Meminta mahasiswa membayar langganan bulanan untuk pengingat jeda komputer terasa berat ketika alternatif lintas platform sudah tersedia tanpa biaya dan tanpa iklan. Pintu komersial pada segmen ini baru terbuka apabila sasaran pembelinya bergeser ke organisasi, seperti program kesehatan kerja perusahaan rintisan atau unit layanan mahasiswa.
+## 3. Arah Implementasi dan Pemilihan Kandidat MVP
 
-Situasi berlawanan justru muncul pada Masalah #7 dan #3. Di sektor pencatat kalori, konsumen Indonesia terbelah di antara aplikasi gratis dengan basis data *crowdsourcing* yang tidak konsisten pada masakan rumahan (FatSecret Indonesia) maupun aplikasi barat yang asing dengan kuliner lokal (MyFitnessPal), melawan program pendampingan klinis seharga jutaan rupiah (Sirka mulai Rp1.125.000). Rentang harga menengah Rp15.000 hingga Rp39.000 per bulan dengan input porsi visual warteg masih terbuka lebar. Adapun pada Masalah #3, patokan tarif Migraine Buddy hingga USD 89.99 per tahun menjadi bukti pasar bahwa penderita keluhan fisik berulang memang bersedia membayar alat pelacak pemicu yang relevan.
+Menyandingkan skala masalah lokal dengan struktur harga pesaing mengubah urutan prioritas dari tahap seleksi literatur sebelumnya. Dua kandidat yang sempat berada di puncak kini memiliki jalur bisnis yang sangat berbeda, sementara satu kandidat lain menguat sebagai opsi *niche* yang sehat.
 
-## 5. Evaluasi Ulang dan Rekomendasi Kandidat MVP
+### 3.1 Kandidat Utama Jalur B2C: Pelacak Kalori Makanan Lokal (#7)
 
-### 5.1 Jalur B2C Konsumer: Estimasi Kalori Makanan Lokal dan Kaki Lima (#7)
+Jika sasaran utamanya adalah produk konsumen langsung (B2C) yang punya peluang monetisasi organik di Indonesia, Masalah #7 menjadi pilihan paling rasional. Kekosongan pasar menengah antara FatSecret dan Sirka memberi ruang posisi yang jelas, sekaligus ditopang frekuensi penggunaan alami dua hingga tiga kali setiap hari saat jam makan.
 
-Kenaikan prevalensi obesitas dewasa SKI 2023 menjadi 23,4% berpadu langsung dengan kekosongan produk di segmen menengah antara FatSecret dan Sirka, menjadikan Masalah #7 kandidat terkuat untuk produk konsumen langsung. Pencatatan makan berlangsung dua hingga tiga kali setiap hari, sehingga peluang membangun kebiasaan dan retensi mingguan jauh lebih tinggi dibanding pelacak keluhan yang sifatnya musiman.
+Agar realistis dikerjakan pada fase prototipe *vibe coding*, ruang lingkup MVP harus dibatasi secara disiplin pada kurasi 100 hingga 150 menu harian paling akrab (warteg, soto, pecel, gorengan, dan minuman manis) dengan rujukan TKPI. Kuncinya berada pada penghapusan friksi timbangan gram: pengguna cukup mengetuk satuan visual seperti centong nasi, potong lauk, sendok sayur, atau porsi mangkuk. Mengingat takaran minyak, gula, dan santan tiap pedagang kaki lima pasti berbeda, penyajian kalori sebaiknya memakai rentang realistis disertai tanda kepadatan minyak atau gula supaya pengguna tetap mendapat panduan porsi yang jujur tanpa ilusi presisi palsu.
 
-Pada tahap prototipe *vibe coding*, ruang lingkup MVP perlu dijaga agar tetap ramping: kurasi 100 hingga 150 hidangan harian Indonesia (warteg, soto, pecel, gorengan, serta minuman manis) mengacu pada Tabel Komposisi Pangan Indonesia (TKPI). Input tidak perlu memaksa pengguna menimbang gramasi, cukup memakai pemilih porsi visual seperti centong nasi, potong lauk, sendok sayur, atau mangkuk. Karena takaran minyak, santan, dan gula tiap warung pasti bervariasi, aplikasi sebaiknya menampilkan estimasi kalori dalam bentuk rentang realistis beserta indikator kepadatan minyak agar pengguna tetap mendapat acuan kendali porsi tanpa merasa tertipu angka tunggal yang semu.
+### 3.2 Kandidat Eksekusi Tercepat dan Jalur B2B2C: Pengingat Peregangan Layar (#5)
 
-### 5.2 Jalur B2B2C dan Eksekusi Tercepat: Pengingat Peregangan Layar (#5)
+Dari sisi kecepatan bangun dan minimnya ketergantungan data eksternal, Masalah #5 tetap menjadi prototipe paling cepat diwujudkan sebagai aplikasi web desktop maupun ekstensi peramban. Aplikasi ini bebas dari risiko akurasi basis data makanan maupun sensitivitas klaim kesehatan medis.
 
-Dilihat dari kesiapan teknis dan kekuatan bukti klinis, Masalah #5 tetap menjadi kandidat tercepat untuk diwujudkan menjadi produk kerja nyata. Prevalensi nyeri punggung bawah mahasiswa sebesar 69,1% membuktikan masalahnya luas, sementara prototipe aplikasi web desktop atau ekstensi peramban tidak bergantung pada basis data pangan maupun klaim medis.
+Konsekuensi dari hadirnya Stretchly dan BreakTimer secara gratis adalah penyesuaian target pembeli sejak hari pertama. Mengandalkan langganan mahasiswa perorangan berisiko macet, sehingga nilai jualnya perlu diarahkan ke skema B2B2C untuk tim perusahaan rintisan atau unit kemahasiswaan, bertumpu pada pengingat peka jadwal rapat agar presentasi tidak terpotong, kartu peregangan duduk 60 detik berbahasa Indonesia, serta ringkasan kepatuhan jeda mingguan.
 
-Implikasi dari audit kompetitor menuntut perubahan posisi pasar sejak awal. Bersaing langsung dengan Stretchly dan BreakTimer untuk pengguna individu gratis hampir pasti buntu secara pendapatan. Karena itu, bila Masalah #5 dipilih untuk dieksekusi, prototipe harus diarahkan ke ruang kerja mahasiswa tingkat akhir dan tim perusahaan rintisan dengan keunggulan spesifik: pengingat peka jadwal rapat agar tidak memotong presentasi, kartu peregangan duduk 60 detik berbahasa Indonesia, serta dasbor ringkas untuk skema B2B2C.
+### 3.3 Alternatif Niche Bernilai Tinggi: Pelacak Pemicu Keluhan Fisik (#3)
 
-### 5.3 Alternatif Niche Bernilai Tinggi: Pelacak Pemicu Keluhan Fisik N-of-1 (#3)
+Masalah #3 layak dipertahankan sebagai opsi cadangan bernilai tinggi berkat kemauan membayar yang sudah terbukti oleh tarif Migraine Buddy sekaligus tingginya keluhan GERD dan dispepsia di kalangan mahasiswa. Prototipe log malam berdurasi 30 detik yang mengolah pola korelasi pribadi setelah 14 hari cukup ringan dibangun secara lokal. Batas desainnya wajib tegas: aplikasi berperan murni sebagai catatan observasi harian non-diagnosis tanpa rekomendasi obat, dengan keluaran utama berupa ringkasan satu halaman yang mudah dibawa saat berkonsultasi ke dokter.
 
-Kombinasi tingginya keluhan GERD dan dispepsia mahasiswa dengan tarif langganan Migraine Buddy di kisaran USD 89.99 per tahun menandakan celah *niche* yang sehat bagi Masalah #3. Penderita keluhan kambuhan memiliki motivasi paling konkret untuk membayar karena rasa sakit fisiknya langsung mengganggu kuliah dan pekerjaan.
+## 4. Rencana dan Instrumen Validasi Lapangan
 
-Prototipe log malam berdurasi 30 detik yang menghasilkan grafik korelasi pribadi setelah 14 hari sangat realistis dibangun secara lokal. Kendati begitu, desain produknya wajib menarik batas tegas sebagai alat catatan observasi mandiri tanpa fitur diagnosis medis atau rekomendasi obat, dengan fokus utama menghasilkan ringkasan satu halaman yang siap dibawa saat berkonsultasi ke dokter.
+Ketiga jalur di Bab 3 masih menyisakan pertanyaan kunci yang hanya bisa dijawab oleh calon pengguna: seberapa sering keluhan itu benar-benar mengganggu aktivitas mereka, solusi apa yang sedang dipakai sekarang, dan apakah mereka bersedia menguji prototipe secara rutin serta membayar fitur lanjutannya. Untuk menjawabnya sebelum penulisan kode dimulai, saya menyiapkan survei Google Form bagi minimal 50 responden serta panduan wawancara semi-terstruktur untuk 10 hingga 15 mahasiswa dan pekerja muda urban.
 
-## 6. Rencana dan Instrumen Validasi Lapangan
-
-Sebelum masuk ke penulisan kode aplikasi, saya merencanakan pengumpulan data primer melalui dua instrumen di bawah ini terhadap minimal 50 responden survei Google Form dan 10 hingga 15 narasumber wawancara di kalangan mahasiswa serta pekerja muda urban Indonesia.
-
-### 6.1 Kuesioner Survei Kuantitatif (15 Pertanyaan Google Form)
+### 4.1 Kuesioner Survei Kuantitatif (15 Pertanyaan Google Form)
 
 #### Bagian A: Profil Demografi Responden
 
@@ -113,7 +109,7 @@ Pilihan skala seragam untuk nomor 4 hingga 8: Tidak pernah / 1 hingga 2 hari per
 14. Jika aplikasi tersebut benar-benar meringankan keluhan pilihan Anda dan menyediakan fitur lanjutan (seperti laporan PDF konsultasi dokter, scan foto cepat, atau analitik mingguan), berapa rentang biaya langganan bulanan yang terasa wajar? (Gratis saja / Rp10.000 hingga Rp19.000 per bulan / Rp20.000 hingga Rp39.000 per bulan / Rp40.000 atau lebih per bulan).
 15. Tuliskan alamat email atau nomor WhatsApp (opsional) bila bersedia dihubungi untuk tautan uji coba prototipe tahap awal.
 
-### 6.2 Panduan Wawancara Semi-Terstruktur (10 hingga 15 Narasumber)
+### 4.2 Panduan Wawancara Semi-Terstruktur (10 hingga 15 Narasumber)
 
 1. Ceritakan aktivitas harian Anda dari sore hingga menjelang tidur dalam tiga hari kerja terakhir; kapan rasa lelah fisik, pegal layar, atau keluhan makan paling terasa?
 2. Saat keluhan yang paling sering mengganggu itu muncul, tindakan apa yang terakhir kali Anda coba, dan di titik mana Anda memutuskan berhenti melakukannya?
@@ -124,13 +120,13 @@ Pilihan skala seragam untuk nomor 4 hingga 8: Tidak pernah / 1 hingga 2 hari per
 7. Untuk keluhan fisik seperti maag, migrain, atau kulit berjerawat, seandainya aplikasi memberi ringkasan pola pemicu setelah 14 hari mencatat 30 detik per malam, faktor apa yang membuat Anda mau atau malas mengisi catatan di minggu pertama?
 8. Fitur spesifik apa yang membuat Anda rela membayar Rp15.000 hingga Rp30.000 per bulan atau merekomendasikan aplikasi tersebut ke teman satu kos maupun rekan kerja?
 
-### 6.3 Kriteria Keputusan Lanjut atau Berhenti (*Go/No-Go*)
+### 4.3 Kriteria Keputusan Lanjut atau Berhenti (*Go/No-Go*)
 
-Setelah minimal 50 tanggapan survei terkumpul, data pertanyaan 4 hingga 8 dan pertanyaan 13 akan dievaluasi mengacu pada pagar keputusan dari [seleksi-royhan.md](./seleksi-royhan.md). Suatu masalah dinyatakan layak masuk tahap pengembangan MVP apabila memenuhi dua ambang batas sekaligus: minimal 60% responden mengalami keluhan tersebut sedikitnya tiga hari dalam seminggu (gabungan pilihan "3 hingga 4 hari" dan "5 hingga 7 hari") serta minimal 30% pemilih keluhan menyatakan "Ya, bersedia" mengikuti uji coba prototipe selama tujuh hari.
+Begitu minimal 50 tanggapan survei terkumpul, hasil pertanyaan 4 hingga 8 dan pertanyaan 13 diukur terhadap pagar keputusan yang ditetapkan pada [seleksi-royhan.md](./seleksi-royhan.md). Sebuah masalah layak masuk ke tahap pengembangan MVP apabila memenuhi dua syarat sekaligus: minimal 60% responden mengalami keluhan tersebut sedikitnya tiga hari per minggu (gabungan pilihan "3 hingga 4 hari" dan "5 hingga 7 hari") serta minimal 30% pemilih keluhan menyatakan "Ya, bersedia" mengikuti uji coba prototipe tujuh hari.
 
-Apabila Masalah #7 dan Masalah #5 sama-sama melewati ambang tersebut, keputusan final ditentukan oleh jawaban pertanyaan 14 (*willingness to pay*) untuk menguji kelayakan jalur B2C melawan kesiapan akses mitra kampus atau perusahaan rintisan pada jalur B2B2C.
+Apabila Masalah #7 dan Masalah #5 sama-sama melewati ambang tersebut, penentuan final akan bertumpu pada respons kesediaan membayar pada pertanyaan 14 untuk menguji daya tarik jalur B2C, ditimbang terhadap kesiapan akses mitra kampus atau perusahaan rintisan pada jalur B2B2C.
 
-## 7. Daftar Pustaka
+## 5. Daftar Pustaka
 
 ### Artikel Jurnal Indonesia Terverifikasi
 
