@@ -13,7 +13,7 @@ Repositori kolaboratif untuk eksplorasi ide bisnis, seleksi model bisnis *sustai
 | 2 | **Malvin Manuel Wibowo** | 12010224120008 | [`projects/malvin/`](projects/malvin/) | Campus Life & Student Budgeting |
 | 3 | **Muhammad Zaky Iqbal Habibi** | 12010224140064 | [`projects/iqbal/`](projects/iqbal/) | RapiKan (Personal Administration) |
 | 4 | **Adiyatma Pratama** | 12010224140059 | [`projects/tama/`](projects/tama/) | Smart Grocery & Household Management |
-| 5 | **Aufa Nur Falah** | 12010224130027 | [`projects/aufa/`](projects/aufa/) | Social Events & Place Decider |
+| 5 | **Aufa Nur Falah** | 12010224130027 | [`projects/aufa/`](projects/aufa/) | BagiRata (AI Split-Bill & Receipt Scanner) |
 
 ---
 
