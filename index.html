@@ -28,9 +28,9 @@
 html,body{margin:0}
 
 /* ===== SKALA UKURAN TEKS ===== */
-body.fs-sm, .app.fs-sm{--scale:0.88;font-size:12.5px}
+body.fs-sm, .app.fs-sm{--scale:0.78;font-size:11px}
 body.fs-md, .app.fs-md{--scale:1;font-size:14px}
-body.fs-lg, .app.fs-lg{--scale:1.12;font-size:15.5px}
+body.fs-lg, .app.fs-lg{--scale:1.26;font-size:17.5px}
 
 /* ===== TEMA LATAR BELAKANG ===== */
 body.bg-paper{background:linear-gradient(180deg,#a9d3ff 0%,#dbe9ff 45%,#ffd3e5 100%) fixed;min-height:100dvh}
@@ -88,14 +88,14 @@ input,textarea,select{font-family:inherit}
    linear-gradient(180deg,#6fb3f2 0%,#a9d3ff 48%,#d9f0d0 62%,#e9c8f0 80%,#c7e8b8 100%)}
 .login-card{width:100%;max-width:380px;background:#fffdf4;border:2px solid var(--ink);border-radius:22px;padding:22px 20px 20px;margin-top:24px;box-shadow:6px 6px 0 var(--ink);position:relative;z-index:2}
 .login-card .orb{margin:0 0 10px}
-.login-card h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:32px;margin:0 0 2px;line-height:1.05}
-.login-card p{margin:0 0 8px;font-size:12.5px;color:#555}
+.login-card h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:calc(32px * var(--scale,1));margin:0 0 2px;line-height:1.05}
+.login-card p{margin:0 0 8px;font-size:calc(12.5px * var(--scale,1));color:#555}
 .float-f{position:absolute;width:62px;height:46px;border:1.5px solid var(--ink);border-radius:6px;background:var(--c);z-index:1;box-shadow:3px 3px 0 var(--ink);animation:floatBob 4s ease-in-out infinite}
 .float-f:nth-child(2n){animation-duration:5s;animation-delay:-1.2s}
 .float-f:nth-child(3n){animation-duration:4.5s;animation-delay:-2.4s}
 @keyframes floatBob{0%,100%{transform:rotate(var(--r,0deg)) translateY(0)}50%{transform:rotate(var(--r,0deg)) translateY(-12px)}}
 .float-f::before{content:"";position:absolute;left:-1.5px;top:-9px;width:26px;height:10px;background:var(--c);border:1.5px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0}
-.lockt{font-family:var(--serif);font-style:italic;font-size:30px;margin:28px 0 8px;text-align:center}
+.lockt{font-family:var(--serif);font-style:italic;font-size:calc(30px * var(--scale,1));margin:28px 0 8px;text-align:center}
 .dots{display:flex;gap:14px;justify-content:center}
 .dots i{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--ink);background:#fff}
 .dots i.on{background:var(--ink)}
@@ -104,16 +104,16 @@ input,textarea,select{font-family:inherit}
 .pad2 button:active{transform:translate(3px,3px);box-shadow:none}
 
 /* ===== FORM ===== */
-label.lb{display:block;font-size:11px;font-weight:700;color:#444;margin:13px 0 5px;letter-spacing:.3px;text-transform:uppercase}
-.in{width:100%;background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:12px 14px;font-size:14px;outline:none;color:var(--ink);transition:box-shadow .12s}
+label.lb{display:block;font-size:calc(11px * var(--scale,1));font-weight:700;color:#444;margin:13px 0 5px;letter-spacing:.3px;text-transform:uppercase}
+.in{width:100%;background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:calc(11px * var(--scale,1)) calc(13px * var(--scale,1));font-size:calc(14px * var(--scale,1));outline:none;color:var(--ink);transition:box-shadow .12s}
 .in:focus{box-shadow:3px 3px 0 var(--pink)}
 .in::placeholder{color:#a8a8a8}
 textarea.in{resize:vertical;min-height:70px}
-.btn{width:100%;margin-top:18px;background:var(--pink);color:var(--ink);border:1.5px solid var(--ink);border-radius:14px;padding:13px 16px;font-size:14px;font-weight:800;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
+.btn{width:100%;margin-top:18px;background:var(--pink);color:var(--ink);border:1.5px solid var(--ink);border-radius:14px;padding:calc(13px * var(--scale,1)) calc(16px * var(--scale,1));font-size:calc(14.5px * var(--scale,1));font-weight:800;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s}
 .btn:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
-.btn.neutral{background:#fff}
+.btn.neutral{background:#fff;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);color:var(--ink)}
 .btn.red{background:#ff6b6b;color:#fff}
-.btn.mini{width:auto;margin:0;padding:8px 16px;font-size:12px;border-radius:10px;box-shadow:2px 2px 0 var(--ink)}
+.btn.mini{width:auto;margin:0;padding:calc(7px * var(--scale,1)) calc(14px * var(--scale,1));font-size:calc(12px * var(--scale,1));border-radius:10px;box-shadow:2px 2px 0 var(--ink)}
 .plus{display:block;margin:12px auto 0;width:42px;height:42px;border-radius:50%;background:var(--ink);color:#fff;font-size:26px;border:0;line-height:1;padding:0 0 3px;box-shadow:3px 3px 0 var(--pink)}
 .plus:active{transform:scale(.93)}
 
@@ -158,8 +158,8 @@ textarea.in{resize:vertical;min-height:70px}
 
 /* ===== JUDUL SEKSI ===== */
 .sec{display:flex;align-items:center;justify-content:space-between;padding:24px 22px 11px;position:relative;gap:8px}
-.sec h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:29px;margin:0;line-height:1}
-.linkb{border:0;background:none;font-size:12px;font-weight:700;color:#3f7bf0;text-decoration:underline;padding:4px}
+.sec h3{font-family:var(--serif);font-style:italic;font-weight:400;font-size:calc(29px * var(--scale,1));margin:0;line-height:1}
+.linkb{border:0;background:none;font-size:calc(12px * var(--scale,1));font-weight:700;color:#3f7bf0;text-decoration:underline;padding:4px}
 
 /* ===== FOLDER ===== */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:0 22px}
@@ -184,25 +184,25 @@ textarea.in{resize:vertical;min-height:70px}
 /* ===== PANEL COUNTDOWN ===== */
 .cd{margin:0 22px;background:#ffd1dc;border:1.5px solid var(--ink);border-radius:8px;box-shadow:4px 4px 0 var(--ink);overflow:hidden}
 .cd .hd{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1.5px solid #ff6b6b}
-.cd h4{margin:0;color:#ff3b30;font-weight:900;font-size:21px;letter-spacing:-.3px}
+.cd h4{margin:0;color:#ff3b30;font-weight:900;font-size:calc(21px * var(--scale,1));letter-spacing:-.3px}
 .cd .star{font-size:22px;color:#8d8d8d;line-height:1}
 .cd .row{padding:11px 16px 0}
-.cd .rt{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#ff3b30;font-weight:600;font-size:14.5px}
+.cd .rt{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#ff3b30;font-weight:600;font-size:calc(14.5px * var(--scale,1))}
 .cd .rt span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cd .dt{margin-top:6px;border:1.5px solid #ff3b30;border-radius:6px;font-size:10px;color:#ff3b30;padding:7px 8px;background:rgba(255,255,255,.25)}
 .cd .padb{height:15px}
-.cd .none{padding:22px 16px;text-align:center;color:#c25a6a;font-size:13px;font-weight:500}
+.cd .none{padding:22px 16px;text-align:center;color:#c25a6a;font-size:calc(13px * var(--scale,1));font-weight:500}
 
 /* ===== DAFTAR ITEM (DILENGKAPI SENSOR SANDI & COPY) ===== */
 .list{padding:0 22px;display:flex;flex-direction:column;gap:12px}
-.item{display:flex;align-items:center;gap:10px;border:1.5px solid var(--ink);border-radius:14px;padding:11px 12px;background:#fff;box-shadow:2px 3px 0 var(--ink)}
+.item{display:flex;align-items:center;gap:10px;border:1.5px solid var(--ink);border-radius:14px;padding:calc(11px * var(--scale,1)) calc(12px * var(--scale,1));background:#fff;box-shadow:2px 3px 0 var(--ink)}
 .item .pic{width:42px;height:42px;flex:none;border-radius:11px;border:1.5px solid var(--ink);background:var(--c,#eee);display:grid;place-items:center;font-size:21px}
 .item .pic span{filter:drop-shadow(1px 2px 0 rgba(0,0,0,.28))}
 .item .tx{flex:1;min-width:0}
-.item .tx b{display:block;font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.item .tx .subt{display:flex;align-items:center;gap:6px;font-size:11px;color:#555;margin-top:2px}
+.item .tx b{display:block;font-size:calc(13.5px * var(--scale,1));font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .tx .subt{display:flex;align-items:center;gap:6px;font-size:calc(11px * var(--scale,1));color:#555;margin-top:2px}
 .item .tx .subt span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.item .tx .g{color:#2a8a1d;font-weight:600;font-size:10.5px;display:block;margin-top:2px}
+.item .tx .g{color:#2a8a1d;font-weight:600;font-size:calc(10.5px * var(--scale,1));display:block;margin-top:2px}
 .item.done .tx b{text-decoration:line-through;opacity:.5}
 .badge{flex:none;background:#ff3b30;color:#fff;font-size:10.5px;font-weight:700;border-radius:999px;padding:3px 9px;white-space:nowrap}
 .badge.dark{background:#8c1c14}
@@ -238,7 +238,7 @@ textarea.in{resize:vertical;min-height:70px}
 /* Pencarian & All Folder */
 .search{display:flex;gap:10px;margin:16px 22px 0}
 .sbox{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--ink);border-radius:12px;padding:0 12px;box-shadow:2px 2px 0 var(--ink)}
-.sbox input{flex:1;min-width:0;border:0;outline:0;padding:13px 0;font-size:14px;background:transparent}
+.sbox input{flex:1;min-width:0;border:0;outline:0;padding:calc(12px * var(--scale,1)) 0;font-size:calc(14px * var(--scale,1));background:transparent}
 .addf{flex:none;width:48px;height:48px;border-radius:12px;background:var(--ink);color:#fff;border:0;font-size:28px;line-height:1;padding:0 0 3px;box-shadow:3px 3px 0 var(--pink)}
 .addf:active{transform:translate(2px,2px);box-shadow:none}
 .addf.trash{background:#fff;color:var(--ink);border:1.5px solid var(--ink);font-size:20px;padding:0}
@@ -253,26 +253,26 @@ textarea.in{resize:vertical;min-height:70px}
 .calh{display:flex;justify-content:space-between;align-items:baseline;font-family:var(--serif);font-style:italic;color:#3f7bf0;font-size:calc(30px * var(--scale,1));line-height:1.1;padding:0 6px}
 .dash{border-top:1.5px dashed #6fa0f5;margin:6px 0 10px}
 .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:0}
-.wk span{border:1.2px solid #6fa0f5;border-radius:999px;text-align:center;font-size:10px;color:#3f7bf0;padding:2px 0;margin:0 1px;font-weight:500}
+.wk span{border:1.2px solid #6fa0f5;border-radius:999px;text-align:center;font-size:calc(10.5px * var(--scale,1));color:#3f7bf0;padding:2px 0;margin:0 1px;font-weight:500}
 .cg{display:grid;grid-template-columns:repeat(7,1fr);border-left:1.5px solid #6fa0f5;border-top:1.5px solid #6fa0f5;margin-top:8px}
-.cc{height:58px;border:0;border-right:1.5px solid #6fa0f5;border-bottom:1.5px solid #6fa0f5;background:transparent;text-align:left;padding:4px 4px;position:relative;font-size:10.5px;font-weight:600;line-height:1}
+.cc{height:58px;border:0;border-right:1.5px solid #6fa0f5;border-bottom:1.5px solid #6fa0f5;background:transparent;text-align:left;padding:4px 4px;position:relative;font-size:calc(11px * var(--scale,1));font-weight:600;line-height:1}
 .cc.out{color:#aaa;font-weight:400}
 .cc.sel{background:#6aa7ff}
 .cc.today .dnum{background:#ffe34d;border:1.2px solid var(--ink);border-radius:6px;padding:1px 4px}
 .mk{position:absolute;left:4px;right:4px;bottom:5px;display:flex;gap:3px;justify-content:center}
 .mk i{width:6px;height:6px;border-radius:50%;display:block;border:1px solid var(--ink)}
 .calbar{display:flex;justify-content:space-between;margin-top:14px}
-.cb{border:0;background:#6aa7ff;color:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:13px}
-.calnone{text-align:center;color:#8a8a8a;font-size:12.5px;padding:18px 0 4px}
+.cb{border:0;background:#6aa7ff;color:#fff;border-radius:999px;padding:calc(8px * var(--scale,1)) calc(16px * var(--scale,1));font-weight:600;font-size:calc(13px * var(--scale,1))}
+.calnone{text-align:center;color:#8a8a8a;font-size:calc(12.5px * var(--scale,1));padding:18px 0 4px}
 
 /* Agenda Kalender */
 .agd{margin-top:14px;border:1.5px solid #6fa0f5;border-radius:12px;background:#fff;overflow:hidden}
-.agh{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#e6f0ff;padding:8px 12px;font-size:12px;font-weight:700;color:#2f6bff}
-.agi{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-top:1.5px dashed #bcd3ff;background:none;padding:10px 12px;font-size:13px}
+.agh{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#e6f0ff;padding:8px 12px;font-size:calc(12px * var(--scale,1));font-weight:700;color:#2f6bff}
+.agi{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:left;border:0;border-top:1.5px dashed #bcd3ff;background:none;padding:calc(10px * var(--scale,1)) 12px;font-size:calc(13px * var(--scale,1))}
 .agi:active{background:#fff6d6}
 .agi .t{min-width:0;overflow-wrap:anywhere}
 .agi .t b{font-weight:700}
-.agi .t small{display:block;font-weight:400;color:#777;font-size:11px;margin-top:1px}
+.agi .t small{display:block;font-weight:400;color:#777;font-size:calc(11px * var(--scale,1));margin-top:1px}
 .agi.dn .t b{text-decoration:line-through;opacity:.55}
 .fp{flex:none;border:1.5px solid var(--ink);border-radius:999px;font-size:10px;padding:2px 8px;display:inline-flex;align-items:center;gap:4px;background:#fff;max-width:130px;white-space:nowrap}
 .fp i{width:8px;height:8px;border-radius:50%;flex:none}
@@ -312,21 +312,19 @@ textarea.in{resize:vertical;min-height:70px}
 .wx.off{grid-template-rows:0fr;opacity:0}
 .wxi{overflow:hidden;min-height:0;padding:2px 8px 10px 0}
 .wx .ipod,.wx .idcard{margin:0}
-#wgrp.mono-w{filter:grayscale(1) contrast(1.05)}
-
 /* ===== PENGATURAN ===== */
 .prof{margin:16px 22px 0;background:#ffd1e3;border:1.5px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:14px;display:flex;gap:14px;align-items:center}
 .prof .pt{flex:1;min-width:0}
-.prof h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:28px;margin:0;line-height:1.05;overflow-wrap:anywhere}
-.prof small{display:block;font-size:11.5px;color:#444;margin-top:2px}
-.prof .bio{margin-top:6px;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:5px 9px;font-size:11px;overflow-wrap:anywhere}
+.prof h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:calc(28px * var(--scale,1));margin:0;line-height:1.05;overflow-wrap:anywhere}
+.prof small{display:block;font-size:calc(11.5px * var(--scale,1));color:#444;margin-top:2px}
+.prof .bio{margin-top:6px;background:#fff;border:1.5px solid var(--ink);border-radius:10px;padding:5px 9px;font-size:calc(11px * var(--scale,1));overflow-wrap:anywhere}
 .scard{margin:0 22px;background:#fff;border:1.5px solid var(--ink);border-radius:16px;box-shadow:3px 3px 0 var(--ink);overflow:hidden}
-.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border-bottom:1px dashed #cfcfcf;background:#fff;width:100%;text-align:left;border-left:0;border-right:0;border-top:0;font-size:13px}
+.srow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border-bottom:1px dashed #cfcfcf;background:#fff;width:100%;text-align:left;border-left:0;border-right:0;border-top:0;font-size:calc(13px * var(--scale,1))}
 .scard>.srow:last-child{border-bottom:0}
 button.srow:active{background:#fff6d6}
 .sl{min-width:0}
-.sl b{display:block;font-size:13px;font-weight:700}
-.sl small{display:block;font-size:11px;color:#777;margin-top:1px;line-height:1.35}
+.sl b{display:block;font-size:calc(13px * var(--scale,1));font-weight:700}
+.sl small{display:block;font-size:calc(11px * var(--scale,1));color:#777;margin-top:1px;line-height:1.35}
 .chev{font-size:20px;color:#999;flex:none}
 .rt2{font-size:11px;color:#777;flex:none;text-align:right}
 .sw{flex:none;width:44px;height:25px;border-radius:999px;border:1.5px solid var(--ink);background:#ddd;position:relative;transition:.15s}
@@ -334,23 +332,25 @@ button.srow:active{background:#fff6d6}
 .sw.on{background:#8fe08a}
 .sw.on i{left:21px}
 .chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 14px 14px;background:#fff}
-.chips button{border:1.5px solid var(--ink);border-radius:999px;background:#fff;padding:5px 13px;font-size:12px;font-weight:600}
+.chips button{border:1.5px solid var(--ink);border-radius:999px;background:#fff;padding:5px 13px;font-size:calc(12px * var(--scale,1));font-weight:600}
 .chips button.on{background:#ffe34d;font-weight:700}
 details.fq{border-bottom:1px dashed #cfcfcf}
 details.fq:last-child{border-bottom:0}
-details.fq summary{padding:13px 14px;font-size:13px;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}
+details.fq summary{padding:13px 14px;font-size:calc(13px * var(--scale,1));font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:8px}
 details.fq summary::-webkit-details-marker{display:none}
 details.fq summary::after{content:"+";font-size:18px;line-height:1;color:#999}
 details.fq[open] summary::after{content:"\2212"}
-details.fq .ans{padding:0 14px 14px;font-size:12px;color:#444;line-height:1.6}
+details.fq .ans{padding:0 14px 14px;font-size:calc(12px * var(--scale,1));color:#444;line-height:1.6}
 
 /* ===== MODAL & CROP ===== */
 .ov{position:fixed;inset:0;background:rgba(17,17,17,.45);z-index:40;display:flex;align-items:flex-end;justify-content:center;animation:ovIn .2s ease both}
-.mb{width:100%;max-width:420px;max-height:90dvh;overflow:auto;background:#fffdf4;border:1.5px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0;padding:20px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -6px 0 rgba(17,17,17,.12);animation:sheetIn .42s cubic-bezier(.3,1.35,.5,1) both}
-.mb h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:32px;margin:0 0 2px;line-height:1.05}
-.mb p{margin:4px 0 0;font-size:12.5px;color:#555;line-height:1.5}
-.mb .two{display:flex;gap:10px}
-.mb .two .btn{margin-top:18px}
+.mb{position:relative;width:100%;max-width:420px;max-height:90dvh;overflow:auto;background:#fffdf4;border:1.5px solid var(--ink);border-bottom:0;border-radius:22px 22px 0 0;padding:22px 20px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -6px 0 rgba(17,17,17,.12);animation:sheetIn .42s cubic-bezier(.3,1.35,.5,1) both}
+.mclose-x{position:absolute;top:16px;right:16px;width:38px;height:38px;border-radius:50%;border:2px solid var(--ink);background:#fff;display:grid;place-items:center;font-size:18px;font-weight:900;color:var(--ink);box-shadow:2.5px 2.5px 0 var(--ink);cursor:pointer;line-height:1;transition:transform .1s,box-shadow .1s;z-index:5}
+.mclose-x:active{transform:translate(2px,2px);box-shadow:none}
+.mb h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:calc(30px * var(--scale,1));margin:0 0 2px;line-height:1.05;padding-right:44px}
+.mb p{margin:4px 0 0;font-size:calc(12.5px * var(--scale,1));color:#555;line-height:1.5}
+.mb .two{display:flex;gap:12px}
+.mb .two .btn{margin-top:16px;min-height:50px;font-size:calc(15px * var(--scale,1));padding:13px 18px;font-weight:800;border-radius:14px}
 .avs{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .avs button{padding:0;border:0;background:none;border-radius:6px}
 .avs button.on .avatar{box-shadow:0 0 0 3px #fff,0 0 0 5px var(--ink)}
@@ -413,6 +413,7 @@ details.fq .ans{padding:0 14px 14px;font-size:12px;color:#444;line-height:1.6}
 <div id="toast" class="toast"></div>
 <div id="rbar"></div>
 <div id="print"></div>
+<input type="file" id="login-photo-file" accept="image/*" hidden>
 <input type="file" id="ep-file" accept="image/*" hidden>
 <input type="file" id="rs-file" accept="application/json,.json" hidden>
 <input type="file" id="img-file" accept="image/*" multiple hidden>
@@ -659,20 +660,92 @@ function star4(cx,cy,r){
   var q=r*0.28;
   return [[cx,cy-r],[cx+q,cy-q],[cx+r,cy],[cx+q,cy+q],[cx,cy+r],[cx-q,cy+q],[cx-r,cy],[cx-q,cy-q]].map(function(p){return p[0].toFixed(1)+','+p[1].toFixed(1);}).join(' ');
 }
-var HAIR={a0:'#ff8fc2',a1:'#ef4b4b',a2:'#6aa7ff',a3:'#7fd8a6'};
+var AVATAR_MAP={a0:'g1',a1:'b1',a2:'g2',a3:'b2'};
+var AVATARS={
+  g1:{id:'g1',name:'Mika (Twin Buns)',gender:'Cewek Y2K'},
+  b1:{id:'b1',name:'Raka (Skater Cap)',gender:'Cowok Skater'},
+  g2:{id:'g2',name:'Naya (Retro Bob)',gender:'Cewek Bob'},
+  b2:{id:'b2',name:'Dio (Curly Afro)',gender:'Cowok Afro'}
+};
+var HAIR={g1:'#ff6b9d',b1:'#06b6d4',g2:'#6d28d9',b2:'#ff6b35'};
 function avatarSVG(v,cls){
-  var h=HAIR[v]||HAIR.a0;
-  return '<svg class="avatar '+(cls||'')+'" viewBox="0 0 84 92"><rect width="84" height="92" fill="#8ec5ff"/>'+
-  '<path d="M16 92c2-18 14-24 26-24s24 6 26 24z" fill="#ff7eb6" stroke="#111" stroke-width="2"/>'+
-  '<ellipse cx="42" cy="46" rx="23" ry="24" fill="#ffd2a1" stroke="#111" stroke-width="2"/>'+
-  '<path d="M17 44c-2-20 11-32 25-32s27 12 25 32c-5-9-13-13-25-13s-20 4-25 13z" fill="'+h+'" stroke="#111" stroke-width="2"/>'+
-  '<polygon points="'+star4(22,24,8)+'" fill="#ffe34d" stroke="#111" stroke-width="1.4"/>'+
-  '<polygon points="'+star4(62,22,6)+'" fill="#ffe34d" stroke="#111" stroke-width="1.4"/>'+
-  '<g fill="#ffe34d" stroke="#111" stroke-width="2"><rect x="22" y="40" width="17" height="14" rx="7"/><rect x="45" y="40" width="17" height="14" rx="7"/></g>'+
-  '<path d="M39 46h6" stroke="#111" stroke-width="2"/>'+
-  '<polygon points="'+star4(30.5,47,5.5)+'" fill="#111"/><polygon points="'+star4(53.5,47,5.5)+'" fill="#111"/>'+
-  '<ellipse cx="26" cy="61" rx="4" ry="2.6" fill="#ff9aa2" opacity=".8"/><ellipse cx="58" cy="61" rx="4" ry="2.6" fill="#ff9aa2" opacity=".8"/>'+
-  '<path d="M37 64q5 4 10 0" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>';
+  var key=AVATAR_MAP[v]||v||'g1';
+  if(!AVATARS[key]) key='g1';
+  var base='<svg class="avatar '+(cls||'')+'" viewBox="0 0 84 92">';
+
+  if(key==='g1'){
+    return base+'<rect width="84" height="92" fill="#ffd1e8"/>'+
+      '<path d="M16 92c2-18 14-24 26-24s24 6 26 24z" fill="#ff6b9d" stroke="#111" stroke-width="2"/>'+
+      '<path d="M35 68q7 5 14 0" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>'+
+      '<ellipse cx="42" cy="46" rx="22" ry="23" fill="#ffe0bd" stroke="#111" stroke-width="2"/>'+
+      '<circle cx="17" cy="24" r="14" fill="#3d2314" stroke="#111" stroke-width="2"/>'+
+      '<circle cx="67" cy="24" r="14" fill="#3d2314" stroke="#111" stroke-width="2"/>'+
+      '<path d="M20 44c0-18 10-26 22-26s22 8 22 26c-4-8-12-11-22-11s-18 3-22 11z" fill="#3d2314" stroke="#111" stroke-width="2"/>'+
+      '<polygon points="'+star4(17,24,7)+'" fill="#ffe34d" stroke="#111" stroke-width="1.3"/>'+
+      '<polygon points="'+star4(67,24,7)+'" fill="#ffe34d" stroke="#111" stroke-width="1.3"/>'+
+      '<circle cx="19" cy="52" r="3" fill="#ffe34d" stroke="#111" stroke-width="1.2"/>'+
+      '<circle cx="65" cy="52" r="3" fill="#ffe34d" stroke="#111" stroke-width="1.2"/>'+
+      '<ellipse cx="32" cy="46" rx="3.5" ry="4.5" fill="#111"/><ellipse cx="52" cy="46" rx="3.5" ry="4.5" fill="#111"/>'+
+      '<circle cx="31" cy="44.5" r="1.3" fill="#fff"/><circle cx="51" cy="44.5" r="1.3" fill="#fff"/>'+
+      '<path d="M28 39q4-2 7 0" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
+      '<path d="M49 39q4-2 7 0" stroke="#111" stroke-width="1.6" fill="none" stroke-linecap="round"/>'+
+      '<ellipse cx="27" cy="52" rx="4" ry="2.5" fill="#ff8da1" opacity=".8"/><ellipse cx="57" cy="52" rx="4" ry="2.5" fill="#ff8da1" opacity=".8"/>'+
+      '<path d="M37 54q5 5 10 0" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>';
+  }
+
+  if(key==='b1'){
+    return base+'<rect width="84" height="92" fill="#cbe3fb"/>'+
+      '<path d="M14 92c2-18 14-24 28-24s26 6 28 24z" fill="#06b6d4" stroke="#111" stroke-width="2"/>'+
+      '<path d="M24 73c2 8 34 8 36 0" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/>'+
+      '<rect x="20" y="66" width="9" height="13" rx="4" fill="#ffe34d" stroke="#111" stroke-width="1.8"/>'+
+      '<rect x="55" y="66" width="9" height="13" rx="4" fill="#ffe34d" stroke="#111" stroke-width="1.8"/>'+
+      '<ellipse cx="42" cy="47" rx="22" ry="22" fill="#ffd2a1" stroke="#111" stroke-width="2"/>'+
+      '<path d="M21 44l-2 8 6-3 3 5 4-7" fill="#2b1d0c" stroke="#111" stroke-width="1.5"/>'+
+      '<path d="M63 44l2 8-6-3-3 5-4-7" fill="#2b1d0c" stroke="#111" stroke-width="1.5"/>'+
+      '<ellipse cx="42" cy="31" rx="25" ry="18" fill="#2563eb" stroke="#111" stroke-width="2"/>'+
+      '<path d="M36 36c14-2 34 3 38 12-10 4-28 1-38-12z" fill="#1d4ed8" stroke="#111" stroke-width="2"/>'+
+      '<polygon points="'+star4(34,26,5.5)+'" fill="#ffe34d" stroke="#111" stroke-width="1.2"/>'+
+      '<path d="M28 42l8-2" stroke="#111" stroke-width="2" stroke-linecap="round"/>'+
+      '<path d="M48 40l8 2" stroke="#111" stroke-width="2" stroke-linecap="round"/>'+
+      '<circle cx="32" cy="46" r="3" fill="#111"/><circle cx="52" cy="46" r="3" fill="#111"/>'+
+      '<circle cx="31" cy="45" r="1" fill="#fff"/><circle cx="51" cy="45" r="1" fill="#fff"/>'+
+      '<path d="M38 55q7 4 11-2" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>';
+  }
+
+  if(key==='g2'){
+    return base+'<rect width="84" height="92" fill="#e2d9fc"/>'+
+      '<path d="M15 92c2-18 14-24 27-24s25 6 27 24z" fill="#f59e0b" stroke="#111" stroke-width="2"/>'+
+      '<path d="M33 68l9 8 9-8" fill="#fff" stroke="#111" stroke-width="1.8"/>'+
+      '<ellipse cx="42" cy="47" rx="21" ry="22" fill="#fff0db" stroke="#111" stroke-width="2"/>'+
+      '<path d="M17 38c-4 12-1 25 5 28 4 2 8-3 6-12 1-18 7-30 24-30s23 12 24 30c-2 9 2 14 6 12 6-3 9-16 5-28-3-15-16-24-35-24s-32 9-35 24z" fill="#6d28d9" stroke="#111" stroke-width="2"/>'+
+      '<path d="M23 32c8 10 24 8 36-2" fill="none" stroke="#111" stroke-width="2"/>'+
+      '<polygon points="'+star4(25,26,5)+'" fill="#ffe34d" stroke="#111" stroke-width="1.2"/>'+
+      '<circle cx="31" cy="47" r="9" fill="rgba(255,255,255,.45)" stroke="#111" stroke-width="2.2"/>'+
+      '<circle cx="53" cy="47" r="9" fill="rgba(255,255,255,.45)" stroke="#111" stroke-width="2.2"/>'+
+      '<path d="M40 47h4" stroke="#111" stroke-width="2.2"/>'+
+      '<circle cx="31" cy="47" r="2.8" fill="#111"/><circle cx="53" cy="47" r="2.8" fill="#111"/>'+
+      '<circle cx="30" cy="46" r="1" fill="#fff"/><circle cx="52" cy="46" r="1" fill="#fff"/>'+
+      '<ellipse cx="24" cy="56" rx="3.5" ry="2" fill="#f472b6" opacity=".7"/><ellipse cx="60" cy="56" rx="3.5" ry="2" fill="#f472b6" opacity=".7"/>'+
+      '<path d="M38 58q4 3 8 0" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round"/></svg>';
+  }
+
+  return base+'<rect width="84" height="92" fill="#ffe8c2"/>'+
+    '<path d="M14 92c2-18 14-24 28-24s26 6 28 24z" fill="#ff6b35" stroke="#111" stroke-width="2"/>'+
+    '<ellipse cx="42" cy="68" rx="10" ry="4" fill="#fff" stroke="#111" stroke-width="1.8"/>'+
+    '<ellipse cx="42" cy="49" rx="21" ry="21" fill="#e0a96d" stroke="#111" stroke-width="2"/>'+
+    '<circle cx="20" cy="30" r="12" fill="#38220f" stroke="#111" stroke-width="2"/>'+
+    '<circle cx="34" cy="18" r="13" fill="#38220f" stroke="#111" stroke-width="2"/>'+
+    '<circle cx="50" cy="18" r="13" fill="#38220f" stroke="#111" stroke-width="2"/>'+
+    '<circle cx="64" cy="30" r="12" fill="#38220f" stroke="#111" stroke-width="2"/>'+
+    '<circle cx="42" cy="27" r="15" fill="#38220f"/>'+
+    '<path d="M21 39h42v9H21z" fill="#ef4444" stroke="#111" stroke-width="2"/>'+
+    '<line x1="22" y1="43.5" x2="62" y2="43.5" stroke="#fff" stroke-width="2.2"/>'+
+    '<circle cx="20" cy="53" r="2.2" fill="#ffe34d" stroke="#111" stroke-width="1.2"/>'+
+    '<path d="M28 47h7" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>'+
+    '<path d="M49 47h7" stroke="#111" stroke-width="2.2" stroke-linecap="round"/>'+
+    '<ellipse cx="32" cy="51" rx="3.2" ry="3.8" fill="#111"/><ellipse cx="52" cy="51" rx="3.2" ry="3.8" fill="#111"/>'+
+    '<circle cx="31" cy="50" r="1.1" fill="#fff"/><circle cx="51" cy="50" r="1.1" fill="#fff"/>'+
+    '<path d="M36 58q6 6 12 0z" fill="#fff" stroke="#111" stroke-width="1.8"/></svg>';
 }
 function avatarHTML(cls){
   if(db.photo) return '<img class="avatar '+(cls||'')+'" src="'+db.photo+'" alt="" style="object-fit:cover">';
@@ -1065,7 +1138,7 @@ function widgetView(){
   var h='<div class="mhead"><div class="mrow"><span class="orb" style="--oc:#f0a500">Widgets</span></div><h1>Dekorasi Widget</h1>'+
     '<p>Personalisasi tampilan widget iPod dan Kartu Identitas kamu.</p>'+sparkle('right:30px;top:62px;font-size:18px')+'</div>';
 
-  h+='<div id="wgrp" class="'+(db.set.mono?'mono-w':'')+'">'+
+  h+='<div id="wgrp">'+
     wcap('iPod Classic (Radar Tenggat)','showIpod',icoSVG('headphones',14))+wx('showIpod',ipodHTML())+
     wcap('Kartu Identitas','showCard',icoSVG('idcard',14))+wx('showCard',idCardHTML())+'</div>';
 
@@ -1075,7 +1148,6 @@ function widgetView(){
     '<label class="lb">Warna Casing iPod</label><div class="swatches">'+Object.keys(IPODS).map(function(k){return '<button class="swt'+(db.set.ipod===k?' on':'')+'" style="background:linear-gradient(135deg,'+IPODS[k][0]+','+IPODS[k][1]+')" data-a="setv" data-k="ipod" data-v="'+k+'"></button>';}).join('')+'</div>'+
     '<label class="lb">Tema Latar Belakang</label>'+chipsHTML('bg',[['paper','📜 Kertas Vintage'],['clean','⚪ Putih Bersih'],['pastel','🌸 Pastel Dream']],db.set.bg||'paper')+
     '<label class="lb">Ukuran Teks</label>'+chipsHTML('fontSize',[['sm','Ringkas'],['md','Standar'],['lg','Besar']],db.set.fontSize||'md')+
-    '<label class="lb">Tema Khusus</label><div class="srow" style="padding:6px 0;border:0" data-a="monoTog"><div class="sl"><b>Mode Monokrom</b><small>Tampilan retro hitam-putih khusus widget</small></div>'+sw(db.set.mono)+'</div>'+
     '<label class="lb">Bintang Berkilau Y2K</label><div class="srow" style="padding:6px 0;border:0" data-a="tog" data-k="sparkle"><div class="sl"><b>Efek Berkilau</b></div>'+sw(db.set.sparkle)+'</div></div>';
 
   return h;
@@ -1125,6 +1197,7 @@ function settingsView(){
   h+='<div class="sec"><h3>Bantuan</h3></div><div class="scard">'+
     '<details class="fq"><summary>Bagaimana data saya disimpan?</summary><div class="ans">Semua data dan foto Anda disimpan 100% lokal di browser HP Anda sendiri secara aman. Tidak ada server eksternal yang membaca kata sandi atau dokumen Anda. Pastikan unduh "Cadangkan Data" secara berkala agar aman saat ganti ponsel.</div></details>'+
     '<details class="fq"><summary>Berapa batas pembuatan folder?</summary><div class="ans">Pengguna gratis dapat membuat hingga 15 folder custom dengan kapasitas foto lokal.</div></details>'+
+    srow('Syarat & Ketentuan Penggunaan','Kebijakan privasi offline & panduan akun',chev(),'data-a="mTermsInfo"')+
     srow('Kirim Masukan & Saran','Beri saran fitur baru ke pengembang',chev(),'data-a="mFb"')+'</div>';
 
   h+='<div class="sec"><h3>Aksi Akun</h3></div><div style="padding:0 22px;display:flex;flex-direction:column;gap:12px">'+
@@ -1137,6 +1210,9 @@ function settingsView(){
 /* ======================================================================
    LOGIN & PIN LOCK
    ====================================================================== */
+var loginPhoto = '';
+var pendingLogin = null;
+
 function loginView(){
   var fl=[
     ['#a0c4ff','6%','130px','-8deg'],
@@ -1147,9 +1223,11 @@ function loginView(){
     ['#ffb3a7','66%','100px','-6deg']
   ];
   var fh=fl.map(function(f){ return '<span class="float-f" style="--c:'+f[0]+';left:'+f[1]+';bottom:'+f[2]+';--r:'+f[3]+';transform:rotate('+f[3]+')"></span>'; }).join('');
-  var selAv=db.avatar||'a0';
+  var selAv=AVATAR_MAP[db.avatar]||db.avatar||'g1';
+  if(!AVATARS[selAv]) selAv='g1';
   var selJob=db.level||'Mahasiswa';
   var jobs=['Mahasiswa','Siswa','Karyawan','Freelancer','Umum'];
+  var curPic=loginPhoto||db.photo||'';
 
   return '<div class="login-wrap"><span class="logo-wrap">'+logoHTML(true)+''+
     sparkle('right:-16px;top:-14px;font-size:26px')+sparkle('left:-12px;bottom:-6px;font-size:17px;animation-delay:.9s','★')+'</span>'+
@@ -1157,10 +1235,21 @@ function loginView(){
     '<span class="orb sm" style="--oc:#ff4fa0">✦ ID Club 2026 ✦</span>'+
     '<h2>Bikin Kartu ID-mu!</h2>'+
     '<p>Mulai atur berkas, tagihan, dan jadwal harianmu.</p>'+
-    '<label class="lb">Pilih Karakter Avatar</label>'+
+    '<div style="display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:10px 12px;box-shadow:3px 3px 0 var(--ink);margin:12px 0 14px">'+
+      '<div style="flex:none">'+(curPic?'<img class="avatar sm" src="'+curPic+'" alt="" style="object-fit:cover">':avatarSVG(selAv,'sm'))+'</div>'+
+      '<div style="flex:1;min-width:0">'+
+        '<b style="display:block;font-size:12px;line-height:1.2">'+(curPic?'📷 Foto Galeri Terpasang':AVATARS[selAv].name)+'</b>'+
+        '<small style="display:block;font-size:10px;color:#666;margin:1px 0 6px">'+(curPic?'Foto kustom dari galeri HP':AVATARS[selAv].gender)+'</small>'+
+        '<div style="display:flex;gap:6px;flex-wrap:wrap">'+
+          '<button type="button" class="btn mini neutral" data-a="loginPhotoBtn" style="padding:4px 10px;font-size:11px">'+(curPic?'Ganti Foto':'📷 Unggah Foto Galeri')+'</button>'+
+          (curPic?'<button type="button" class="btn mini red" data-a="loginPhotoDel" style="padding:4px 8px;font-size:11px">Hapus</button>':'')+
+        '</div>'+
+      '</div>'+
+    '</div>'+
+    '<label class="lb">Atau Pilih Karakter Avatar</label>'+
     '<input type="hidden" name="avatar" id="login-avatar" value="'+selAv+'">'+
-    '<div class="avs login-avs" style="margin-bottom:6px">'+Object.keys(HAIR).map(function(k){
-      return '<button type="button" data-a="pickLoginAv" data-v="'+k+'" class="'+(selAv===k?'on':'')+'">'+avatarSVG(k)+'</button>';
+    '<div class="avs login-avs" style="margin-bottom:8px">'+Object.keys(AVATARS).map(function(k){
+      return '<button type="button" data-a="pickLoginAv" data-v="'+k+'" class="'+(!curPic&&selAv===k?'on':'')+'" title="'+AVATARS[k].name+'">'+avatarSVG(k)+'</button>';
     }).join('')+'</div>'+
     '<label class="lb">Nama Lengkap / Panggilan</label>'+
     '<input class="in" name="nama" type="text" placeholder="mis. Iqbal" maxlength="24" value="'+esc(db.name)+'" autofocus>'+
@@ -1170,7 +1259,7 @@ function loginView(){
       return '<button type="button" data-a="pickLoginJob" data-v="'+j+'" class="'+(selJob===j?'on':'')+'">'+j+'</button>';
     }).join('')+'</div>'+
     '<button class="btn" type="submit" style="margin-top:20px">Buka RapiKan 🚀</button>'+
-    '<div style="text-align:center;font-size:11px;color:#666;margin-top:12px;font-weight:500">🔒 100% Offline &amp; Privat · Data tersimpan aman di HP-mu</div>'+
+    '<div style="text-align:center;font-size:11px;color:#666;margin-top:12px;font-weight:500">🔒 100% Offline &amp; Privat · Syarat &amp; Privasi disetujui sebelum masuk</div>'+
     '</form>'+fh+'</div>';
 }
 function lockView(){
@@ -1186,11 +1275,42 @@ function lockView(){
    MODAL DIALOGS
    ====================================================================== */
 var mTok=0;
-function showModal(html){ mTok++; document.getElementById('modal').innerHTML='<div class="ov"><div class="mb" role="dialog">'+html+'</div></div>'; }
+function showModal(html){
+  mTok++;
+  document.getElementById('modal').innerHTML='<div class="ov"><div class="mb" role="dialog"><button class="mclose-x" data-a="mclose" aria-label="Tutup">✕</button>'+html+'</div></div>';
+}
 function closeModal(){
   var o=document.querySelector('#modal .ov'); if(!o) return;
   var t=++mTok; o.classList.add('out');
   setTimeout(function(){ if(mTok===t) document.getElementById('modal').innerHTML=''; }, 190);
+}
+
+function mTerms(isReview){
+  var body =
+    '<div style="max-height:50vh;overflow-y:auto;margin:14px 0 16px;padding:12px 14px;background:#fff;border:1.5px solid var(--ink);border-radius:14px;box-shadow:inset 0 1px 4px rgba(0,0,0,.08);font-size:calc(12px * var(--scale,1));line-height:1.65;color:#333">'+
+      '<div style="margin-bottom:12px">'+
+        '<b style="color:var(--ink);display:flex;align-items:center;gap:6px;font-size:calc(12.5px * var(--scale,1))">'+icoSVG('lock',14)+' 1. 100% Offline &amp; Privasi Lokal</b>'+
+        '<span style="display:block;margin-top:2px">Seluruh data, jadwal, berkas dokumen, nomor akun, dan foto disimpan secara lokal di memori HP Anda (IndexedDB &amp; LocalStorage). RapiKan <b>tidak mengunggah atau membagikan</b> data Anda ke server eksternal mana pun.</span>'+
+      '</div>'+
+      '<div style="margin-bottom:12px">'+
+        '<b style="color:var(--ink);display:flex;align-items:center;gap:6px;font-size:calc(12.5px * var(--scale,1))">'+icoSVG('key',14)+' 2. Kerahasiaan Sandi &amp; Akses</b>'+
+        '<span style="display:block;margin-top:2px">Fitur sensor kata sandi dan kunci PIN disediakan untuk melindungi pandangan dari orang sekitar. Keamanan fisik ponsel dan kode PIN merupakan tanggung jawab penuh pengguna.</span>'+
+      '</div>'+
+      '<div style="margin-bottom:12px">'+
+        '<b style="color:var(--ink);display:flex;align-items:center;gap:6px;font-size:calc(12.5px * var(--scale,1))">'+icoSVG('folder',14)+' 3. Tanggung Jawab Pencadangan (Backup)</b>'+
+        '<span style="display:block;margin-top:2px">Karena seluruh arsip tersimpan mandiri di perangkat Anda, lakukan pencadangan berkala melalui menu <i>Setelan &gt; Cadangkan Data (.json)</i> agar data tetap aman saat membersihkan memori browser atau berganti ponsel.</span>'+
+      '</div>'+
+      '<div>'+
+        '<b style="color:var(--ink);display:flex;align-items:center;gap:6px;font-size:calc(12.5px * var(--scale,1))">'+icoSVG('bell',14)+' 4. Asisten Pengingat Mandiri</b>'+
+        '<span style="display:block;margin-top:2px">RapiKan berfungsi sebagai asisten pencatatan dan radar pengingat. Ketepatan pemenuhan jadwal kuliah, pembayaran tagihan, atau administrasi legal tetap menjadi tanggung jawab pengguna.</span>'+
+      '</div>'+
+    '</div>';
+
+  if(isReview){
+    showModal('<h2>Syarat &amp; Privasi</h2><p>Ketentuan pemakaian dan jaminan privasi offline RapiKan:</p>'+body+'<button type="button" class="btn" data-a="mclose" style="min-height:50px">Mengerti &amp; Tutup</button>');
+  } else {
+    showModal('<h2>Syarat &amp; Privasi RapiKan</h2><p>Harap setujui ketentuan penggunaan sebelum masuk ke beranda:</p>'+body+'<div class="two"><button type="button" class="btn neutral" data-a="mclose">Batal</button><button type="button" class="btn" data-a="acceptTerms">Saya Setuju &amp; Buka RapiKan 🚀</button></div>');
+  }
 }
 
 var FOLDER_ICONS=['memo','lock','idcard','bell','handshake','tool','folder','receipt','card','book','box','car','motor','star','heart','home'];
@@ -1374,7 +1494,7 @@ function mEdit(){
     '<label class="lb">Foto Profil</label><div class="avedit"><div class="avprev">'+(tmpPhoto?'<img class="avatar" src="'+tmpPhoto+'" alt="" style="object-fit:cover">':avatarSVG(tmpAv))+'</div><div class="avbtns">'+
     '<button type="button" class="xb" data-a="avfile">'+(tmpPhoto?'Ganti Foto':'Unggah Foto')+'</button>'+
     (tmpPhoto?'<button type="button" class="xb r" data-a="avDel">Hapus Foto</button>':'')+'</div></div>'+
-    '<div class="avs" id="avs">'+Object.keys(HAIR).map(function(k){return '<button type="button" data-a="avpick" data-v="'+k+'" class="'+(!tmpPhoto&&tmpAv===k?'on':'')+'">'+avatarSVG(k)+'</button>';}).join('')+'</div>'+
+    '<div class="avs" id="avs">'+Object.keys(AVATARS).map(function(k){return '<button type="button" data-a="avpick" data-v="'+k+'" class="'+(!tmpPhoto&&tmpAv===k?'on':'')+'" title="'+AVATARS[k].name+'">'+avatarSVG(k)+'</button>';}).join('')+'</div>'+
     '<label class="lb">Nama Lengkap</label><input class="in" id="ep-name" maxlength="24" value="'+esc(db.name)+'">'+
     '<label class="lb">Peran / Status</label><input class="in" id="ep-level" maxlength="24" value="'+esc(db.level)+'" placeholder="mis. Mahasiswa, Karyawan">'+
     '<div class="chipsj">'+JOBS.map(function(j){return '<button type="button" data-a="jobpick" data-v="'+j+'">'+j+'</button>';}).join('')+'</div>'+
@@ -1616,10 +1736,6 @@ document.addEventListener('click',function(e){
       db.set[k]=!db.set[k]; save();
       var wxe=document.getElementById('wx-'+k); if(wxe) wxe.classList.toggle('off',!db.set[k]);
       var wsw=el.querySelector('.sw'); if(wsw) wsw.classList.toggle('on',!!db.set[k]); break;
-    case 'monoTog':
-      db.set.mono=!db.set.mono; save();
-      var wg=document.getElementById('wgrp'); if(wg) wg.classList.toggle('mono-w',!!db.set.mono);
-      var ms=el.querySelector('.sw'); if(ms) ms.classList.toggle('on',!!db.set.mono); break;
     case 'setv':
       db.set[k]=(k==='remind')?parseInt(v,10):v; save(); render(); break;
     case 'tog':
@@ -1629,9 +1745,36 @@ document.addEventListener('click',function(e){
 
     /* Profil & Login */
     case 'pickLoginAv':
+      loginPhoto=''; db.photo='';
       var la=document.getElementById('login-avatar'); if(la) la.value=v;
       db.avatar=v;
-      document.querySelectorAll('.login-avs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===v); });
+      render();
+      break;
+    case 'loginPhotoBtn':
+      var lpf=document.getElementById('login-photo-file'); if(lpf) lpf.click();
+      break;
+    case 'loginPhotoDel':
+      loginPhoto=''; db.photo='';
+      render();
+      toast('Foto profil dihapus');
+      break;
+    case 'acceptTerms':
+      if(pendingLogin){
+        db.name=pendingLogin.name;
+        db.level=pendingLogin.level;
+        db.avatar=pendingLogin.avatar;
+        db.photo=pendingLogin.photo;
+        pendingLogin=null;
+      }
+      db.logged=true;
+      db.joined=db.joined||iso(new Date());
+      save();
+      closeModal();
+      go('home');
+      toast('Selamat datang di RapiKan! 🎉');
+      break;
+    case 'mTermsInfo':
+      mTerms(true);
       break;
     case 'pickLoginJob':
       var lj=document.getElementById('login-level'); if(lj) lj.value=v;
@@ -1710,6 +1853,12 @@ function refreshResults(){
 
 document.addEventListener('change',function(e){
   var t=e.target;
+  if(t.id==='login-photo-file'&&t.files&&t.files[0]){
+    readImage(t.files[0],300,function(url){
+      loginPhoto=url; render(); toast('Foto profil dipasang dari galeri! 📸');
+    });
+    t.value='';
+  }
   if(t.id==='ep-file'&&t.files&&t.files[0]){
     readImage(t.files[0],300,function(url){
       tmpPhoto=url; mEdit(); toast('Foto dipilih! Klik Simpan');
@@ -1746,10 +1895,13 @@ document.addEventListener('submit',function(e){
   if(f.hasAttribute('data-login')){
     var nm=f.elements.nama.value.trim();
     if(!nm){ toast('Isi nama Anda terlebih dahulu'); return; }
-    db.name=nm;
-    if(f.elements.level) db.level=f.elements.level.value||'Mahasiswa';
-    if(f.elements.avatar) db.avatar=f.elements.avatar.value||'a0';
-    db.logged=true; db.joined=db.joined||iso(new Date()); save(); go('home');
+    pendingLogin={
+      name:nm,
+      level:f.elements.level?f.elements.level.value:'Mahasiswa',
+      avatar:f.elements.avatar?f.elements.avatar.value:'g1',
+      photo:loginPhoto||db.photo||''
+    };
+    mTerms(false);
   }
 });
 
