@@ -165,7 +165,8 @@ textarea.in{resize:vertical;min-height:70px}
 .folder svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(3px 3px 0 var(--ink))}
 .folder .bk{fill:var(--d)}.folder .fr{fill:var(--c)}
 .folder .bk,.folder .fr{stroke:var(--ink);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.folder .ic{position:absolute;left:16px;top:42px;font-size:30px;line-height:1;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.28))}
+.folder .ic{position:absolute;left:16px;top:40px;line-height:1;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.2))}
+.folder .ic svg{display:block;stroke:#111;stroke-width:2.2}
 .folder .meta{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:6px;max-width:calc(100% - 20px)}
 .folder .bd{min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 6px;flex:none}
 .folder .chip{font-style:normal;font-size:9.5px;font-weight:700;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:6px;background:var(--d);padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -282,11 +283,11 @@ textarea.in{resize:vertical;min-height:70px}
 
 /* ===== EMOTICON & CHIPS ===== */
 .emoin{display:flex;gap:10px;align-items:center}
-.emoin input{text-align:center;font-size:26px;width:76px;flex:none;padding:6px}
+.emoin .prev{width:46px;height:46px;border:1.5px solid var(--ink);border-radius:12px;background:#fff;display:grid;place-items:center;box-shadow:2px 2px 0 var(--ink);flex:none}
 .emoin small{color:#666;font-size:11px;line-height:1.4}
-.emo{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;max-height:136px;overflow:auto;border:1.5px solid var(--ink);border-radius:12px;padding:6px;background:#fff;margin-top:8px}
-.emo button{border:0;background:none;font-size:22px;padding:5px 0;border-radius:8px;line-height:1.1}
-.emo button:active{background:#ffe34d;transform:scale(1.2)}
+.emo{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-height:140px;overflow:auto;border:1.5px solid var(--ink);border-radius:12px;padding:8px;background:#fff;margin-top:8px}
+.emo button{border:1.5px solid #e5e5e5;background:#fff;border-radius:10px;padding:7px 0;display:grid;place-items:center;transition:transform .1s,border-color .1s}
+.emo button:active,.emo button.on{border-color:var(--ink);background:#ffe34d;box-shadow:2px 2px 0 var(--ink);transform:scale(1.05)}
 .chipsj{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chipsj button{border:1.5px solid var(--ink);border-radius:999px;background:#fff;padding:4px 11px;font-size:11.5px;font-weight:600}
 .chipsj button:active{background:#ffe34d}
@@ -385,10 +386,11 @@ details.fq .ans{padding:0 14px 14px;font-size:12px;color:#444;line-height:1.6}
 
 /* Navigasi Bawah */
 .nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:420px;background:#fff;border-top:1.5px solid var(--ink);border-radius:22px 22px 0 0;display:flex;justify-content:space-around;padding:8px 4px calc(10px + env(safe-area-inset-bottom));z-index:20;box-shadow:0 -4px 0 rgba(17,17,17,.06)}
-.nav button{flex:1;min-width:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px 0;color:#888;font-size:9.5px;font-weight:600;white-space:nowrap}
-.nav button .e{font-size:20px;line-height:1;filter:grayscale(1) opacity(.55);padding:3px 10px;border-radius:12px;border:1.5px solid transparent;transition:transform .15s}
-.nav button.on{color:var(--pink);font-weight:800}
-.nav button.on .e{filter:none;background:#ffe3e6;border-color:var(--ink)}
+.nav button{flex:1;min-width:0;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;color:#666;font-size:10px;font-weight:600;white-space:nowrap}
+.nav button .e{display:inline-flex;align-items:center;justify-content:center;width:36px;height:26px;border-radius:12px;border:1.5px solid transparent;transition:transform .12s,background .12s;color:#666}
+.nav button.on{color:var(--ink);font-weight:800}
+.nav button.on .e{background:#ffe3e6;border-color:var(--ink);color:var(--ink);box-shadow:1.5px 1.5px 0 var(--ink)}
+.nav button .e svg{display:block}
 
 .toast{position:fixed;left:50%;bottom:108px;transform:translate(-50%,20px);background:#333;color:#fff;border-radius:10px;padding:10px 18px;font-size:13px;font-weight:500;opacity:0;pointer-events:none;transition:.25s;z-index:60;max-width:88vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
@@ -425,12 +427,12 @@ var CORDER=['pink','yellow','green','blue','purple','orange','gray'];
 
 /* 6 Folder Universal untuk Semua Usia */
 var DEF=[
-  ['Tugas & Catatan','pink','📝'],
-  ['Kotak Sandi','yellow','🔐'],
-  ['Loker Dokumen','green','🪪'],
-  ['Tagihan & Pengingat','blue','⏰'],
-  ['Pinjaman','purple','🤝'],
-  ['Servis & Perawatan','orange','🛠️']
+  ['Tugas & Catatan','pink','memo'],
+  ['Kotak Sandi','yellow','lock'],
+  ['Loker Dokumen','green','idcard'],
+  ['Tagihan & Pengingat','blue','bell'],
+  ['Pinjaman','purple','handshake'],
+  ['Servis & Perawatan','orange','tool']
 ];
 var FREE_LIMIT=15, PLUS_EXTRA=5;
 
@@ -505,12 +507,35 @@ function allItems(){
   return a;
 }
 
+function formatReminderCopy(x, n, d){
+  var fn=(x.f.name||'').toLowerCase(), tit=x.title;
+  if(fn.indexOf('tagihan')!==-1 || fn.indexOf('langganan')!==-1 || /netflix|spotify|youtube|iuran|wifi|pln|kost|bpjs|pajak/i.test(tit)){
+    if(n<0) return 'Langganan '+tit+' sudah lewat tenggat '+Math.abs(n)+' hari!';
+    if(n===0) return 'Langganan '+tit+' jatuh tempo HARI INI!';
+    if(n===1) return 'Langganan '+tit+' habis BESOK, yuk siapkan saldo!';
+    return 'Tagihan '+tit+' jatuh tempo dalam '+n+' hari ('+fmt(d)+')';
+  }
+  if(fn.indexOf('tugas')!==-1 || fn.indexOf('kelas')!==-1 || fn.indexOf('kuliah')!==-1 || /ujian|kuis|kelas|kuliah|rapat|shift/i.test(tit)){
+    if(n<0) return 'Jadwal '+tit+' terlewat';
+    if(n===0){
+      if(x.time) return 'Hari ini pukul '+x.time+': '+tit;
+      return 'Hari ini jadwal: '+tit;
+    }
+    if(n===1) return 'Besok ada jadwal: '+tit+(x.time?' pukul '+x.time:'');
+    return n+' hari lagi: '+tit+(x.time?' ('+x.time+')':'');
+  }
+  if(n<0) return 'Lewat '+Math.abs(n)+' hari: '+x.f.name+' · '+fmt(d);
+  if(n===0) return 'Hari ini: '+x.f.name+(x.time?' · '+x.time:'');
+  if(n===1) return 'Besok: '+x.f.name+(x.time?' · '+x.time:'');
+  return x.f.name+' · '+fmt(d);
+}
+
 function alerts(){
   var a=[];
   allItems().forEach(function(x){
     if(x.done||!x.tgl) return;
     var d=parseISO(x.tgl), n=daysTo(d);
-    if(n<=db.set.remind) a.push({n:n,t:x.title,s:x.f.name+' · '+fmt(d),d:d,i:x.f.icon,fid:x.f.id,id:x.id});
+    if(n<=db.set.remind) a.push({n:n,t:x.title,s:formatReminderCopy(x,n,d),d:d,i:x.f.icon,fid:x.f.id,id:x.id,time:x.time});
   });
   a.sort(function(p,q){ return p.n-q.n; });
   return a;
@@ -656,6 +681,90 @@ function barcodeSVG(seed){
   return '<svg class="barcode" viewBox="0 0 '+x+' 22" preserveAspectRatio="none" fill="#111">'+out+'</svg>';
 }
 
+/* ===== NEO-BRUTALIST VECTOR ICONS (PENGGANTI EMOJI) ===== */
+function icoSVG(k, sz, col){
+  var s=sz||18, c=col||'currentColor';
+  var sw='stroke="'+c+'" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"';
+  var base='<svg class="ico" viewBox="0 0 24 24" width="'+s+'" height="'+s+'" style="display:inline-block;vertical-align:middle">';
+  
+  if(k==='home' || k==='🏠'){
+    return base+'<path d="M3 10.5L12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H4.5A1.5 1.5 0 0 1 3 20v-9.5z" '+sw+'/><path d="M9 21v-6a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v6" '+sw+'/></svg>';
+  }
+  if(k==='folders' || k==='folder' || k==='📁' || k==='Loker Dokumen'){
+    return base+'<path d="M2 7a2 2 0 0 1 2-2h4.5l2 2.5H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7z" '+sw+'/><line x1="2" y1="11" x2="22" y2="11" '+sw+'/></svg>';
+  }
+  if(k==='cal' || k==='calendar' || k==='📅' || k==='agenda'){
+    return base+'<rect x="3" y="4" width="18" height="17" rx="3" '+sw+'/><line x1="16" y1="2" x2="16" y2="6" '+sw+'/><line x1="8" y1="2" x2="8" y2="6" '+sw+'/><line x1="3" y1="9" x2="21" y2="9" '+sw+'/><circle cx="8" cy="14" r="1.2" fill="'+c+'"/><circle cx="12" cy="14" r="1.2" fill="'+c+'"/><circle cx="16" cy="14" r="1.2" fill="'+c+'"/></svg>';
+  }
+  if(k==='widget' || k==='sparkle' || k==='✨'){
+    return base+'<path d="M12 2l2.4 5.6L20 10l-5.6 2.4L12 18l-2.4-5.6L4 10l5.6-2.4z" '+sw+'/><path d="M19 16l.8 1.8 1.8.8-1.8.8-.8 1.8-.8-1.8-1.8-.8 1.8-.8z" '+sw+'/></svg>';
+  }
+  if(k==='settings' || k==='⚙️'){
+    return base+'<circle cx="12" cy="12" r="3" '+sw+'/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" '+sw+'/></svg>';
+  }
+  if(k==='memo' || k==='📝' || k==='task'){
+    return base+'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" '+sw+'/><path d="M14 2v6h6" '+sw+'/><line x1="16" y1="13" x2="8" y2="13" '+sw+'/><line x1="16" y1="17" x2="8" y2="17" '+sw+'/><line x1="10" y1="9" x2="8" y2="9" '+sw+'/></svg>';
+  }
+  if(k==='lock' || k==='🔐' || k==='🔑' || k==='key'){
+    return base+'<rect x="3" y="11" width="18" height="11" rx="3" '+sw+'/><path d="M7 11V7a5 5 0 0 1 10 0v4" '+sw+'/><circle cx="12" cy="16" r="1.5" fill="'+c+'"/></svg>';
+  }
+  if(k==='idcard' || k==='🪪' || k==='doc'){
+    return base+'<rect x="3" y="4" width="18" height="16" rx="3" '+sw+'/><circle cx="9" cy="10" r="2.5" '+sw+'/><line x1="15" y1="9" x2="18" y2="9" '+sw+'/><line x1="15" y1="13" x2="18" y2="13" '+sw+'/><path d="M6 17c0-1.8 1.5-2.8 3-2.8s3 1 3 2.8" '+sw+'/></svg>';
+  }
+  if(k==='bell' || k==='⏰' || k==='bill' || k==='💳'){
+    return base+'<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9" '+sw+'/><path d="M13.73 21a2 2 0 0 1-3.46 0" '+sw+'/></svg>';
+  }
+  if(k==='handshake' || k==='🤝' || k==='loan'){
+    return base+'<path d="M18 11l-3-3a2 2 0 0 0-2.8 0L3 17" '+sw+'/><path d="M6 11l3-3a2 2 0 0 1 2.8 0L21 17" '+sw+'/><path d="M7 14l3 3a2 2 0 0 0 2.8 0l4-4" '+sw+'/></svg>';
+  }
+  if(k==='tool' || k==='🛠️' || k==='🔧' || k==='service'){
+    return base+'<path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z" '+sw+'/></svg>';
+  }
+  if(k==='headphones' || k==='🎧'){
+    return base+'<path d="M3 18v-6a9 9 0 0 1 18 0v6" '+sw+'/><path d="M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3zM3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3z" '+sw+'/></svg>';
+  }
+  if(k==='eye'){
+    return base+'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" '+sw+'/><circle cx="12" cy="12" r="3" '+sw+'/></svg>';
+  }
+  if(k==='eye-off'){
+    return base+'<path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19" '+sw+'/><line x1="1" y1="1" x2="23" y2="23" '+sw+'/></svg>';
+  }
+  if(k==='copy'){
+    return base+'<rect x="9" y="9" width="13" height="13" rx="2" '+sw+'/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" '+sw+'/></svg>';
+  }
+  if(k==='trash'){
+    return base+'<polyline points="3 6 5 6 21 6" '+sw+'/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" '+sw+'/></svg>';
+  }
+  if(k==='search' || k==='🔍'){
+    return base+'<circle cx="11" cy="11" r="8" '+sw+'/><line x1="21" y1="21" x2="16.65" y2="16.65" '+sw+'/></svg>';
+  }
+  if(k==='car' || k==='🚗'){
+    return base+'<rect x="3" y="11" width="18" height="7" rx="2" '+sw+'/><path d="M5 11l2-5h10l2 5" '+sw+'/><circle cx="7.5" cy="18" r="1.5" fill="'+c+'"/><circle cx="16.5" cy="18" r="1.5" fill="'+c+'"/></svg>';
+  }
+  if(k==='motor' || k==='🛵'){
+    return base+'<circle cx="6" cy="17" r="3" '+sw+'/><circle cx="18" cy="17" r="3" '+sw+'/><path d="M6 17l3-7h4l3 7M13 10l-2-4h-2" '+sw+'/></svg>';
+  }
+  if(k==='receipt' || k==='🧾'){
+    return base+'<path d="M4 2v20l3-2 3 2 3-2 3 2 4-2V2l-4 2-3-2-3 2-3-2-3 2z" '+sw+'/><line x1="8" y1="8" x2="16" y2="8" '+sw+'/><line x1="8" y1="12" x2="16" y2="12" '+sw+'/><line x1="8" y1="16" x2="12" y2="16" '+sw+'/></svg>';
+  }
+  if(k==='card' || k==='💳'){
+    return base+'<rect x="2" y="5" width="20" height="14" rx="2" '+sw+'/><line x1="2" y1="10" x2="22" y2="10" '+sw+'/></svg>';
+  }
+  if(k==='book' || k==='📚'){
+    return base+'<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" '+sw+'/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" '+sw+'/></svg>';
+  }
+  if(k==='box' || k==='📦'){
+    return base+'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z" '+sw+'/><polyline points="3.27 6.96 12 12.01 20.73 6.96" '+sw+'/><line x1="12" y1="22.08" x2="12" y2="12" '+sw+'/></svg>';
+  }
+  if(k==='star' || k==='⭐'){
+    return base+'<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" '+sw+'/></svg>';
+  }
+  if(k==='heart' || k==='💖'){
+    return base+'<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" '+sw+'/></svg>';
+  }
+  return '<span class="ico">'+k+'</span>';
+}
+
 /* 5 Logo Badge Y2K Lokal & Universal */
 var LOGOS={
   slayer:'Academic Slayer',
@@ -676,9 +785,8 @@ function idLogoSVG(s){
     o+='<rect x="16" y="9" width="168" height="28" rx="14" fill="#111"/>'+
     '<rect x="14" y="7" width="168" height="28" rx="14" fill="#b5f2d6" stroke="#111" stroke-width="2"/>'+
     '<rect x="18" y="10" width="22" height="22" rx="11" fill="#fff" stroke="#111" stroke-width="1.3"/>'+
-    '<text x="29" y="26" text-anchor="middle" font-size="13">✌️</text>'+
-    '<text x="108" y="23.5" text-anchor="middle" '+ff+' font-weight="900" font-size="16" letter-spacing="0.5" fill="#fff" stroke="#111" stroke-width="4.2" stroke-linejoin="round" paint-order="stroke">WARGA SANTAI</text>'+
-    '<text x="108" y="23.5" text-anchor="middle" '+ff+' font-weight="900" font-size="16" letter-spacing="0.5" fill="#111">WARGA SANTAI</text>'+
+    '<circle cx="24.5" cy="19" r="1.5" fill="#111"/><circle cx="33.5" cy="19" r="1.5" fill="#111"/><path d="M25 24q4 3.5 8 0" stroke="#111" stroke-width="1.5" fill="none" stroke-linecap="round"/>'+
+    '<text x="108" y="24" text-anchor="middle" '+ff+' font-weight="900" font-size="16" letter-spacing="0.5" fill="#ffffff" stroke="#111" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke fill">WARGA SANTAI</text>'+
     '<rect x="62" y="27" width="94" height="7.5" rx="3.7" fill="#00a86b"/>'+
     '<text x="109" y="33" text-anchor="middle" '+ff+' font-weight="800" font-size="5.5" fill="#fff" letter-spacing="0.6">CHILL &amp; PRODUCTIVE</text>'+
     '<polygon points="'+star4(166,13,5)+'" fill="#ffe34d" stroke="#111" stroke-width="1"/>'+
@@ -688,8 +796,7 @@ function idLogoSVG(s){
     '<polygon points="12,9 186,4 182,36 8,41" fill="#ffe34d" stroke="#111" stroke-width="2"/>'+
     '<rect x="14" y="12" width="22" height="13" rx="3" fill="#111" transform="rotate(-3 14 12)"/>'+
     '<text x="25" y="22" text-anchor="middle" '+ff+' font-weight="900" font-size="7.5" fill="#ffe34d" transform="rotate(-3 14 12)">VIP</text>'+
-    '<text x="106" y="23.5" text-anchor="middle" '+ff+' font-weight="900" font-style="italic" font-size="18" letter-spacing="0.5" fill="#fff" stroke="#111" stroke-width="5" stroke-linejoin="round" paint-order="stroke">ANTI DENDA</text>'+
-    '<text x="106" y="23.5" text-anchor="middle" '+ff+' font-weight="900" font-style="italic" font-size="18" letter-spacing="0.5" fill="#111">ANTI DENDA</text>'+
+    '<text x="106" y="24" text-anchor="middle" '+ff+' font-weight="900" font-style="italic" font-size="18" letter-spacing="0.5" fill="#ffffff" stroke="#111" stroke-width="5" stroke-linejoin="round" paint-order="stroke fill">ANTI DENDA</text>'+
     '<rect x="58" y="26.5" width="98" height="8.5" rx="4.2" fill="#111" transform="rotate(-1.8 58 26.5)"/>'+
     '<text x="107" y="33" text-anchor="middle" '+ff+' font-weight="800" font-size="5.8" fill="#ffe34d" letter-spacing="0.6" transform="rotate(-1.8 58 26.5)">ZERO PENALTY CLUB</text>'+
     '<polygon points="'+star4(174,12,5)+'" fill="#ff4d79" stroke="#111" stroke-width="1"/>'+
@@ -700,8 +807,7 @@ function idLogoSVG(s){
     '<circle cx="12" cy="21" r="5.5" fill="var(--idc,#fff7a6)" stroke="#111" stroke-width="1.6"/>'+
     '<circle cx="184" cy="21" r="5.5" fill="var(--idc,#fff7a6)" stroke="#111" stroke-width="1.6"/>'+
     '<rect x="23" y="11" width="1.5" height="20" fill="#fff"/><rect x="26" y="11" width="3" height="20" fill="#fff"/><rect x="31" y="11" width="1.5" height="20" fill="#fff"/>'+
-    '<text x="108" y="22" text-anchor="middle" '+ff+' font-weight="900" font-style="italic" font-size="14.5" letter-spacing="-0.3" fill="#fff" stroke="#111" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke">PEJUANG TGL TUA</text>'+
-    '<text x="108" y="22" text-anchor="middle" '+ff+' font-weight="900" font-style="italic" font-size="14.5" letter-spacing="-0.3" fill="#ffe34d">PEJUANG TGL TUA</text>'+
+    '<text x="108" y="22.5" text-anchor="middle" '+ff+' font-weight="900" font-style="italic" font-size="14.5" letter-spacing="-0.3" fill="#ffe34d" stroke="#111" stroke-width="4.5" stroke-linejoin="round" paint-order="stroke fill">PEJUANG TGL TUA</text>'+
     '<rect x="58" y="26" width="100" height="7.5" rx="3.7" fill="#ffe34d" stroke="#111" stroke-width=".9"/>'+
     '<text x="108" y="32" text-anchor="middle" '+ff+' font-weight="800" font-size="5.5" fill="#111" letter-spacing="0.5">SURVIVOR PASUKAN HEMAT</text>'+
     '<polygon points="'+star4(166,13,4.5)+'" fill="#ffe34d" stroke="#111" stroke-width="1"/>'+
@@ -750,7 +856,7 @@ function ipodHTML(){
   var al=alerts(), cur_=al.length?al[((ipodIdx%al.length)+al.length)%al.length]:null, P=IPODS[db.set.ipod]||IPODS.silver;
   var title=cur_?cur_.t:'Semua Beres!';
   var sub=cur_?cur_.s:'Tidak ada tenggat terdekat ✦';
-  var ic=cur_?cur_.i:'🎧';
+  var ic=cur_?icoSVG(cur_.i,22,'#111'):icoSVG('headphones',22,'#111');
   var pct=cur_?Math.max(6,Math.min(100,Math.round((1-cur_.n/Math.max(db.set.remind,1))*100))):100;
   var l=cur_?(cur_.n>0?'H-'+cur_.n:cur_.n===0?'Hari ini':'Lewat'):'—';
   var r=cur_?fmt(cur_.d).slice(0,6):'';
@@ -771,7 +877,7 @@ function folderHTML(f){
     '<svg viewBox="0 0 180 132" preserveAspectRatio="none">'+
     '<rect class="bk" x="60" y="6" width="114" height="46" rx="9"/>'+
     '<path class="fr" d="M4 22Q4 10 16 10L58 10Q66 10 70 16L76 24Q79 28 86 28L162 28Q174 28 174 40L174 118Q174 126 166 126L12 126Q4 126 4 118Z"/>'+
-    '</svg><span class="ic">'+f.icon+'</span><span class="spk">✦</span>'+
+    '</svg><span class="ic">'+icoSVG(f.icon, 24, '#111')+'</span><span class="spk">✦</span>'+
     '<span class="meta"><b class="bd">'+f.items.length+'</b><i class="chip">'+esc(f.name)+'</i></span></button>';
 }
 
@@ -788,18 +894,18 @@ function itemHTML(f,x){
   var secretButtons='';
   if(x.secret){
     if(!isPeeking) noteDisplay='••••••••';
-    secretButtons='<button class="act-btn" data-a="togglePeek" data-v="'+x.id+'" title="Lihat/Sembunyikan Sandi">'+(isPeeking?'🙈 Sembunyi':'👁️ Lihat')+'</button>'+
-      '<button class="act-btn" data-a="copySecret" data-v="'+x.id+'" title="Salin Sandi">📋 Salin</button>';
+    secretButtons='<button class="act-btn" data-a="togglePeek" data-v="'+x.id+'" title="Lihat/Sembunyikan Sandi">'+(isPeeking?icoSVG('eye-off',12)+' Tutup':icoSVG('eye',12)+' Intip')+'</button>'+
+      '<button class="act-btn" data-a="copySecret" data-v="'+x.id+'" title="Salin Sandi">'+icoSVG('copy',12)+' Salin</button>';
   }
 
-  return '<div class="item'+(x.done?' done':'')+'"><div class="pic" style="--c:'+m.d+'"><span>'+f.icon+'</span></div>'+
+  return '<div class="item'+(x.done?' done':'')+'"><div class="pic" style="--c:'+m.d+'"><span>'+icoSVG(f.icon, 18, '#111')+'</span></div>'+
     '<div class="tx"><b>'+esc(x.title)+'</b>'+
     (x.note?'<div class="subt"><span>'+noteDisplay+'</span>'+secretButtons+'</div>':'')+
-    (x.tgl?'<span class="g">📅 '+fmt(x.tgl)+(x.time?' · ⏰ '+esc(x.time):'')+'</span>':'')+
+    (x.tgl?'<span class="g">'+icoSVG('cal',11)+' '+fmt(x.tgl)+(x.time?' · '+icoSVG('bell',11)+' '+esc(x.time):'')+'</span>':'')+
     '</div>'+tail+
     '<button class="chk'+(x.done?' on':'')+'" data-a="toggleDone" data-v="'+x.id+'" aria-label="Selesai">'+(x.done?'✓':'')+'</button>'+
-    '<button class="del" data-a="mEditItem" data-v="'+x.id+'" aria-label="Edit">✏️</button>'+
-    '<button class="del" data-a="delItem" data-v="'+x.id+'" aria-label="Hapus">🗑</button></div>';
+    '<button class="del" data-a="mEditItem" data-v="'+x.id+'" aria-label="Edit">'+icoSVG('memo',13)+'</button>'+
+    '<button class="del" data-a="delItem" data-v="'+x.id+'" aria-label="Hapus">'+icoSVG('trash',13)+'</button></div>';
 }
 
 /* ======================================================================
@@ -848,7 +954,7 @@ function resultsHTML(){
   return h;
 }
 function selCount(){ var n=0; for(var k in selSet) if(selSet[k]) n++; return n; }
-function fabHTML(n){ return '<button class="fab" data-a="mDelSel" aria-label="Hapus folder terpilih">🗑<b>'+n+'</b></button>'; }
+function fabHTML(n){ return '<button class="fab" data-a="mDelSel" aria-label="Hapus folder terpilih">'+icoSVG('trash',16)+'<b>'+n+'</b></button>'; }
 function updSel(){
   var n=selCount(), i=document.getElementById('selinfo'), b=document.getElementById('selbtn'), t=document.getElementById('trashb'), fw=document.getElementById('fabw');
   if(i) i.textContent=selMode?(n+' dipilih'):'Ketuk Pilih untuk memilih banyak folder';
@@ -860,9 +966,9 @@ function foldersView(){
   var n=selCount();
   return '<div class="mhead"><div class="mrow"><span class="orb" style="--oc:#4fb43c">Folder</span><span class="orb sm" style="--oc:#ff4fa0">'+db.folders.length+' / '+folderLimit()+'</span></div>'+
     '<h1>All Folder</h1><p>Kelola semua arsip dokumen, sandi, dan catatan harian.</p></div>'+
-    '<div class="search"><label class="sbox"><span>🔍</span><input id="q" type="search" placeholder="Cari folder, dokumen, atau sandi..." value="'+esc(query)+'" autocomplete="off"></label>'+
+    '<div class="search"><label class="sbox"><span>'+icoSVG('search',15)+'</span><input id="q" type="search" placeholder="Cari folder, dokumen, atau sandi..." value="'+esc(query)+'" autocomplete="off"></label>'+
     '<button class="addf" data-a="mNewFolder" aria-label="Tambah folder">+</button>'+
-    '<button class="addf trash'+(selMode?' on':'')+'" id="trashb" data-a="selStart" aria-label="Hapus cepat">🗑</button></div>'+
+    '<button class="addf trash'+(selMode?' on':'')+'" id="trashb" data-a="selStart" aria-label="Hapus cepat">'+icoSVG('trash',16)+'</button></div>'+
     '<div class="selbar"><button class="btn mini neutral" id="selbtn" data-a="selToggle">'+(selMode?'Batal':'Pilih')+'</button><span id="selinfo">'+(selMode?n+' dipilih':'Ketuk Pilih untuk memilih banyak folder')+'</span></div>'+
     '<div id="res">'+resultsHTML()+'</div><div id="fabw" class="fabw">'+(selMode&&n>0?fabHTML(n):'')+'</div>';
 }
@@ -876,10 +982,10 @@ function folderView(){
   var items=f.items.slice().sort(function(a,b){ return (a.done-b.done)||((a.tgl||'9999')<(b.tgl||'9999')?-1:1); });
 
   var h='<div class="mhead"><div class="mrow"><button class="back" data-a="go" data-v="folders" aria-label="Kembali">‹</button>'+
-    '<span class="orb sm" style="--oc:#3f7bf0">'+f.icon+' '+esc(f.name)+'</span>'+
-    '<span style="display:flex;gap:8px"><button class="del" data-a="mEditFolder" data-v="'+f.id+'" aria-label="Edit folder" style="width:38px;height:38px">✏️</button>'+
-    '<button class="del" data-a="mDelFolder" data-v="'+f.id+'" aria-label="Hapus folder" style="width:38px;height:38px">🗑</button></span></div>'+
-    '<h1>'+f.icon+' '+esc(f.name)+'</h1><p>'+f.items.length+' catatan tersimpan</p>'+sparkle('right:30px;top:70px;font-size:18px')+'</div>';
+    '<span class="orb sm" style="--oc:#3f7bf0">'+icoSVG(f.icon,13)+' '+esc(f.name)+'</span>'+
+    '<span style="display:flex;gap:8px"><button class="del" data-a="mEditFolder" data-v="'+f.id+'" aria-label="Edit folder" style="width:38px;height:38px">'+icoSVG('memo',15)+'</button>'+
+    '<button class="del" data-a="mDelFolder" data-v="'+f.id+'" aria-label="Hapus folder" style="width:38px;height:38px">'+icoSVG('trash',15)+'</button></span></div>'+
+    '<h1>'+icoSVG(f.icon,28)+' '+esc(f.name)+'</h1><p>'+f.items.length+' catatan tersimpan</p>'+sparkle('right:30px;top:70px;font-size:18px')+'</div>';
 
   /* Form Tambah Fleksibel */
   h+='<div class="sheet" style="--d:'+m.d+'"><div class="holes"><span class="hole"></span><span class="hole"></span></div>'+
@@ -887,7 +993,7 @@ function folderView(){
     '<label class="lb">Judul / Nama Catatan (Wajib)</label><input class="in" id="ni-title" placeholder="mis. Password Netflix, KTP, atau Pajak Motor" maxlength="80">'+
     '<label class="lb">Catatan / Detail Tambahan (Opsional)</label><textarea class="in" id="ni-note" rows="2" placeholder="Tulis rincian, nomor akun, atau password..." maxlength="400"></textarea>'+
     '<div class="two2"><div><label class="lb">Tenggat Waktu (Opsional)</label><input class="in" id="ni-tgl" type="date"></div><div><label class="lb">Jam (Opsional)</label><input class="in" id="ni-time" type="time"></div></div>'+
-    '<label class="chk-row"><input type="checkbox" id="ni-secret"> <span>🔐 Rahasiakan / Sensor teks catatan sebagai Password</span></label>'+
+    '<label class="chk-row"><input type="checkbox" id="ni-secret"> <span>'+icoSVG('lock',13)+' Rahasiakan / Sensor teks catatan sebagai Password</span></label>'+
     '<button type="button" class="btn" data-a="saveNewItem">Simpan ke '+esc(f.name)+'</button></div>';
 
   /* Galeri Lampiran Foto */
@@ -934,7 +1040,7 @@ function calView(){
     '<button class="cb" data-a="calToday">← Hari ini</button></div></div>';
 
   /* Daftar Agenda untuk Tanggal yang Diklik */
-  h+='<div class="sec" style="margin-top:14px"><h3>Agenda: '+HARI[selDateObj.getDay()]+', '+fmt(selDateObj)+'</h3><div style="display:flex;gap:6px"><button class="btn mini neutral" data-a="mBatchSchedule" title="Tempel jadwal sekaligus">📋 Tempel Jadwal</button><button class="btn mini" data-a="mNewItemForDate" data-v="'+calSel+'">+ Tambah</button></div></div>';
+  h+='<div class="sec" style="margin-top:14px"><h3>Agenda: '+HARI[selDateObj.getDay()]+', '+fmt(selDateObj)+'</h3><div style="display:flex;gap:6px"><button class="btn mini neutral" data-a="mBatchSchedule" title="Tempel jadwal sekaligus">'+icoSVG('copy',13)+' Tempel Jadwal</button><button class="btn mini" data-a="mNewItemForDate" data-v="'+calSel+'">+ Tambah</button></div></div>';
   if(!selItems.length){
     h+='<div class="empty" style="margin:0 22px">Tidak ada kegiatan di tanggal ini</div>';
   } else {
@@ -957,8 +1063,8 @@ function widgetView(){
     '<p>Personalisasi tampilan widget iPod dan Kartu Identitas kamu.</p>'+sparkle('right:30px;top:62px;font-size:18px')+'</div>';
 
   h+='<div id="wgrp" class="'+(db.set.mono?'mono-w':'')+'">'+
-    wcap('iPod Classic (Radar Tenggat)','showIpod','🎧')+wx('showIpod',ipodHTML())+
-    wcap('Kartu Identitas','showCard','🪪')+wx('showCard',idCardHTML())+'</div>';
+    wcap('iPod Classic (Radar Tenggat)','showIpod',icoSVG('headphones',14))+wx('showIpod',ipodHTML())+
+    wcap('Kartu Identitas','showCard',icoSVG('idcard',14))+wx('showCard',idCardHTML())+'</div>';
 
   h+='<div class="sec"><h3>Pilihan Warna & Logo</h3></div><div class="pnl">'+
     '<label class="lb">Warna Kartu Identitas</label><div class="swatches">'+IDCOLORS.map(function(c){return '<button class="swt'+(db.set.idColor===c?' on':'')+'" style="background:'+c+'" data-a="setv" data-k="idColor" data-v="'+c+'"></button>';}).join('')+'</div>'+
@@ -1057,25 +1163,27 @@ function closeModal(){
   setTimeout(function(){ if(mTok===t) document.getElementById('modal').innerHTML=''; }, 190);
 }
 
-var EMOJIS=['📁','📝','🔐','🪪','⏰','🤝','🛠️','💳','🧾','📄','🏠','🚗','🛵','🧰','💊','🩺','🛒','☕','🎬','🎵','📚','✈️','💼','💰','📦','🎁','🌱','🎮','📷','⭐','💖','🔑'];
+var FOLDER_ICONS=['memo','lock','idcard','bell','handshake','tool','folder','receipt','card','book','box','car','motor','star','heart','home'];
 
 function mNewFolder(){
   if(db.folders.length>=folderLimit()){ return mUpsell(); }
   nfColor='pink';
-  showModal('<h2>Folder Baru</h2><p>Buat kategori arsip baru.</p>'+
+  showModal('<h2>Folder Baru</h2><p>Buat kategori arsip administrasi baru.</p>'+
     '<label class="lb">Nama Folder</label><input class="in" id="nf-name" maxlength="30" placeholder="mis. Tagihan Kost, Pajak, Kuliah" autocomplete="off">'+
-    '<label class="lb">Emoticon</label><div class="emoin"><input class="in" id="nf-ic" value="📁" maxlength="4"><small>Pilih ikon di bawah atau ketik emoji apapun dari keyboard.</small></div>'+
-    '<div class="emo">'+EMOJIS.map(function(e){ return '<button type="button" data-a="emo" data-v="'+e+'">'+e+'</button>'; }).join('')+'</div>'+
+    '<label class="lb">Ikon Stiker Folder</label><input type="hidden" id="nf-ic" value="folder">'+
+    '<div class="emoin"><div class="prev" id="nf-ic-prev">'+icoSVG('folder',26,'#111')+'</div><small>Pilih salah satu ikon stiker Y2K di bawah untuk menandai folder ini.</small></div>'+
+    '<div class="emo">'+FOLDER_ICONS.map(function(e){ return '<button type="button" class="'+(e==='folder'?'on':'')+'" data-a="emo" data-v="'+e+'">'+icoSVG(e,20,'#111')+'</button>'; }).join('')+'</div>'+
     '<label class="lb">Pilihan Warna Folder</label><div class="swatches" id="nf-sw">'+CORDER.map(function(k){ return '<button class="swt'+(k==='pink'?' on':'')+'" style="background:'+COLORS[k].c+'" data-a="pickColor" data-v="'+k+'"></button>'; }).join('')+'</div>'+
     '<div class="two"><button class="btn neutral" data-a="mclose">Batal</button><button class="btn" data-a="saveFolder">Buat Folder</button></div>');
 }
 function mEditFolder(id){
   var f=findFolder(id); if(!f) return;
   nfColor=f.color;
-  showModal('<h2>Edit Folder</h2><p>Ubah nama, ikon, atau warna folder arsip.</p>'+
+  showModal('<h2>Edit Folder</h2><p>Ubah nama, ikon stiker, atau warna folder arsip.</p>'+
     '<label class="lb">Nama Folder</label><input class="in" id="nf-name" maxlength="30" value="'+esc(f.name)+'">'+
-    '<label class="lb">Emoticon</label><div class="emoin"><input class="in" id="nf-ic" value="'+esc(f.icon)+'" maxlength="4"></div>'+
-    '<div class="emo">'+EMOJIS.map(function(e){ return '<button type="button" data-a="emo" data-v="'+e+'">'+e+'</button>'; }).join('')+'</div>'+
+    '<label class="lb">Ikon Stiker Folder</label><input type="hidden" id="nf-ic" value="'+esc(f.icon)+'">'+
+    '<div class="emoin"><div class="prev" id="nf-ic-prev">'+icoSVG(f.icon,26,'#111')+'</div><small>Pilih ikon stiker Y2K untuk mengganti tanda folder ini.</small></div>'+
+    '<div class="emo">'+FOLDER_ICONS.map(function(e){ return '<button type="button" class="'+(e===f.icon?'on':'')+'" data-a="emo" data-v="'+e+'">'+icoSVG(e,20,'#111')+'</button>'; }).join('')+'</div>'+
     '<label class="lb">Warna Folder</label><div class="swatches" id="nf-sw">'+CORDER.map(function(k){ return '<button class="swt'+(k===nfColor?' on':'')+'" style="background:'+COLORS[k].c+'" data-a="pickColor" data-v="'+k+'"></button>'; }).join('')+'</div>'+
     '<div class="two"><button class="btn neutral" data-a="mclose">Batal</button><button class="btn" data-a="saveFolderEdit" data-v="'+f.id+'">Simpan</button></div>');
 }
@@ -1089,7 +1197,7 @@ function mEditItem(xId){
     '<label class="lb">Judul Catatan</label><input class="in" id="ei-title" value="'+esc(it.title)+'" maxlength="80">'+
     '<label class="lb">Catatan Tambahan</label><textarea class="in" id="ei-note" rows="3" maxlength="400">'+esc(it.note)+'</textarea>'+
     '<div class="two2"><div><label class="lb">Tenggat Tanggal</label><input class="in" id="ei-tgl" type="date" value="'+esc(it.tgl||'')+'"></div><div><label class="lb">Jam</label><input class="in" id="ei-time" type="time" value="'+esc(it.time||'')+'"></div></div>'+
-    '<label class="chk-row"><input type="checkbox" id="ei-secret"'+(it.secret?' checked':'')+'> <span>🔐 Rahasiakan / Sensor teks catatan sebagai Password</span></label>'+
+    '<label class="chk-row"><input type="checkbox" id="ei-secret"'+(it.secret?' checked':'')+'> <span>'+icoSVG('lock',13)+' Rahasiakan / Sensor teks catatan sebagai Password</span></label>'+
     '<div class="two"><button class="btn neutral" data-a="mclose">Batal</button><button class="btn" data-a="saveEditItem" data-v="'+it.id+'">Simpan Perubahan</button></div>');
 }
 
@@ -1272,11 +1380,11 @@ function mDelAcc(){
 /* ======================================================================
    RENDER UTAMA
    ====================================================================== */
-var NAV=[['home','🏠'],['folders','📁'],['cal','📅'],['widget','✨'],['settings','⚙️']];
+var NAV=[['home','home','Beranda'],['folders','folder','All Folder'],['cal','cal','Agenda'],['widget','widget','Widget'],['settings','settings','Setelan']];
 function navHTML(){
   var on=view==='folder'?'folders':view;
   return '<nav class="nav">'+NAV.map(function(n){
-    return '<button data-a="go" data-v="'+n[0]+'" class="'+(on===n[0]?'on':'')+'"><span class="e">'+n[1]+'</span>'+(n[0]==='home'?'Beranda':n[0]==='folders'?'All Folder':n[0]==='cal'?'Agenda':n[0]==='widget'?'Widget':'Setelan')+'</button>';
+    return '<button data-a="go" data-v="'+n[0]+'" class="'+(on===n[0]?'on':'')+'"><span class="e">'+icoSVG(n[1],18)+'</span>'+n[2]+'</button>';
   }).join('')+'</nav>';
 }
 
@@ -1360,19 +1468,22 @@ document.addEventListener('click',function(e){
       for(var i=0;i<sws.length;i++) sws[i].classList.toggle('on',sws[i].dataset.v===v);
       break;
     case 'emo':
-      var ei=document.getElementById('nf-ic'); if(ei) ei.value=v; break;
+      var ei=document.getElementById('nf-ic'); if(ei) ei.value=v;
+      var prev=document.getElementById('nf-ic-prev'); if(prev) prev.innerHTML=icoSVG(v,26,'#111');
+      document.querySelectorAll('.emo button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===v); });
+      break;
     case 'saveFolder':
       var nm=(document.getElementById('nf-name').value||'').trim();
       if(!nm){ toast('Nama folder tidak boleh kosong'); break; }
       if(db.folders.length>=folderLimit()){ mUpsell(); break; }
-      db.folders.push({id:uid(),name:nm,color:nfColor,icon:firstGrapheme(document.getElementById('nf-ic').value),items:[]});
-      save(); closeModal(); render(); toast('Folder "'+nm+'" dibuat! 📁'); break;
+      db.folders.push({id:uid(),name:nm,color:nfColor,icon:(document.getElementById('nf-ic').value||'folder'),items:[]});
+      save(); closeModal(); render(); toast('Folder "'+nm+'" dibuat!'); break;
     case 'saveFolderEdit':
       f=findFolder(v); if(!f) break;
       var nm2=(document.getElementById('nf-name').value||'').trim();
       if(!nm2){ toast('Nama folder tidak boleh kosong'); break; }
-      f.name=nm2; f.color=nfColor; f.icon=firstGrapheme(document.getElementById('nf-ic').value);
-      save(); closeModal(); render(); toast('Folder diperbarui! ✨'); break;
+      f.name=nm2; f.color=nfColor; f.icon=(document.getElementById('nf-ic').value||'folder');
+      save(); closeModal(); render(); toast('Folder diperbarui!'); break;
     case 'delFolder':
       db.folders=db.folders.filter(function(x){ return x.id!==v; });
       imgDelFolder(v).catch(function(){});
