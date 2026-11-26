@@ -80,17 +80,20 @@ input,textarea,select{font-family:inherit}
 .logo-wrap{position:relative;display:inline-block}
 
 /* ===== LOGIN & KUNCI ===== */
-.login-wrap{min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:60px 24px 0;position:relative;overflow:hidden;
+.login-wrap{min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:48px 20px 40px;position:relative;overflow:hidden;
   background:
    radial-gradient(60px 28px at 18% 14%,rgba(255,255,255,.9),transparent 70%),
    radial-gradient(90px 34px at 80% 22%,rgba(255,255,255,.85),transparent 70%),
    radial-gradient(70px 26px at 62% 8%,rgba(255,255,255,.7),transparent 70%),
    linear-gradient(180deg,#6fb3f2 0%,#a9d3ff 48%,#d9f0d0 62%,#e9c8f0 80%,#c7e8b8 100%)}
-.login-card{width:100%;background:#fffdf4;border:1.5px solid var(--ink);border-radius:20px;padding:24px 20px 22px;margin-top:40px;box-shadow:5px 5px 0 var(--ink);position:relative;z-index:2}
+.login-card{width:100%;max-width:380px;background:#fffdf4;border:2px solid var(--ink);border-radius:22px;padding:22px 20px 20px;margin-top:24px;box-shadow:6px 6px 0 var(--ink);position:relative;z-index:2}
 .login-card .orb{margin:0 0 10px}
-.login-card h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:34px;margin:0 0 2px;line-height:1.05}
-.login-card p{margin:0 0 6px;font-size:13px;color:#555}
-.float-f{position:absolute;width:62px;height:46px;border:1.5px solid var(--ink);border-radius:6px;background:var(--c);z-index:1}
+.login-card h2{font-family:var(--serif);font-style:italic;font-weight:400;font-size:32px;margin:0 0 2px;line-height:1.05}
+.login-card p{margin:0 0 8px;font-size:12.5px;color:#555}
+.float-f{position:absolute;width:62px;height:46px;border:1.5px solid var(--ink);border-radius:6px;background:var(--c);z-index:1;box-shadow:3px 3px 0 var(--ink);animation:floatBob 4s ease-in-out infinite}
+.float-f:nth-child(2n){animation-duration:5s;animation-delay:-1.2s}
+.float-f:nth-child(3n){animation-duration:4.5s;animation-delay:-2.4s}
+@keyframes floatBob{0%,100%{transform:rotate(var(--r,0deg)) translateY(0)}50%{transform:rotate(var(--r,0deg)) translateY(-12px)}}
 .float-f::before{content:"";position:absolute;left:-1.5px;top:-9px;width:26px;height:10px;background:var(--c);border:1.5px solid var(--ink);border-bottom:0;border-radius:6px 6px 0 0}
 .lockt{font-family:var(--serif);font-style:italic;font-size:30px;margin:28px 0 8px;text-align:center}
 .dots{display:flex;gap:14px;justify-content:center}
@@ -1135,13 +1138,40 @@ function settingsView(){
    LOGIN & PIN LOCK
    ====================================================================== */
 function loginView(){
-  var fl=[['#a0c4ff','8%','110px'],['#b5e8b0','72%','150px'],['#ffb7ce','40%','60px'],['#ffd97d','80%','60px'],['#d7b3ff','14%','38px'],['#ffb3a7','60%','28px']];
-  var fh=fl.map(function(f,i){ return '<span class="float-f" style="--c:'+f[0]+';left:'+f[1]+';bottom:'+f[2]+';transform:rotate('+(i%2?8:-8)+'deg)"></span>'; }).join('');
+  var fl=[
+    ['#a0c4ff','6%','130px','-8deg'],
+    ['#b5e8b0','78%','160px','10deg'],
+    ['#ffb7ce','2%','35px','12deg'],
+    ['#ffd97d','80%','45px','-10deg'],
+    ['#d7b3ff','44%','15px','6deg'],
+    ['#ffb3a7','66%','100px','-6deg']
+  ];
+  var fh=fl.map(function(f){ return '<span class="float-f" style="--c:'+f[0]+';left:'+f[1]+';bottom:'+f[2]+';--r:'+f[3]+';transform:rotate('+f[3]+')"></span>'; }).join('');
+  var selAv=db.avatar||'a0';
+  var selJob=db.level||'Mahasiswa';
+  var jobs=['Mahasiswa','Siswa','Karyawan','Freelancer','Umum'];
+
   return '<div class="login-wrap"><span class="logo-wrap">'+logoHTML(true)+''+
     sparkle('right:-16px;top:-14px;font-size:26px')+sparkle('left:-12px;bottom:-6px;font-size:17px;animation-delay:.9s','★')+'</span>'+
-    '<form class="login-card" data-login="1" autocomplete="off"><span class="orb" style="--oc:#3f7bf0">Selamat Datang</span><h2>Halo!</h2><p>Masukkan nama Anda untuk memulai RapiKan.</p>'+
-    '<label class="lb">Nama Lengkap / Panggilan</label><input class="in" name="nama" type="text" placeholder="mis. Iqbal" maxlength="24" value="'+esc(db.name)+'">'+
-    '<button class="btn" type="submit">Buka RapiKan</button></form>'+fh+'</div>';
+    '<form class="login-card" data-login="1" autocomplete="off">'+
+    '<span class="orb sm" style="--oc:#ff4fa0">✦ ID Club 2026 ✦</span>'+
+    '<h2>Bikin Kartu ID-mu!</h2>'+
+    '<p>Mulai atur berkas, tagihan, dan jadwal harianmu.</p>'+
+    '<label class="lb">Pilih Karakter Avatar</label>'+
+    '<input type="hidden" name="avatar" id="login-avatar" value="'+selAv+'">'+
+    '<div class="avs login-avs" style="margin-bottom:6px">'+Object.keys(HAIR).map(function(k){
+      return '<button type="button" data-a="pickLoginAv" data-v="'+k+'" class="'+(selAv===k?'on':'')+'">'+avatarSVG(k)+'</button>';
+    }).join('')+'</div>'+
+    '<label class="lb">Nama Lengkap / Panggilan</label>'+
+    '<input class="in" name="nama" type="text" placeholder="mis. Iqbal" maxlength="24" value="'+esc(db.name)+'" autofocus>'+
+    '<label class="lb">Status / Profesi</label>'+
+    '<input type="hidden" name="level" id="login-level" value="'+esc(selJob)+'">'+
+    '<div class="chipsj login-chips">'+jobs.map(function(j){
+      return '<button type="button" data-a="pickLoginJob" data-v="'+j+'" class="'+(selJob===j?'on':'')+'">'+j+'</button>';
+    }).join('')+'</div>'+
+    '<button class="btn" type="submit" style="margin-top:20px">Buka RapiKan 🚀</button>'+
+    '<div style="text-align:center;font-size:11px;color:#666;margin-top:12px;font-weight:500">🔒 100% Offline &amp; Privat · Data tersimpan aman di HP-mu</div>'+
+    '</form>'+fh+'</div>';
 }
 function lockView(){
   var d=''; for(var i=0;i<4;i++) d+='<i class="'+(i<pinBuf.length?'on':'')+'"></i>';
@@ -1597,7 +1627,17 @@ document.addEventListener('click',function(e){
     case 'subscribe':
       db.plus=true; save(); closeModal(); render(); toast('Kuota ekstra aktif! 🚀'); break;
 
-    /* Profil */
+    /* Profil & Login */
+    case 'pickLoginAv':
+      var la=document.getElementById('login-avatar'); if(la) la.value=v;
+      db.avatar=v;
+      document.querySelectorAll('.login-avs button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===v); });
+      break;
+    case 'pickLoginJob':
+      var lj=document.getElementById('login-level'); if(lj) lj.value=v;
+      db.level=v;
+      document.querySelectorAll('.login-chips button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===v); });
+      break;
     case 'mEdit': mEdit(); break;
     case 'jobpick': var ji=document.getElementById('ep-level'); if(ji) ji.value=v; break;
     case 'avpick':
@@ -1706,7 +1746,10 @@ document.addEventListener('submit',function(e){
   if(f.hasAttribute('data-login')){
     var nm=f.elements.nama.value.trim();
     if(!nm){ toast('Isi nama Anda terlebih dahulu'); return; }
-    db.name=nm; db.logged=true; db.joined=db.joined||iso(new Date()); save(); go('home');
+    db.name=nm;
+    if(f.elements.level) db.level=f.elements.level.value||'Mahasiswa';
+    if(f.elements.avatar) db.avatar=f.elements.avatar.value||'a0';
+    db.logged=true; db.joined=db.joined||iso(new Date()); save(); go('home');
   }
 });
 
