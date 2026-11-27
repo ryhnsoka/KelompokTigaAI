@@ -443,10 +443,10 @@ var FREE_LIMIT=15, PLUS_EXTRA=5;
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 function blank(){
   return {
-    v:3,logged:false,name:'',joined:'',birthday:'',level:'Mahasiswa',bio:'',email:'',avatar:'a0',photo:'',fired:{},
+    v:3,logged:false,name:'',pass:'',passHint:'',idSetupDone:false,joined:'',birthday:'',level:'Mahasiswa',bio:'',email:'',avatar:'g1',photo:'',fired:{},
     folders:DEF.map(function(f){ return {id:uid(),name:f[0],color:f[1],icon:f[2],items:[]}; }),
     plus:false,
-    set:{remind:7,sound:true,haptic:true,lang:'id',mono:false,pin:'',idColor:'#fff7a6',logo:'slayer',ipod:'silver',sparkle:true,showIpod:true,showCard:true,bg:'paper',fontSize:'md'}
+    set:{remind:7,sound:true,haptic:true,lang:'id',pin:'',idColor:'#fff7a6',logo:'slayer',ipod:'silver',sparkle:true,showIpod:true,showCard:true,bg:'paper',fontSize:'md'}
   };
 }
 
@@ -461,7 +461,7 @@ function load(){
     var d2=JSON.parse(localStorage.getItem(OLD2))||JSON.parse(localStorage.getItem(OLD1));
     if(d2&&d2.folders){
       b.name=d2.name||''; b.logged=!!d2.logged; b.birthday=d2.birthday||''; b.level=d2.level||'Mahasiswa';
-      b.avatar=d2.avatar||'a0'; b.photo=d2.photo||''; b.folders=d2.folders;
+      b.avatar=d2.avatar||'g1'; b.photo=d2.photo||''; b.folders=d2.folders;
       if(d2.set) b.set=Object.assign(b.set,d2.set);
       return b;
     }
@@ -474,10 +474,10 @@ var db=load();
 /* ======================================================================
    STATE APLIKASI
    ====================================================================== */
-var view=!db.logged?'login':(db.set.pin?'lock':'home');
+var view=!db.logged?'auth':(db.set.pin?'lock':'home');
 var cur=null, query='', pinBuf='', ipodIdx=0;
 var calY=new Date().getFullYear(), calM=new Date().getMonth(), calSel='';
-var nfColor='pink', tmpAv='a0', tmpPhoto='';
+var nfColor='pink', tmpAv='g1', tmpPhoto='';
 var selMode=false, selSet={}, fresh=false;
 var peekSecrets={}; /* Menyimpan id item yang sandinya sedang diintip */
 
@@ -497,6 +497,7 @@ function daysTo(d){ return Math.round((d-todayStart())/86400000); }
 function nLabel(n){ return n>0?n+' hari lagi':n===0?'Hari ini':'Terlewat '+(-n)+' hari'; }
 function hash(s){ var h=7; s=String(s); for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
 function pinHash(p){ return String(hash('rpk'+p)); }
+function passHash(p){ return String(hash('rpk_pass_'+String(p))); }
 
 function toast(msg){
   var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
@@ -1172,6 +1173,7 @@ function settingsView(){
 
   h+='<div class="sec"><h3>Akun & Profil</h3></div><div class="scard">'+
     srow('Edit Profil','Nama, avatar/foto, profesi, tanggal lahir, bio',chev(),'data-a="mEdit"')+
+    srow('Kata Sandi Akun',db.pass?'Ubah kata sandi atau pengingat akun':'Pasang kata sandi masuk akun',chev(),'data-a="mChangePass"')+
     srow('Kunci Aplikasi (PIN)',s.pin?'PIN aktif (Aplikasi terkunci saat dibuka)':'Kunci aplikasi dengan 4 angka PIN',sw(!!s.pin),'data-a="mPin"')+'</div>';
 
   h+='<div class="sec"><h3>Tampilan & Kenyamanan</h3></div><div class="scard">'+
@@ -1208,12 +1210,92 @@ function settingsView(){
 }
 
 /* ======================================================================
-   LOGIN & PIN LOCK
+   AUTENTIKASI & SETUP KARTU ID
    ====================================================================== */
 var loginPhoto = '';
 var pendingLogin = null;
+var peekAuthPass = false;
 
-function loginView(){
+function authView(){
+  var fl=[
+    ['#a0c4ff','6%','130px','-8deg'],
+    ['#b5e8b0','78%','160px','10deg'],
+    ['#ffb7ce','2%','35px','12deg'],
+    ['#ffd97d','80%','45px','-10deg'],
+    ['#d7b3ff','44%','15px','6deg'],
+    ['#ffb3a7','66%','100px','-6deg']
+  ];
+  var fh=fl.map(function(f){ return '<span class="float-f" style="--c:'+f[0]+';left:'+f[1]+';bottom:'+f[2]+';--r:'+f[3]+';transform:rotate('+f[3]+')"></span>'; }).join('');
+  var hasAcc = !!(db.name && db.pass);
+
+  return '<div class="login-wrap"><span class="logo-wrap">'+logoHTML(true)+''+
+    sparkle('right:-16px;top:-14px;font-size:26px')+sparkle('left:-12px;bottom:-6px;font-size:17px;animation-delay:.9s','★')+'</span>'+
+    '<form class="login-card" data-auth="1" autocomplete="off">'+
+    '<span class="orb sm" style="--oc:#3f7bf0">✦ '+(hasAcc ? 'Masuk Akun' : 'Akun Baru')+' ✦</span>'+
+    '<h2>'+(hasAcc ? 'Selamat Datang!' : 'Mulai RapiKan')+'</h2>'+
+    '<p>'+(hasAcc ? 'Masukkan nama dan kata sandi akun HP ini.' : 'Buat akun arsip administrasi pribadi Anda.')+'</p>'+
+    
+    '<label class="lb">Nama</label>'+
+    '<input class="in" name="nama" id="auth-name" type="text" placeholder="mis. Iqbal" maxlength="24" value="'+esc(db.name)+'" autofocus>'+
+    
+    '<label class="lb">Kata Sandi</label>'+
+    '<div style="position:relative;display:flex;align-items:center">'+
+      '<input class="in" name="pass" id="auth-pass" type="'+(peekAuthPass?'text':'password')+'" placeholder="Masukkan kata sandi..." maxlength="32" style="padding-right:44px">'+
+      '<button type="button" data-a="toggleAuthPeek" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:18px;color:#555;padding:6px;cursor:pointer" title="Lihat/Sembunyikan sandi">'+(peekAuthPass?'🙈':'👁️')+'</button>'+
+    '</div>'+
+
+    (!hasAcc ?
+      '<label class="lb">Pengingat Sandi (Opsional)</label>'+
+      '<input class="in" name="hint" id="auth-hint" type="text" placeholder="mis. Nama kucing atau makanan favorit" maxlength="40" value="'+esc(db.passHint)+'">'+
+      '<small style="display:block;font-size:10.5px;color:#777;margin-top:4px">*Berguna jika Anda lupa kata sandi nanti.</small>'
+      :
+      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">'+
+        (db.passHint ? '<button type="button" class="linkb" data-a="showPassHint" style="padding:0;font-size:11.5px">Lupa kata sandi?</button>' : '<span></span>')+
+        '<button type="button" class="linkb" data-a="resetAccPrompt" style="padding:0;font-size:11px;color:#888">Ganti Akun</button>'+
+      '</div>'
+    )+
+
+    '<button class="btn" type="submit" style="margin-top:20px">'+(hasAcc ? 'Masuk ke RapiKan 🚀' : 'Buka RapiKan 🚀')+'</button>'+
+    '<div style="text-align:center;font-size:11px;color:#666;margin-top:12px;font-weight:500">🔒 100% Offline &amp; Privat · Sandi tersimpan aman di HP ini</div>'+
+    '</form>'+fh+'</div>';
+}
+
+function cardChoiceView(){
+  var fl=[
+    ['#a0c4ff','6%','130px','-8deg'],
+    ['#b5e8b0','78%','160px','10deg'],
+    ['#ffb7ce','2%','35px','12deg'],
+    ['#ffd97d','80%','45px','-10deg'],
+    ['#d7b3ff','44%','15px','6deg'],
+    ['#ffb3a7','66%','100px','-6deg']
+  ];
+  var fh=fl.map(function(f){ return '<span class="float-f" style="--c:'+f[0]+';left:'+f[1]+';bottom:'+f[2]+';--r:'+f[3]+';transform:rotate('+f[3]+')"></span>'; }).join('');
+
+  return '<div class="login-wrap"><span class="logo-wrap">'+logoHTML(true)+''+
+    sparkle('right:-16px;top:-14px;font-size:26px')+sparkle('left:-12px;bottom:-6px;font-size:17px;animation-delay:.9s','★')+'</span>'+
+    '<div class="login-card" style="text-align:center">'+
+    '<span class="orb sm" style="--oc:#ff4fa0">✦ Kartu Identitas ✦</span>'+
+    '<h2 style="margin-top:6px">Hai, '+esc(db.name)+'! 👋</h2>'+
+    '<p style="font-size:13px;line-height:1.5;margin:8px 0 16px">Kartu ID RapiKan kamu belum diatur. Mau buat avatar karakter unik atau pasang foto galerimu sekarang?</p>'+
+    
+    '<div style="background:#fff;border:1.5px solid var(--ink);border-radius:16px;padding:14px;box-shadow:3px 3px 0 var(--ink);display:flex;align-items:center;gap:12px;text-align:left;margin-bottom:18px">'+
+      avatarSVG(db.avatar||'g1','sm')+
+      '<div style="flex:1;min-width:0">'+
+        '<b style="display:block;font-size:13px">'+esc(db.name)+'</b>'+
+        '<small style="display:block;font-size:11px;color:#555;margin-top:2px">Kartu Identitas Y2K siap dipersonalisasi</small>'+
+      '</div>'+
+    '</div>'+
+
+    '<div style="display:flex;flex-direction:column;gap:10px">'+
+      '<button type="button" class="btn" data-a="startCardSetup" style="margin:0;min-height:50px">🪪 Bikin Kartu ID Sekarang</button>'+
+      '<button type="button" class="btn neutral" data-a="skipCardSetup" style="margin:0;min-height:48px">Lewati Dulu, Langsung ke Beranda ➔</button>'+
+    '</div>'+
+    
+    '<small style="display:block;font-size:10.5px;color:#777;margin-top:14px">Kamu bisa mengatur Kartu ID kapan saja lewat menu Widget atau Profil.</small>'+
+    '</div>'+fh+'</div>';
+}
+
+function cardSetupView(){
   var fl=[
     ['#a0c4ff','6%','130px','-8deg'],
     ['#b5e8b0','78%','160px','10deg'],
@@ -1231,10 +1313,11 @@ function loginView(){
 
   return '<div class="login-wrap"><span class="logo-wrap">'+logoHTML(true)+''+
     sparkle('right:-16px;top:-14px;font-size:26px')+sparkle('left:-12px;bottom:-6px;font-size:17px;animation-delay:.9s','★')+'</span>'+
-    '<form class="login-card" data-login="1" autocomplete="off">'+
+    '<form class="login-card" data-card-setup="1" autocomplete="off">'+
     '<span class="orb sm" style="--oc:#ff4fa0">✦ ID Club 2026 ✦</span>'+
     '<h2>Bikin Kartu ID-mu!</h2>'+
-    '<p>Mulai atur berkas, tagihan, dan jadwal harianmu.</p>'+
+    '<p>Personalisasi karakter avatar, foto galeri, dan statusmu.</p>'+
+    
     '<div style="display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:10px 12px;box-shadow:3px 3px 0 var(--ink);margin:12px 0 14px">'+
       '<div style="flex:none">'+(curPic?'<img class="avatar sm" src="'+curPic+'" alt="" style="object-fit:cover">':avatarSVG(selAv,'sm'))+'</div>'+
       '<div style="flex:1;min-width:0">'+
@@ -1246,20 +1329,23 @@ function loginView(){
         '</div>'+
       '</div>'+
     '</div>'+
-    '<label class="lb">Atau Pilih Karakter Avatar</label>'+
+
+    '<label class="lb">Pilih Karakter Avatar</label>'+
     '<input type="hidden" name="avatar" id="login-avatar" value="'+selAv+'">'+
     '<div class="avs login-avs" style="margin-bottom:8px">'+Object.keys(AVATARS).map(function(k){
       return '<button type="button" data-a="pickLoginAv" data-v="'+k+'" class="'+(!curPic&&selAv===k?'on':'')+'" title="'+AVATARS[k].name+'">'+avatarSVG(k)+'</button>';
     }).join('')+'</div>'+
-    '<label class="lb">Nama Lengkap / Panggilan</label>'+
-    '<input class="in" name="nama" type="text" placeholder="mis. Iqbal" maxlength="24" value="'+esc(db.name)+'" autofocus>'+
+
     '<label class="lb">Status / Profesi</label>'+
     '<input type="hidden" name="level" id="login-level" value="'+esc(selJob)+'">'+
     '<div class="chipsj login-chips">'+jobs.map(function(j){
       return '<button type="button" data-a="pickLoginJob" data-v="'+j+'" class="'+(selJob===j?'on':'')+'">'+j+'</button>';
     }).join('')+'</div>'+
-    '<button class="btn" type="submit" style="margin-top:20px">Buka RapiKan 🚀</button>'+
-    '<div style="text-align:center;font-size:11px;color:#666;margin-top:12px;font-weight:500">🔒 100% Offline &amp; Privat · Syarat &amp; Privasi disetujui sebelum masuk</div>'+
+
+    '<div class="two" style="margin-top:20px">'+
+      '<button type="button" class="btn neutral" data-a="skipCardSetup">Lewati</button>'+
+      '<button class="btn" type="submit">Selesai &amp; Buka 🚀</button>'+
+    '</div>'+
     '</form>'+fh+'</div>';
 }
 function lockView(){
@@ -1503,6 +1589,14 @@ function mEdit(){
     '<div class="two"><button class="btn neutral" data-a="mclose">Batal</button><button class="btn" data-a="saveProfile">Simpan</button></div></div>');
 }
 
+function mChangePass(){
+  showModal('<h2>Kata Sandi Akun</h2><p>Atur kata sandi masuk untuk mengunci arsip di HP ini.</p>'+
+    (db.pass ? '<label class="lb">Kata Sandi Lama</label><input class="in" id="cp-old" type="password" placeholder="Masukkan kata sandi lama...">' : '')+
+    '<label class="lb">Kata Sandi Baru</label><input class="in" id="cp-new" type="password" placeholder="Kata sandi baru...">'+
+    '<label class="lb">Pengingat Sandi (Hint)</label><input class="in" id="cp-hint" type="text" placeholder="mis. Makanan favorit atau nama kucing" value="'+esc(db.passHint)+'">'+
+    '<div class="two"><button class="btn neutral" data-a="mclose">Batal</button><button class="btn" data-a="saveNewPass">Simpan Sandi</button></div>');
+}
+
 function mPin(){
   if(db.set.pin){
     showModal('<h2>Matikan Kunci PIN</h2><p>Masukkan PIN saat ini untuk mematikan kunci.</p>'+
@@ -1539,13 +1633,18 @@ function navHTML(){
 }
 
 function render(){
-  var app=document.getElementById('app'), plain=(view==='login'||view==='lock');
+  var app=document.getElementById('app'), plain=(view==='auth'||view==='login'||view==='cardChoice'||view==='cardSetup'||view==='lock');
   var bg=db.set.bg||'paper', fs=db.set.fontSize||'md';
   document.body.className='bg-'+bg+' fs-'+fs;
   app.className='app'+(plain?' login':'')+(db.set.sparkle?'':' nosp')+' bg-'+bg+' fs-'+fs;
   var pc=fresh?(view==='folder'?' pg-folder':' pg-in'):'';
   if(plain){
-    app.innerHTML='<div class="pgw'+pc+'">'+(view==='login'?loginView():lockView())+'</div>';
+    var content=authView();
+    if(view==='cardChoice') content=cardChoiceView();
+    else if(view==='cardSetup') content=cardSetupView();
+    else if(view==='lock') content=lockView();
+    else if(view==='auth'||view==='login') content=authView();
+    app.innerHTML='<div class="pgw'+pc+'">'+content+'</div>';
     fresh=false; return;
   }
   var body=view==='home'?homeView():view==='folders'?foldersView():view==='folder'?folderView():view==='cal'?calView():view==='widget'?widgetView():settingsView();
@@ -1744,6 +1843,46 @@ document.addEventListener('click',function(e){
       db.plus=true; save(); closeModal(); render(); toast('Kuota ekstra aktif! 🚀'); break;
 
     /* Profil & Login */
+    case 'toggleAuthPeek':
+      peekAuthPass=!peekAuthPass;
+      var ap=document.getElementById('auth-pass');
+      if(ap) ap.type=peekAuthPass?'text':'password';
+      el.textContent=peekAuthPass?'🙈':'👁️';
+      break;
+    case 'showPassHint':
+      if(db.passHint){
+        showModal('<h2>Pengingat Sandi</h2><p>Pengingat kata sandi yang Anda buat:</p><div class="note" style="font-size:14px;color:var(--ink);font-weight:700;margin:14px 0">'+esc(db.passHint)+'</div><button class="btn" data-a="mclose">Tutup</button>');
+      } else {
+        toast('Tidak ada pengingat sandi yang tersimpan');
+      }
+      break;
+    case 'resetAccPrompt':
+      showModal('<h2>Ganti Akun?</h2><p>Buat kata sandi baru atau ganti akun di HP ini.</p><div class="two"><button class="btn neutral" data-a="mclose">Batal</button><button class="btn" data-a="confirmResetAcc">Ya, Buat Baru</button></div>');
+      break;
+    case 'confirmResetAcc':
+      db.pass='';
+      db.passHint='';
+      db.idSetupDone=false;
+      save();
+      closeModal();
+      view='auth';
+      render();
+      toast('Silakan atur nama dan sandi baru');
+      break;
+    case 'startCardSetup':
+      view='cardSetup';
+      render();
+      break;
+    case 'skipCardSetup':
+      db.idSetupDone=true;
+      db.avatar=db.avatar||'g1';
+      db.level=db.level||'Mahasiswa';
+      db.logged=true;
+      db.joined=db.joined||iso(new Date());
+      save();
+      go('home');
+      toast('Selamat datang di RapiKan! Kartu ID bisa diatur nanti ✨');
+      break;
     case 'pickLoginAv':
       loginPhoto=''; db.photo='';
       var la=document.getElementById('login-avatar'); if(la) la.value=v;
@@ -1760,12 +1899,12 @@ document.addEventListener('click',function(e){
       break;
     case 'acceptTerms':
       if(pendingLogin){
-        db.name=pendingLogin.name;
-        db.level=pendingLogin.level;
-        db.avatar=pendingLogin.avatar;
-        db.photo=pendingLogin.photo;
+        db.level=pendingLogin.level||'Mahasiswa';
+        db.avatar=pendingLogin.avatar||'g1';
+        db.photo=pendingLogin.photo||'';
         pendingLogin=null;
       }
+      db.idSetupDone=true;
       db.logged=true;
       db.joined=db.joined||iso(new Date());
       save();
@@ -1800,6 +1939,19 @@ document.addEventListener('click',function(e){
       db.avatar=tmpAv; db.photo=tmpPhoto;
       save(); closeModal(); render(); toast('Profil tersimpan! ✨'); break;
 
+    /* Kata Sandi Akun */
+    case 'mChangePass': mChangePass(); break;
+    case 'saveNewPass':
+      var oldP=document.getElementById('cp-old');
+      if(db.pass&&oldP&&passHash((oldP.value||'').trim())!==db.pass){
+        toast('Kata sandi lama salah!'); break;
+      }
+      var newP=(document.getElementById('cp-new').value||'').trim();
+      if(!newP){ toast('Kata sandi baru tidak boleh kosong'); break; }
+      db.pass=passHash(newP);
+      db.passHint=(document.getElementById('cp-hint').value||'').trim();
+      save(); closeModal(); render(); toast('Kata sandi berhasil disimpan! 🔒'); break;
+
     /* PIN Lock */
     case 'mPin': mPin(); break;
     case 'pinOn':
@@ -1828,12 +1980,12 @@ document.addEventListener('click',function(e){
     case 'ics': exportICS(); break;
     case 'clearCache':
       try{ sessionStorage.clear(); }catch(x){} toast('Cache dibersihkan'); break;
-    case 'logout': db.logged=false; save(); view='login'; render(); break;
+    case 'logout': db.logged=false; save(); view='auth'; render(); break;
     case 'mDelAcc': mDelAcc(); break;
     case 'delAcc':
       try{ localStorage.removeItem(KEY); localStorage.removeItem(OLD2); }catch(x){}
       imgClear().catch(function(){});
-      closeModal(); db=blank(); view='login'; render(); toast('Semua data berhasil dibersihkan'); break;
+      closeModal(); db=blank(); view='auth'; render(); toast('Semua data berhasil dibersihkan'); break;
     case 'mFb': mFb(); break;
     case 'fbSend':
       var ft=(document.getElementById('fb-t').value||'').trim();
@@ -1892,11 +2044,43 @@ document.addEventListener('change',function(e){
 
 document.addEventListener('submit',function(e){
   var f=e.target; e.preventDefault();
-  if(f.hasAttribute('data-login')){
-    var nm=f.elements.nama.value.trim();
-    if(!nm){ toast('Isi nama Anda terlebih dahulu'); return; }
+
+  if(f.hasAttribute('data-auth')){
+    var nm=(f.elements.nama.value||'').trim();
+    if(!nm){ toast('Nama wajib diisi'); return; }
+    var pass=(f.elements.pass.value||'').trim();
+    if(!pass){ toast('Kata sandi wajib diisi'); return; }
+
+    var hasAcc=!!(db.name&&db.pass);
+    if(hasAcc){
+      if(passHash(pass)!==db.pass){
+        toast('Kata sandi salah! Cek pengingat jika lupa');
+        return;
+      }
+      db.name=nm;
+      save();
+      if(db.idSetupDone){
+        db.logged=true;
+        save();
+        go('home');
+        toast('Selamat datang kembali, '+db.name+'! 👋');
+      } else {
+        view='cardChoice';
+        render();
+      }
+    } else {
+      db.name=nm;
+      db.pass=passHash(pass);
+      db.passHint=(f.elements.hint?f.elements.hint.value:'').trim();
+      db.joined=db.joined||iso(new Date());
+      save();
+      view='cardChoice';
+      render();
+    }
+  }
+
+  if(f.hasAttribute('data-card-setup')){
     pendingLogin={
-      name:nm,
       level:f.elements.level?f.elements.level.value:'Mahasiswa',
       avatar:f.elements.avatar?f.elements.avatar.value:'g1',
       photo:loginPhoto||db.photo||''
