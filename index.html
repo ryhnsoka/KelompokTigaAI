@@ -438,14 +438,12 @@ var DEF=[
   ['Pinjaman','purple','handshake'],
   ['Servis & Perawatan','orange','tool']
 ];
-var FREE_LIMIT=15, PLUS_EXTRA=5;
 
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 function blank(){
   return {
-    v:3,logged:false,name:'',pass:'',passHint:'',idSetupDone:false,joined:'',birthday:'',level:'Mahasiswa',bio:'',email:'',avatar:'g1',photo:'',fired:{},
+    v:3,logged:false,name:'',idSetupDone:false,joined:'',birthday:'',level:'Mahasiswa',bio:'',email:'',avatar:'g1',photo:'',fired:{},
     folders:DEF.map(function(f){ return {id:uid(),name:f[0],color:f[1],icon:f[2],items:[]}; }),
-    plus:false,
     set:{remind:7,sound:true,haptic:true,lang:'id',pin:'',idColor:'#fff7a6',logo:'slayer',ipod:'silver',sparkle:true,showIpod:true,showCard:true,bg:'paper',fontSize:'md'}
   };
 }
@@ -497,14 +495,12 @@ function daysTo(d){ return Math.round((d-todayStart())/86400000); }
 function nLabel(n){ return n>0?n+' hari lagi':n===0?'Hari ini':'Terlewat '+(-n)+' hari'; }
 function hash(s){ var h=7; s=String(s); for(var i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; }
 function pinHash(p){ return String(hash('rpk'+p)); }
-function passHash(p){ return String(hash('rpk_pass_'+String(p))); }
 
 function toast(msg){
   var t=document.getElementById('toast'); t.textContent=msg; t.classList.add('show');
   clearTimeout(toast._t); toast._t=setTimeout(function(){ t.classList.remove('show'); }, 2200);
 }
 function sparkle(style,ch){ return '<span class="sp" style="'+style+'">'+(ch||'✦')+'</span>'; }
-function folderLimit(){ return FREE_LIMIT+(db.plus?PLUS_EXTRA:0); }
 function findFolder(id){ for(var i=0;i<db.folders.length;i++) if(db.folders[i].id===id) return db.folders[i]; return null; }
 
 function allItems(){
@@ -624,6 +620,7 @@ function imgsOf(fid){ return idbReq('readonly',function(s){ return s.index('fid'
 function imgGet(id){ return idbReq('readonly',function(s){ return s.get(id); }); }
 function imgPut(o){ return idbReq('readwrite',function(s){ return s.put(o); }); }
 function imgDel(id){ return idbReq('readwrite',function(s){ return s.delete(id); }); }
+function imgGetAll(){ return idbReq('readonly',function(s){ return s.getAll(); }).then(function(a){ return a||[]; }); }
 function imgClear(){ return idbReq('readwrite',function(s){ return s.clear(); }); }
 function imgDelFolder(fid){ return imgsOf(fid).then(function(a){ return Promise.all(a.map(function(x){ return imgDel(x.id); })); }); }
 
@@ -1041,7 +1038,7 @@ function updSel(){
 }
 function foldersView(){
   var n=selCount();
-  return '<div class="mhead"><div class="mrow"><span class="orb" style="--oc:#4fb43c">Folder</span><span class="orb sm" style="--oc:#ff4fa0">'+db.folders.length+' / '+folderLimit()+'</span></div>'+
+  return '<div class="mhead"><div class="mrow"><span class="orb" style="--oc:#4fb43c">Folder</span><span class="orb sm" style="--oc:#ff4fa0">'+db.folders.length+' Folder</span></div>'+
     '<h1>All Folder</h1><p>Kelola semua arsip dokumen, sandi, dan catatan harian.</p></div>'+
     '<div class="search"><label class="sbox"><span>'+icoSVG('search',15)+'</span><input id="q" type="search" placeholder="Cari folder, dokumen, atau sandi..." value="'+esc(query)+'" autocomplete="off"></label>'+
     '<button class="addf" data-a="mNewFolder" aria-label="Tambah folder">+</button>'+
@@ -1196,9 +1193,10 @@ function settingsView(){
     srow('Cetak Laporan / Simpan PDF','Format bersih tabel siap cetak',chev(),'data-a="pdf"')+
     srow('Bersihkan Cache Sementara','Kosongkan memori sementara tanpa menghapus data',chev(),'data-a="clearCache"')+'</div>';
 
-  h+='<div class="sec"><h3>Bantuan</h3></div><div class="scard">'+
-    '<details class="fq"><summary>Bagaimana data saya disimpan?</summary><div class="ans">Semua data dan foto Anda disimpan 100% lokal di browser HP Anda sendiri secara aman. Tidak ada server eksternal yang membaca kata sandi atau dokumen Anda. Pastikan unduh "Cadangkan Data" secara berkala agar aman saat ganti ponsel.</div></details>'+
-    '<details class="fq"><summary>Berapa batas pembuatan folder?</summary><div class="ans">Pengguna gratis dapat membuat hingga 15 folder custom dengan kapasitas foto lokal.</div></details>'+
+  h+='<div class="sec"><h3>Bantuan &amp; Privasi</h3></div><div class="scard">'+
+    '<details class="fq"><summary>Bagaimana data saya disimpan?</summary><div class="ans">Semua data dan foto Anda disimpan 100% lokal di memori HP Anda sendiri secara mandiri (LocalStorage &amp; IndexedDB). Tidak ada server eksternal atau sinkronisasi cloud yang membaca kata sandi atau dokumen Anda. Pastikan unduh "Cadangkan Data (.json)" secara berkala agar aman saat ganti ponsel.</div></details>'+
+    '<details class="fq"><summary>Berapa batas pembuatan folder?</summary><div class="ans">Tidak ada batasan (unlimited). Sebagai pemilik lisensi penuh RapiKan, Anda bebas membuat folder dan menyimpan arsip administrasi sebanyak yang diinginkan sesuai kapasitas memori HP Anda.</div></details>'+
+    '<details class="fq"><summary>Bagaimana keamanan &amp; enkripsi data di RapiKan?</summary><div class="ans">RapiKan menggunakan arsitektur offline (Local-First). Kunci PIN 4-digit membatasi akses tampilan saat membuka aplikasi. Fitur sensor mata (••••••••) adalah penyamaran tampilan visual agar tidak diintip orang sekitar (anti-shoulder surfing). Data tersimpan mandiri di ruang penyimpanan lokal HP Anda tanpa dikirim ke server luar.</div></details>'+
     srow('Syarat & Ketentuan Penggunaan','Kebijakan privasi offline & panduan akun',chev(),'data-a="mTermsInfo"')+
     srow('Kirim Masukan & Saran','Beri saran fitur baru ke pengembang',chev(),'data-a="mFb"')+'</div>';
 
@@ -1214,7 +1212,6 @@ function settingsView(){
    ====================================================================== */
 var loginPhoto = '';
 var pendingLogin = null;
-var peekAuthPass = false;
 
 function authView(){
   var fl=[
@@ -1226,37 +1223,31 @@ function authView(){
     ['#ffb3a7','66%','100px','-6deg']
   ];
   var fh=fl.map(function(f){ return '<span class="float-f" style="--c:'+f[0]+';left:'+f[1]+';bottom:'+f[2]+';--r:'+f[3]+';transform:rotate('+f[3]+')"></span>'; }).join('');
-  var hasAcc = !!(db.name && db.pass);
+  var hasName = !!(db.name && db.name.trim());
 
   return '<div class="login-wrap"><span class="logo-wrap">'+logoHTML(true)+''+
     sparkle('right:-16px;top:-14px;font-size:26px')+sparkle('left:-12px;bottom:-6px;font-size:17px;animation-delay:.9s','★')+'</span>'+
     '<form class="login-card" data-auth="1" autocomplete="off">'+
-    '<span class="orb sm" style="--oc:#3f7bf0">✦ '+(hasAcc ? 'Masuk Akun' : 'Akun Baru')+' ✦</span>'+
-    '<h2>'+(hasAcc ? 'Selamat Datang!' : 'Mulai RapiKan')+'</h2>'+
-    '<p>'+(hasAcc ? 'Masukkan nama dan kata sandi akun HP ini.' : 'Buat akun arsip administrasi pribadi Anda.')+'</p>'+
+    '<span class="orb sm" style="--oc:#3f7bf0">Selamat Datang</span>'+
+    '<h2>'+(hasName ? 'Halo, '+esc(db.name)+'! 👋' : 'Halo!')+'</h2>'+
+    '<p>'+(hasName ? 'Siap merapikan arsip dan jadwalmu hari ini?' : 'Masukkan nama Anda untuk memulai RapiKan.')+'</p>'+
     
-    '<label class="lb">Nama</label>'+
-    '<input class="in" name="nama" id="auth-name" type="text" placeholder="mis. Iqbal" maxlength="24" value="'+esc(db.name)+'" autofocus>'+
-    
-    '<label class="lb">Kata Sandi</label>'+
-    '<div style="position:relative;display:flex;align-items:center">'+
-      '<input class="in" name="pass" id="auth-pass" type="'+(peekAuthPass?'text':'password')+'" placeholder="Masukkan kata sandi..." maxlength="32" style="padding-right:44px">'+
-      '<button type="button" data-a="toggleAuthPeek" style="position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:none;font-size:18px;color:#555;padding:6px;cursor:pointer" title="Lihat/Sembunyikan sandi">'+(peekAuthPass?'🙈':'👁️')+'</button>'+
-    '</div>'+
-
-    (!hasAcc ?
-      '<label class="lb">Pengingat Sandi (Opsional)</label>'+
-      '<input class="in" name="hint" id="auth-hint" type="text" placeholder="mis. Nama kucing atau makanan favorit" maxlength="40" value="'+esc(db.passHint)+'">'+
-      '<small style="display:block;font-size:10.5px;color:#777;margin-top:4px">*Berguna jika Anda lupa kata sandi nanti.</small>'
+    (!hasName ?
+      '<label class="lb">NAMA LENGKAP</label>'+
+      '<input class="in" name="nama" id="auth-name" type="text" placeholder="mis. Iqbal" maxlength="24" value="" autofocus>'
       :
-      '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">'+
-        (db.passHint ? '<button type="button" class="linkb" data-a="showPassHint" style="padding:0;font-size:11.5px">Lupa kata sandi?</button>' : '<span></span>')+
-        '<button type="button" class="linkb" data-a="resetAccPrompt" style="padding:0;font-size:11px;color:#888">Ganti Akun</button>'+
+      '<div style="display:flex;align-items:center;gap:12px;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:10px 14px;margin:12px 0 6px;box-shadow:3px 3px 0 var(--ink)">'+
+        (db.photo ? '<img class="avatar sm" src="'+db.photo+'" alt="" style="object-fit:cover">' : avatarSVG(db.avatar||'g1','sm'))+
+        '<div style="flex:1;min-width:0">'+
+          '<b style="display:block;font-size:14px">'+esc(db.name)+'</b>'+
+          '<small style="display:block;font-size:11px;color:#666">'+esc(db.level||'Pengguna RapiKan')+'</small>'+
+        '</div>'+
+        '<button type="button" class="linkb" data-a="editNamePrompt" style="padding:0;font-size:11px;color:#888">Ubah</button>'+
       '</div>'
     )+
 
-    '<button class="btn" type="submit" style="margin-top:20px">'+(hasAcc ? 'Masuk ke RapiKan 🚀' : 'Buka RapiKan 🚀')+'</button>'+
-    '<div style="text-align:center;font-size:11px;color:#666;margin-top:12px;font-weight:500">🔒 100% Offline &amp; Privat · Sandi tersimpan aman di HP ini</div>'+
+    '<button class="btn" type="submit" style="margin-top:20px">'+(hasName ? 'Masuk ke RapiKan 🚀' : 'Buka RapiKan 🚀')+'</button>'+
+    '<div style="text-align:center;font-size:11px;color:#666;margin-top:14px;font-weight:500">🔒 100% Offline &amp; Privat · Data tersimpan lokal di HP ini</div>'+
     '</form>'+fh+'</div>';
 }
 
@@ -1379,8 +1370,8 @@ function mTerms(isReview){
         '<span style="display:block;margin-top:2px">Seluruh data, jadwal, berkas dokumen, nomor akun, dan foto disimpan secara lokal di memori HP Anda (IndexedDB &amp; LocalStorage). RapiKan <b>tidak mengunggah atau membagikan</b> data Anda ke server eksternal mana pun.</span>'+
       '</div>'+
       '<div style="margin-bottom:12px">'+
-        '<b style="color:var(--ink);display:flex;align-items:center;gap:6px;font-size:calc(12.5px * var(--scale,1))">'+icoSVG('key',14)+' 2. Kerahasiaan Sandi &amp; Akses</b>'+
-        '<span style="display:block;margin-top:2px">Fitur sensor kata sandi dan kunci PIN disediakan untuk melindungi pandangan dari orang sekitar. Keamanan fisik ponsel dan kode PIN merupakan tanggung jawab penuh pengguna.</span>'+
+        '<b style="color:var(--ink);display:flex;align-items:center;gap:6px;font-size:calc(12.5px * var(--scale,1))">'+icoSVG('key',14)+' 2. Kunci Layar PIN &amp; Sensor Visual</b>'+
+        '<span style="display:block;margin-top:2px">Fitur kunci PIN 4-digit disediakan untuk mengunci aplikasi di layar HP. Fitur sensor mata (••••••••) adalah penyamaran tampilan visual agar tidak diintip orang lain di sekitar Anda (anti-shoulder surfing), bukan enkripsi berkas kriptografis pada disk. Data Anda disimpan secara privat di penyimpanan lokal HP Anda.</span>'+
       '</div>'+
       '<div style="margin-bottom:12px">'+
         '<b style="color:var(--ink);display:flex;align-items:center;gap:6px;font-size:calc(12.5px * var(--scale,1))">'+icoSVG('folder',14)+' 3. Tanggung Jawab Pencadangan (Backup)</b>'+
@@ -1402,7 +1393,6 @@ function mTerms(isReview){
 var FOLDER_ICONS=['memo','lock','idcard','bell','handshake','tool','folder','receipt','card','book','box','car','motor','star','heart','home'];
 
 function mNewFolder(){
-  if(db.folders.length>=folderLimit()){ return mUpsell(); }
   nfColor='pink';
   showModal('<h2>Folder Baru</h2><p>Buat kategori arsip administrasi baru.</p>'+
     '<label class="lb">Nama Folder</label><input class="in" id="nf-name" maxlength="30" placeholder="mis. Tagihan Kost, Pajak, Kuliah" autocomplete="off">'+
@@ -1562,11 +1552,6 @@ function processBatchSchedule(){
   }
 }
 
-function mUpsell(){
-  showModal('<h2>Batas Folder</h2><p>Batas akun gratis adalah '+FREE_LIMIT+' folder. Buka kuota +'+PLUS_EXTRA+' folder tambahan?</p>'+
-    '<div class="note">Mode Simulasi: Klik aktifkan untuk membuka kuota ekstra di perangkat ini secara gratis.</div>'+
-    '<div class="two"><button class="btn neutral" data-a="mclose">Nanti</button><button class="btn" data-a="subscribe">Aktifkan Kuota</button></div>');
-}
 function mDelFolder(id){
   var f=findFolder(id); if(!f) return;
   showModal('<h2>Hapus Folder?</h2><p>Folder <b>'+esc(f.name)+'</b> beserta '+f.items.length+' catatannya akan dihapus permanen.</p>'+
@@ -1724,7 +1709,6 @@ document.addEventListener('click',function(e){
     case 'saveFolder':
       var nm=(document.getElementById('nf-name').value||'').trim();
       if(!nm){ toast('Nama folder tidak boleh kosong'); break; }
-      if(db.folders.length>=folderLimit()){ mUpsell(); break; }
       db.folders.push({id:uid(),name:nm,color:nfColor,icon:(document.getElementById('nf-ic').value||'folder'),items:[]});
       save(); closeModal(); render(); toast('Folder "'+nm+'" dibuat!'); break;
     case 'saveFolderEdit':
@@ -1839,36 +1823,17 @@ document.addEventListener('click',function(e){
       db.set[k]=(k==='remind')?parseInt(v,10):v; save(); render(); break;
     case 'tog':
       db.set[k]=!db.set[k]; save(); render(); break;
-    case 'subscribe':
-      db.plus=true; save(); closeModal(); render(); toast('Kuota ekstra aktif! 🚀'); break;
 
     /* Profil & Login */
-    case 'toggleAuthPeek':
-      peekAuthPass=!peekAuthPass;
-      var ap=document.getElementById('auth-pass');
-      if(ap) ap.type=peekAuthPass?'text':'password';
-      el.textContent=peekAuthPass?'🙈':'👁️';
+    case 'editNamePrompt':
+      showModal('<h2>Ganti Nama</h2><p>Ubah nama panggilan yang tampil di aplikasi.</p>'+
+        '<label class="lb">Nama Lengkap</label><input class="in" id="rn-name" maxlength="24" value="'+esc(db.name)+'" autofocus>'+
+        '<div class="two"><button class="btn neutral" data-a="mclose">Batal</button><button class="btn" data-a="saveNewName">Simpan</button></div>');
       break;
-    case 'showPassHint':
-      if(db.passHint){
-        showModal('<h2>Pengingat Sandi</h2><p>Pengingat kata sandi yang Anda buat:</p><div class="note" style="font-size:14px;color:var(--ink);font-weight:700;margin:14px 0">'+esc(db.passHint)+'</div><button class="btn" data-a="mclose">Tutup</button>');
-      } else {
-        toast('Tidak ada pengingat sandi yang tersimpan');
-      }
-      break;
-    case 'resetAccPrompt':
-      showModal('<h2>Ganti Akun?</h2><p>Buat kata sandi baru atau ganti akun di HP ini.</p><div class="two"><button class="btn neutral" data-a="mclose">Batal</button><button class="btn" data-a="confirmResetAcc">Ya, Buat Baru</button></div>');
-      break;
-    case 'confirmResetAcc':
-      db.pass='';
-      db.passHint='';
-      db.idSetupDone=false;
-      save();
-      closeModal();
-      view='auth';
-      render();
-      toast('Silakan atur nama dan sandi baru');
-      break;
+    case 'saveNewName':
+      var nn=(document.getElementById('rn-name').value||'').trim();
+      if(!nn){ toast('Nama tidak boleh kosong'); break; }
+      db.name=nn; save(); closeModal(); render(); toast('Nama diperbarui! ✨'); break;
     case 'startCardSetup':
       view='cardSetup';
       render();
@@ -1972,8 +1937,22 @@ document.addEventListener('click',function(e){
 
     /* Cadangan & Ekspor */
     case 'backup':
-      dl('rapikan-cadangan-'+iso(new Date())+'.json',JSON.stringify(db),'application/json');
-      toast('File cadangan diunduh! 💾'); break;
+      imgGetAll().then(function(imgs){
+        var payload={
+          app:'rapikan',
+          v:3,
+          exportedAt:new Date().toISOString(),
+          db:db,
+          images:imgs||[]
+        };
+        dl('rapikan-cadangan-'+iso(new Date())+'.json',JSON.stringify(payload),'application/json');
+        toast('Cadangan diunduh! 💾 ('+(imgs?imgs.length:0)+' foto)');
+      }).catch(function(){
+        var payload={app:'rapikan',v:3,exportedAt:new Date().toISOString(),db:db,images:[]};
+        dl('rapikan-cadangan-'+iso(new Date())+'.json',JSON.stringify(payload),'application/json');
+        toast('Cadangan diunduh tanpa foto 💾');
+      });
+      break;
     case 'restore': document.getElementById('rs-file').click(); break;
     case 'csv': exportCSV(); break;
     case 'pdf': exportPDF(); break;
@@ -2032,10 +2011,23 @@ document.addEventListener('change',function(e){
     var r=new FileReader();
     r.onload=function(){
       try{
-        var d=JSON.parse(r.result);
-        if(!d||!Array.isArray(d.folders)) throw 0;
-        var b=blank(); d.set=Object.assign(b.set,d.set||{});
-        db=Object.assign(b,d); db.logged=true; save(); render(); toast('Data berhasil dipulihkan! 🎉');
+        var raw=JSON.parse(r.result);
+        var rdb=raw.db && raw.db.folders ? raw.db : (raw.folders ? raw : null);
+        if(!rdb||!Array.isArray(rdb.folders)) throw new Error('invalid');
+        var b=blank(); rdb.set=Object.assign(b.set,rdb.set||{});
+        db=Object.assign(b,rdb); db.logged=true; save();
+
+        var imgs=Array.isArray(raw.images)?raw.images:[];
+        imgClear().then(function(){
+          if(!imgs.length) return Promise.resolve();
+          return Promise.all(imgs.map(function(im){ return imgPut(im); }));
+        }).then(function(){
+          render();
+          toast('Data & '+imgs.length+' foto berhasil dipulihkan! 🎉');
+        }).catch(function(){
+          render();
+          toast('Data dipulihkan, pemulihan foto terkendala');
+        });
       }catch(x){ toast('File cadangan tidak valid'); }
     };
     r.readAsText(t.files[0]); t.value='';
@@ -2046,34 +2038,21 @@ document.addEventListener('submit',function(e){
   var f=e.target; e.preventDefault();
 
   if(f.hasAttribute('data-auth')){
-    var nm=(f.elements.nama.value||'').trim();
+    var nm=(f.elements.nama ? f.elements.nama.value : (db.name||'')).trim();
     if(!nm){ toast('Nama wajib diisi'); return; }
-    var pass=(f.elements.pass.value||'').trim();
-    if(!pass){ toast('Kata sandi wajib diisi'); return; }
-
-    var hasAcc=!!(db.name&&db.pass);
-    if(hasAcc){
-      if(passHash(pass)!==db.pass){
-        toast('Kata sandi salah! Cek pengingat jika lupa');
-        return;
-      }
-      db.name=nm;
+    db.name=nm;
+    db.joined=db.joined||iso(new Date());
+    save();
+    if(db.idSetupDone){
+      db.logged=true;
       save();
-      if(db.idSetupDone){
-        db.logged=true;
-        save();
+      if(db.set.pin){
+        view='lock'; render();
+      } else {
         go('home');
         toast('Selamat datang kembali, '+db.name+'! 👋');
-      } else {
-        view='cardChoice';
-        render();
       }
     } else {
-      db.name=nm;
-      db.pass=passHash(pass);
-      db.passHint=(f.elements.hint?f.elements.hint.value:'').trim();
-      db.joined=db.joined||iso(new Date());
-      save();
       view='cardChoice';
       render();
     }
@@ -2100,15 +2079,16 @@ if('serviceWorker' in navigator){
   });
 }
 var _deferredInstall=null;
+var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
 window.addEventListener('beforeinstallprompt',function(e){
   e.preventDefault(); _deferredInstall=e;
   var btn=document.getElementById('pwa-install-btn');
-  if(btn) btn.style.display='flex';
+  if(btn && !isStandalone) btn.style.display='flex';
 });
 function pwaInstall(){
   if(!_deferredInstall) return;
   _deferredInstall.prompt();
-  _deferredInstall.userChoice.then(function(){ _deferredInstall=null; });
+  _deferredInstall.userChoice.then(function(){ _deferredInstall=null; var btn=document.getElementById('pwa-install-btn'); if(btn) btn.style.display='none'; });
 }
 </script>
 <div id="pwa-install-btn" style="display:none;position:fixed;bottom:112px;left:50%;transform:translateX(-50%);z-index:50;align-items:center;gap:10px;background:#fffdf4;border:1.5px solid #111;border-radius:14px;padding:10px 18px;box-shadow:4px 4px 0 #111;cursor:pointer;font-family:'Poppins',sans-serif;font-size:13px;font-weight:700;white-space:nowrap" onclick="pwaInstall()">
