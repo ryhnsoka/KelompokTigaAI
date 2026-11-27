@@ -165,11 +165,11 @@ textarea.in{resize:vertical;min-height:70px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px;padding:0 22px}
 .folder{position:relative;height:132px;border:0;background:none;padding:0;text-align:left;transition:transform .12s}
 .folder:active{transform:scale(.96) rotate(-1deg)}
-.folder svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(3px 3px 0 var(--ink))}
+.folder > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(3px 3px 0 var(--ink))}
 .folder .bk{fill:var(--d)}.folder .fr{fill:var(--c)}
 .folder .bk,.folder .fr{stroke:var(--ink);stroke-width:1.6;vector-effect:non-scaling-stroke;stroke-linejoin:round}
-.folder .ic{position:absolute;left:16px;top:40px;line-height:1;filter:drop-shadow(1px 2px 0 rgba(0,0,0,.2))}
-.folder .ic svg{display:block;stroke:#111;stroke-width:2.2}
+.folder .ic{position:absolute;left:16px;top:40px;width:24px;height:24px;line-height:1;display:flex;align-items:center;justify-content:center}
+.folder .ic svg{position:static;display:block;width:24px;height:24px;stroke:#111;stroke-width:2.2;filter:none;overflow:visible}
 .folder .meta{position:absolute;left:12px;bottom:12px;display:flex;align-items:center;gap:6px;max-width:calc(100% - 20px)}
 .folder .bd{min-width:22px;height:22px;border-radius:11px;background:var(--ink);color:#fff;font-size:11px;font-weight:700;display:grid;place-items:center;padding:0 6px;flex:none}
 .folder .chip{font-style:normal;font-size:9.5px;font-weight:700;text-transform:uppercase;border:1.5px solid var(--ink);border-radius:6px;background:var(--d);padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -431,19 +431,25 @@ var CORDER=['pink','yellow','green','blue','purple','orange','gray'];
 
 /* 6 Folder Universal untuk Semua Usia */
 var DEF=[
-  ['Tugas & Catatan','pink','memo'],
-  ['Kotak Sandi','yellow','lock'],
-  ['Loker Dokumen','green','idcard'],
-  ['Tagihan & Pengingat','blue','bell'],
-  ['Pinjaman','purple','handshake'],
-  ['Servis & Perawatan','orange','tool']
+  ['Tugas & Catatan','pink','folder'],
+  ['Kotak Sandi','yellow','folder'],
+  ['Loker Dokumen','green','folder'],
+  ['Tagihan & Pengingat','blue','folder'],
+  ['Pinjaman','purple','folder'],
+  ['Servis & Perawatan','orange','folder']
 ];
+
+function normalizeFolderIcons(folders){
+  if(!Array.isArray(folders)) return [];
+  folders.forEach(function(f){ if(f && typeof f==='object') f.icon='folder'; });
+  return folders;
+}
 
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
 function blank(){
   return {
     v:3,logged:false,name:'',idSetupDone:false,joined:'',birthday:'',level:'Mahasiswa',bio:'',email:'',avatar:'g1',photo:'',fired:{},
-    folders:DEF.map(function(f){ return {id:uid(),name:f[0],color:f[1],icon:f[2],items:[]}; }),
+    folders:DEF.map(function(f){ return {id:uid(),name:f[0],color:f[1],icon:'folder',items:[]}; }),
     set:{remind:7,sound:true,haptic:true,lang:'id',pin:'',idColor:'#fff7a6',logo:'slayer',ipod:'silver',sparkle:true,showIpod:true,showCard:true,bg:'paper',fontSize:'md'}
   };
 }
@@ -452,14 +458,14 @@ function load(){
   var b=blank();
   try{
     var d=JSON.parse(localStorage.getItem(KEY));
-    if(d&&d.folders){ d.set=Object.assign(b.set,d.set||{}); return Object.assign(b,d); }
+    if(d&&d.folders){ d.set=Object.assign(b.set,d.set||{}); normalizeFolderIcons(d.folders); return Object.assign(b,d); }
   }catch(e){}
   /* Migrasi dari v2 atau v1 */
   try{
     var d2=JSON.parse(localStorage.getItem(OLD2))||JSON.parse(localStorage.getItem(OLD1));
     if(d2&&d2.folders){
       b.name=d2.name||''; b.logged=!!d2.logged; b.birthday=d2.birthday||''; b.level=d2.level||'Mahasiswa';
-      b.avatar=d2.avatar||'g1'; b.photo=d2.photo||''; b.folders=d2.folders;
+      b.avatar=d2.avatar||'g1'; b.photo=d2.photo||''; b.folders=normalizeFolderIcons(d2.folders);
       if(d2.set) b.set=Object.assign(b.set,d2.set);
       return b;
     }
@@ -951,7 +957,7 @@ function folderHTML(f){
     '<svg viewBox="0 0 180 132" preserveAspectRatio="none">'+
     '<rect class="bk" x="60" y="6" width="114" height="46" rx="9"/>'+
     '<path class="fr" d="M4 22Q4 10 16 10L58 10Q66 10 70 16L76 24Q79 28 86 28L162 28Q174 28 174 40L174 118Q174 126 166 126L12 126Q4 126 4 118Z"/>'+
-    '</svg><span class="ic">'+icoSVG(f.icon, 24, '#111')+'</span><span class="spk">✦</span>'+
+    '</svg><span class="ic">'+icoSVG('folder', 24, '#111')+'</span><span class="spk">✦</span>'+
     '<span class="meta"><b class="bd">'+f.items.length+'</b><i class="chip">'+esc(f.name)+'</i></span></button>';
 }
 
@@ -972,7 +978,7 @@ function itemHTML(f,x){
       '<button class="act-btn" data-a="copySecret" data-v="'+x.id+'" title="Salin Sandi">'+icoSVG('copy',12)+' Salin</button>';
   }
 
-  return '<div class="item'+(x.done?' done':'')+'"><div class="pic" style="--c:'+m.d+'"><span>'+icoSVG(f.icon, 18, '#111')+'</span></div>'+
+  return '<div class="item'+(x.done?' done':'')+'"><div class="pic" style="--c:'+m.d+'"><span>'+icoSVG('folder', 18, '#111')+'</span></div>'+
     '<div class="tx"><b>'+esc(x.title)+'</b>'+
     (x.note?'<div class="subt"><span>'+noteDisplay+'</span>'+secretButtons+'</div>':'')+
     (x.tgl?'<span class="g">'+icoSVG('cal',11)+' '+fmt(x.tgl)+(x.time?' · '+icoSVG('bell',11)+' '+esc(x.time):'')+'</span>':'')+
@@ -1056,10 +1062,10 @@ function folderView(){
   var items=f.items.slice().sort(function(a,b){ return (a.done-b.done)||((a.tgl||'9999')<(b.tgl||'9999')?-1:1); });
 
   var h='<div class="mhead"><div class="mrow"><button class="back" data-a="go" data-v="folders" aria-label="Kembali">‹</button>'+
-    '<span class="orb sm" style="--oc:#3f7bf0">'+icoSVG(f.icon,13)+' '+esc(f.name)+'</span>'+
+    '<span class="orb sm" style="--oc:#3f7bf0">'+icoSVG('folder',13)+' '+esc(f.name)+'</span>'+
     '<span style="display:flex;gap:8px"><button class="del" data-a="mEditFolder" data-v="'+f.id+'" aria-label="Edit folder" style="width:38px;height:38px">'+icoSVG('memo',15)+'</button>'+
     '<button class="del" data-a="mDelFolder" data-v="'+f.id+'" aria-label="Hapus folder" style="width:38px;height:38px">'+icoSVG('trash',15)+'</button></span></div>'+
-    '<h1>'+icoSVG(f.icon,28)+' '+esc(f.name)+'</h1><p>'+f.items.length+' catatan tersimpan</p>'+sparkle('right:30px;top:70px;font-size:18px')+'</div>';
+    '<h1>'+icoSVG('folder',28)+' '+esc(f.name)+'</h1><p>'+f.items.length+' catatan tersimpan</p>'+sparkle('right:30px;top:70px;font-size:18px')+'</div>';
 
   /* Form Tambah Fleksibel */
   h+='<div class="sheet" style="--d:'+m.d+'"><div class="holes"><span class="hole"></span><span class="hole"></span></div>'+
@@ -1390,26 +1396,18 @@ function mTerms(isReview){
   }
 }
 
-var FOLDER_ICONS=['memo','lock','idcard','bell','handshake','tool','folder','receipt','card','book','box','car','motor','star','heart','home'];
-
 function mNewFolder(){
   nfColor='pink';
   showModal('<h2>Folder Baru</h2><p>Buat kategori arsip administrasi baru.</p>'+
     '<label class="lb">Nama Folder</label><input class="in" id="nf-name" maxlength="30" placeholder="mis. Tagihan Kost, Pajak, Kuliah" autocomplete="off">'+
-    '<label class="lb">Ikon Stiker Folder</label><input type="hidden" id="nf-ic" value="folder">'+
-    '<div class="emoin"><div class="prev" id="nf-ic-prev">'+icoSVG('folder',26,'#111')+'</div><small>Pilih salah satu ikon stiker Y2K di bawah untuk menandai folder ini.</small></div>'+
-    '<div class="emo">'+FOLDER_ICONS.map(function(e){ return '<button type="button" class="'+(e==='folder'?'on':'')+'" data-a="emo" data-v="'+e+'">'+icoSVG(e,20,'#111')+'</button>'; }).join('')+'</div>'+
     '<label class="lb">Pilihan Warna Folder</label><div class="swatches" id="nf-sw">'+CORDER.map(function(k){ return '<button class="swt'+(k==='pink'?' on':'')+'" style="background:'+COLORS[k].c+'" data-a="pickColor" data-v="'+k+'"></button>'; }).join('')+'</div>'+
     '<div class="two"><button class="btn neutral" data-a="mclose">Batal</button><button class="btn" data-a="saveFolder">Buat Folder</button></div>');
 }
 function mEditFolder(id){
   var f=findFolder(id); if(!f) return;
   nfColor=f.color;
-  showModal('<h2>Edit Folder</h2><p>Ubah nama, ikon stiker, atau warna folder arsip.</p>'+
+  showModal('<h2>Edit Folder</h2><p>Ubah nama atau warna folder arsip.</p>'+
     '<label class="lb">Nama Folder</label><input class="in" id="nf-name" maxlength="30" value="'+esc(f.name)+'">'+
-    '<label class="lb">Ikon Stiker Folder</label><input type="hidden" id="nf-ic" value="'+esc(f.icon)+'">'+
-    '<div class="emoin"><div class="prev" id="nf-ic-prev">'+icoSVG(f.icon,26,'#111')+'</div><small>Pilih ikon stiker Y2K untuk mengganti tanda folder ini.</small></div>'+
-    '<div class="emo">'+FOLDER_ICONS.map(function(e){ return '<button type="button" class="'+(e===f.icon?'on':'')+'" data-a="emo" data-v="'+e+'">'+icoSVG(e,20,'#111')+'</button>'; }).join('')+'</div>'+
     '<label class="lb">Warna Folder</label><div class="swatches" id="nf-sw">'+CORDER.map(function(k){ return '<button class="swt'+(k===nfColor?' on':'')+'" style="background:'+COLORS[k].c+'" data-a="pickColor" data-v="'+k+'"></button>'; }).join('')+'</div>'+
     '<div class="two"><button class="btn neutral" data-a="mclose">Batal</button><button class="btn" data-a="saveFolderEdit" data-v="'+f.id+'">Simpan</button></div>');
 }
@@ -1429,7 +1427,7 @@ function mEditItem(xId){
 
 function mNewItemForDate(dISO){
   if(!db.folders.length){ toast('Buat folder terlebih dahulu'); return; }
-  var fOpts=db.folders.map(function(f){ return '<option value="'+f.id+'">'+f.icon+' '+esc(f.name)+'</option>'; }).join('');
+  var fOpts=db.folders.map(function(f){ return '<option value="'+f.id+'">'+esc(f.name)+'</option>'; }).join('');
   showModal('<h2>Tambah Agenda</h2><p>Tenggat pada '+fmt(dISO)+'</p>'+
     '<label class="lb">Simpan di Folder</label><select class="in" id="ad-fid">'+fOpts+'</select>'+
     '<label class="lb">Nama Kegiatan / Tagihan</label><input class="in" id="ad-title" placeholder="mis. Bayar SPP, Tugas, atau Pajak" maxlength="80">'+
@@ -1440,7 +1438,7 @@ function mNewItemForDate(dISO){
 
 function mBatchSchedule(){
   if(!db.folders.length){ toast('Buat folder terlebih dahulu'); return; }
-  var fOpts=db.folders.map(function(f){ return '<option value="'+f.id+'">'+f.icon+' '+esc(f.name)+'</option>'; }).join('');
+  var fOpts=db.folders.map(function(f){ return '<option value="'+f.id+'">'+esc(f.name)+'</option>'; }).join('');
   showModal('<h2>Tempel Jadwal Cepat</h2><p>Salin & tempel jadwal kuliah, pelajaran, shift kerja, atau tagihan secara sekaligus.</p>'+
     '<label class="lb">Simpan ke Folder</label><select class="in" id="bt-fid">'+fOpts+'</select>'+
     '<label class="lb">Format Baris Jadwal</label>'+
@@ -1701,21 +1699,16 @@ document.addEventListener('click',function(e){
       var sws=document.querySelectorAll('#nf-sw .swt');
       for(var i=0;i<sws.length;i++) sws[i].classList.toggle('on',sws[i].dataset.v===v);
       break;
-    case 'emo':
-      var ei=document.getElementById('nf-ic'); if(ei) ei.value=v;
-      var prev=document.getElementById('nf-ic-prev'); if(prev) prev.innerHTML=icoSVG(v,26,'#111');
-      document.querySelectorAll('.emo button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v')===v); });
-      break;
     case 'saveFolder':
       var nm=(document.getElementById('nf-name').value||'').trim();
       if(!nm){ toast('Nama folder tidak boleh kosong'); break; }
-      db.folders.push({id:uid(),name:nm,color:nfColor,icon:(document.getElementById('nf-ic').value||'folder'),items:[]});
+      db.folders.push({id:uid(),name:nm,color:nfColor,icon:'folder',items:[]});
       save(); closeModal(); render(); toast('Folder "'+nm+'" dibuat!'); break;
     case 'saveFolderEdit':
       f=findFolder(v); if(!f) break;
       var nm2=(document.getElementById('nf-name').value||'').trim();
       if(!nm2){ toast('Nama folder tidak boleh kosong'); break; }
-      f.name=nm2; f.color=nfColor; f.icon=(document.getElementById('nf-ic').value||'folder');
+      f.name=nm2; f.color=nfColor; f.icon='folder';
       save(); closeModal(); render(); toast('Folder diperbarui!'); break;
     case 'delFolder':
       db.folders=db.folders.filter(function(x){ return x.id!==v; });
@@ -2015,6 +2008,7 @@ document.addEventListener('change',function(e){
         var rdb=raw.db && raw.db.folders ? raw.db : (raw.folders ? raw : null);
         if(!rdb||!Array.isArray(rdb.folders)) throw new Error('invalid');
         var b=blank(); rdb.set=Object.assign(b.set,rdb.set||{});
+        normalizeFolderIcons(rdb.folders);
         db=Object.assign(b,rdb); db.logged=true; save();
 
         var imgs=Array.isArray(raw.images)?raw.images:[];
