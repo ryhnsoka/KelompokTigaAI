@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f5f6f8" />
+  <title>Fokus — Perencana Tugas</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">◉</span><span>Fokus</span></div>
+      <div class="topbar-date" id="topbar-date">—</div>
+    </header>
+
+    <main class="views">
+      <!-- ============ HARI INI ============ -->
+      <section class="view is-active" id="view-today" aria-label="Hari ini">
+        <div class="hero">
+          <p class="hero-greeting" id="today-greeting">Halo</p>
+          <h1 class="hero-date" id="today-date">—</h1>
+        </div>
+
+        <div id="today-banners"></div>
+
+        <section class="card">
+          <div class="card-head">
+            <h2>Fokus hari ini</h2>
+            <span class="pill" id="focus-count">0/3</span>
+          </div>
+          <ul class="focus-list" id="focus-list"></ul>
+          <p class="card-foot" id="focus-foot" hidden></p>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Agenda hari ini</h2></div>
+          <ul class="event-list" id="today-events"></ul>
+        </section>
+      </section>
+
+      <!-- ============ KALENDER ============ -->
+      <section class="view" id="view-calendar" aria-label="Kalender">
+        <div class="week-nav">
+          <button class="icon-btn" data-action="week-prev" aria-label="Minggu sebelumnya">‹</button>
+          <div class="week-label" id="week-label">—</div>
+          <button class="icon-btn" data-action="week-next" aria-label="Minggu berikutnya">›</button>
+        </div>
+
+        <div class="week-strip" id="week-strip"></div>
+
+        <div class="cal-legend">
+          <span class="legend-item"><i class="dot dot-event"></i>Event</span>
+          <span class="legend-item"><i class="dot dot-block"></i>Blok kerja</span>
+          <span class="legend-item"><i class="dot dot-deadline"></i>Tenggat</span>
+        </div>
+
+        <div class="week-days" id="week-days"></div>
+
+        <div class="cal-actions">
+          <button class="btn-ghost" data-action="new-task">+ Tugas</button>
+          <button class="btn-ghost" data-action="new-event">+ Event</button>
+        </div>
+      </section>
+
+      <!-- ============ PENGATURAN ============ -->
+      <section class="view" id="view-settings" aria-label="Pengaturan">
+        <section class="card">
+          <div class="card-head"><h2>Jam produktif</h2></div>
+          <div class="settings-grid">
+            <label class="field">
+              <span class="field-label">Mulai</span>
+              <input type="time" id="set-start" />
+            </label>
+            <label class="field">
+              <span class="field-label">Selesai</span>
+              <input type="time" id="set-end" />
+            </label>
+            <label class="field">
+              <span class="field-label">Istirahat (menit)</span>
+              <input type="number" id="set-break" min="0" max="480" step="15" />
+            </label>
+            <label class="field">
+              <span class="field-label">Maks sesi per hari</span>
+              <input type="number" id="set-max" min="1" max="6" step="1" />
+            </label>
+          </div>
+          <p class="hint">Buffer 20% kapasitas harian selalu disisakan. Mengubah pengaturan langsung menjadwalkan ulang blok kerja.</p>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Data</h2></div>
+          <p class="hint">Semua data disimpan di browser ini (localStorage). Tidak ada akun, tidak ada server, tidak ada sinkronisasi.</p>
+          <button class="btn-danger-ghost" data-action="reset-demo">Reset data demo</button>
+        </section>
+
+        <section class="card">
+          <div class="card-head"><h2>Tentang</h2></div>
+          <p class="hint">Prototipe proof of concept untuk uji konsep, bukan aplikasi produksi. Dukungan suara berbeda antar browser — lihat README untuk catatan lengkap.</p>
+        </section>
+      </section>
+    </main>
+
+    <button class="fab" id="fab" data-action="open-quick" aria-label="Tambah cepat dengan suara">
+      <span aria-hidden="true">🎤</span>
+    </button>
+
+    <nav class="bottom-nav" aria-label="Navigasi utama">
+      <button class="nav-btn is-active" data-action="nav" data-view="today">
+        <span aria-hidden="true">☀️</span><span>Hari ini</span>
+      </button>
+      <button class="nav-btn" data-action="nav" data-view="calendar">
+        <span aria-hidden="true">📅</span><span>Kalender</span>
+      </button>
+      <button class="nav-btn" data-action="nav" data-view="settings">
+        <span aria-hidden="true">⚙️</span><span>Atur</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ============ SHEET QUICK ADD ============ -->
+  <div class="backdrop" id="sheet-quick" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Tambah cepat">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2>Tambah cepat</h2>
+        <button class="icon-btn" data-action="close-sheet" aria-label="Tutup">✕</button>
+      </div>
+      <div class="sheet-body">
+        <div class="rec-zone">
+          <button class="rec-btn" id="rec-btn" data-action="toggle-record" aria-label="Rekam suara">🎙️</button>
+          <div class="rec-side">
+            <div class="rec-timer" id="rec-timer">00:00</div>
+            <div class="meter" aria-hidden="true"><div class="meter-fill" id="meter-fill"></div></div>
+            <p class="rec-hint" id="rec-hint">Tekan untuk merekam. Maksimal 90 detik.</p>
+          </div>
+        </div>
+
+        <div class="notice notice-danger" id="voice-error" hidden></div>
+
+        <label class="field">
+          <span class="field-label">Yang kamu ucapkan / ketik</span>
+          <textarea id="qa-text" rows="2" placeholder="Contoh: Esai studi kelayakan, deadline minggu depan"></textarea>
+        </label>
+
+        <div class="field">
+          <span class="field-label">Jenis</span>
+          <div class="chips" id="qa-kind">
+            <button class="chip is-on" data-action="qa-kind" data-kind="task">Tugas</button>
+            <button class="chip" data-action="qa-kind" data-kind="event">Event</button>
+          </div>
+        </div>
+
+        <div class="field" id="qa-deadline-field">
+          <span class="field-label" id="qa-deadline-label">Tenggat</span>
+          <div class="chips" id="qa-deadline">
+            <button class="chip is-on" data-action="qa-deadline" data-dl="today">Hari ini</button>
+            <button class="chip" data-action="qa-deadline" data-dl="tomorrow">Besok</button>
+            <button class="chip" data-action="qa-deadline" data-dl="d3">+3 hari</button>
+            <button class="chip" data-action="qa-deadline" data-dl="d7">+7 hari</button>
+            <button class="chip" data-action="qa-deadline" data-dl="custom">Pilih tanggal</button>
+          </div>
+          <div class="custom-date" id="qa-date-wrap" hidden>
+            <input type="date" id="qa-date" />
+          </div>
+        </div>
+
+        <div class="field" id="qa-est-field">
+          <span class="field-label">Estimasi durasi</span>
+          <div class="chips" id="qa-est">
+            <button class="chip" data-action="qa-est" data-min="30">30 m</button>
+            <button class="chip is-on" data-action="qa-est" data-min="60">1 jam</button>
+            <button class="chip" data-action="qa-est" data-min="120">2 jam</button>
+            <button class="chip" data-action="qa-est" data-min="240">4 jam</button>
+          </div>
+        </div>
+
+        <div class="field" id="qa-prio-field">
+          <span class="field-label">Prioritas</span>
+          <div class="chips" id="qa-prio">
+            <button class="chip" data-action="qa-prio" data-prio="low">Rendah</button>
+            <button class="chip is-on" data-action="qa-prio" data-prio="medium">Sedang</button>
+            <button class="chip" data-action="qa-prio" data-prio="high">Tinggi</button>
+          </div>
+        </div>
+
+        <div class="field" id="qa-event-fields" hidden>
+          <span class="field-label">Waktu event</span>
+          <div class="row">
+            <label class="field">
+              <span class="field-label">Mulai</span>
+              <input type="time" id="qa-start" value="08:00" />
+            </label>
+            <label class="field">
+              <span class="field-label">Selesai</span>
+              <input type="time" id="qa-end" value="09:00" />
+            </label>
+          </div>
+          <label class="switch">
+            <input type="checkbox" id="qa-weekly" />
+            <span>Berulang setiap minggu</span>
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Judul</span>
+          <input type="text" id="qa-title" placeholder="Judul tugas" />
+        </label>
+
+        <button class="btn-primary btn-block" data-action="save-quick">Simpan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SHEET DETAIL ============ -->
+  <div class="backdrop" id="sheet-detail" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="Detail">
+      <div class="sheet-grab" aria-hidden="true"></div>
+      <div class="sheet-head">
+        <h2 id="detail-title">Detail</h2>
+        <button class="icon-btn" data-action="close-sheet" aria-label="Tutup">✕</button>
+      </div>
+      <div class="sheet-body" id="detail-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <dialog class="dlg" id="dlg-confirm">
+    <h3 id="dlg-title">Hapus?</h3>
+    <p id="dlg-text">Tindakan ini tidak bisa dibatalkan.</p>
+    <div class="dlg-actions">
+      <button class="btn-ghost" id="dlg-cancel">Batal</button>
+      <button class="btn-danger" id="dlg-ok">Hapus</button>
+    </div>
+  </dialog>
+
+  <script src="planner.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
