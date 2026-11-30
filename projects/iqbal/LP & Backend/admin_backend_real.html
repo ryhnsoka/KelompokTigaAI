@@ -153,12 +153,59 @@ const MOCK=(()=>{
 const logAct=(type,text)=>MOCK.activity.unshift({id:'a'+Date.now()+Math.random(),type,text,admin:'admin@rapikan.test',time:new Date().toISOString()});
 
 /* ===================== API (INTEGRASI: ganti isi fungsi ini dengan fetch ke backend) ===================== */
+const BACKEND_URL='http://localhost:3000';
 const api={
   async _(fn){await sleep(MOCK.settings.simSlow?1600:280);if(MOCK.settings.simError)throw new Error('Server tidak merespons (mode simulasi error aktif di Pengaturan).');return fn()},
-  list(res){return this._(()=>structuredClone(MOCK[res]))},           // GET  /<res>
-  add(res,item){return this._(()=>{MOCK[res].unshift(item);return item})},   // POST /<res>
-  patch(res,id,p){return this._(()=>{const r=MOCK[res].find(x=>x.id===id);if(!r)throw new Error('Data tidak ditemukan.');Object.assign(r,p);return r})}, // PATCH /<res>/:id
-  remove(res,id){return this._(()=>{MOCK[res]=MOCK[res].filter(x=>x.id!==id)})}, // DELETE /<res>/:id
+  async list(res){
+    if(res==='orders'){const r=await fetch(BACKEND_URL+'/api/admin/orders');if(!r.ok)throw new Error('Gagal memuat pesanan');const rows=await r.json();return rows.map(o=>({id:o.id,name:o.name,email:o.email,product:o.product||'rapikan-android',amount:o.amount||25000,fee:0,status:o.status,method:o.method||'Manual',payId:'-',created:o.created}))}
+    if(res==='releases'){const r=await fetch(BACKEND_URL+'/api/admin/releases');if(!r.ok)throw new Error('Gagal memuat rilis');const rows=await r.json();return rows.map(r=>({id:r.id,file:r.file,size:r.size,sha:r.sha,date:r.date,active:r.active,notes:r.notes}))}
+    return this._(()=>structuredClone(MOCK[res]))
+  },
+  async add(res,item){
+    if(res==='releases' && item._file){
+      const file=item._file;
+      const b64=await new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=e=>resolve(e.target.result.split(',')[1]);reader.onerror=reject;reader.readAsDataURL(file)});
+      const r=await fetch(BACKEND_URL+'/api/admin/releases',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({version:item.id,filename:file.name,data:b64,notes:item.notes})});
+      if(!r.ok)throw new Error('Gagal upload');
+      const o=await r.json();
+      MOCK.releases.forEach(x=>x.active=false);
+      MOCK.releases.unshift({id:o.version,file:o.file,size:o.size,sha:o.sha,date:new Date().toISOString(),active:true,notes:item.notes||''});
+      return MOCK.releases[0];
+    }
+    return this._(()=>{MOCK[res].unshift(item);return item})
+  },
+  async patch(res,id,p){
+    if(res==='orders'){
+      if(p&&p.status==='paid'){
+        const r=await fetch(BACKEND_URL+'/api/admin/orders/'+id+'/verify',{method:'POST'});
+        if(!r.ok)throw new Error('Gagal verifikasi');
+        const row=MOCK.orders.find(x=>x.id===id);
+        if(row){row.status='paid';row.fee=475}
+        return row||{id,status:'paid'};
+      }
+      if(p&&p.status){
+        const r=await fetch(BACKEND_URL+'/api/admin/orders/'+id,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({status:p.status})});
+        if(!r.ok)throw new Error('Gagal ubah status');
+        const row=MOCK.orders.find(x=>x.id===id);
+        if(row)row.status=p.status;
+        return row||{id,status:p.status};
+      }
+    }
+    return this._(()=>{const r=MOCK[res].find(x=>x.id===id);if(!r)throw new Error('Data tidak ditemukan.');Object.assign(r,p);return r})
+  },
+  async remove(res,id){
+    if(res==='orders'){
+      const r=await fetch(BACKEND_URL+'/api/admin/orders/'+id,{method:'DELETE'});
+      if(!r.ok)throw new Error('Gagal hapus');
+      MOCK.orders=MOCK.orders.filter(x=>x.id!==id);
+      return;
+    }
+    if(res==='releases'){
+      MOCK.releases=MOCK.releases.filter(x=>x.id!==id);
+      return;
+    }
+    return this._(()=>{MOCK[res]=MOCK[res].filter(x=>x.id!==id)})
+  },
   getSettings(){return this._(()=>({...MOCK.settings}))},
   saveSettings(p){return this._(()=>Object.assign(MOCK.settings,p))},
   action(name,payload){return this._(()=>({ok:true,name,payload}))}  // aksi khusus: kirim ulang link, sinkron status, dsb.
@@ -291,7 +338,7 @@ PAGES.products=()=>{const f=(p,ctx)=>UI.form({title:p?'Edit produk':'Produk baru
   empty:['Belum ada produk','Tambahkan produk pertama.']})};
 PAGES.releases=()=>listPage({id:'releases',title:'Versi & file APK',sub:'Kelola file APK yang diunduh pembeli. Hanya satu versi yang aktif.',res:'releases',search:['id','file','notes'],ph:'Cari versi atau nama file',
   filters:[{k:'active',label:'Status',opts:[['1','Aktif'],['0','Arsip']],test:(r,v)=>String(+r.active)===v}],
-  actions:c=>[h('button',{class:'btn pri',onclick:()=>UI.form({title:'Unggah versi baru',sub:'Simulasi: file tidak dikirim ke mana pun.',fields:[{k:'id',label:'Nomor versi',req:1,ph:'1.0.1'},{k:'file',label:'File APK',type:'file',accept:'.apk',req:1},{k:'notes',label:'Catatan rilis',type:'textarea'}],submit:'Unggah',onSubmit:async v=>{if(MOCK.releases.some(r=>r.id===v.id))throw new Error('Versi '+v.id+' sudah ada.');if(!/\.apk$/i.test(v.file.name))throw new Error('File harus berformat .apk.');await sleep(900);await act(api.add('releases',{id:v.id,file:v.file.name,size:+(v.file.size/1048576).toFixed(1),sha:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),date:new Date().toISOString(),active:false,notes:v.notes}),'Versi '+v.id+' terunggah (belum aktif).','release','Mengunggah APK versi '+v.id+'.');c.reload()}}),text:'+ Unggah versi'})],
+  actions:c=>[h('button',{class:'btn pri',onclick:()=>UI.form({title:'Unggah versi baru',sub:'Simulasi: file tidak dikirim ke mana pun.',fields:[{k:'id',label:'Nomor versi',req:1,ph:'1.0.1'},{k:'file',label:'File APK',type:'file',accept:'.apk',req:1},{k:'notes',label:'Catatan rilis',type:'textarea'}],submit:'Unggah',onSubmit:async v=>{if(MOCK.releases.some(r=>r.id===v.id))throw new Error('Versi '+v.id+' sudah ada.');if(!/\.apk$/i.test(v.file.name))throw new Error('File harus berformat .apk.');await sleep(900);await act(api.add('releases',{id:v.id,file:v.file.name,size:+(v.file.size/1048576).toFixed(1),sha:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),date:new Date().toISOString(),active:false,notes:v.notes,_file:v.file}),'Versi '+v.id+' terunggah (belum aktif).','release','Mengunggah APK versi '+v.id+'.');c.reload()}}),text:'+ Unggah versi'})],
   cols:[['Versi',r=>h('b',{text:r.id})],['File',r=>h('span',{},r.file,h('small',{class:'mono',text:'sha256 '+r.sha.slice(0,12)+'…'}))],['Ukuran',r=>r.size+' MB'],['Diunggah',r=>fd(r.date)],['Status',r=>chip(r.active?'active':'inactive',r.active?'Aktif':'Arsip')],['Catatan',r=>r.notes||'-']],
   rowActions:(r,c)=>[!r.active&&h('button',{class:'btn sm pri',onclick:async()=>{if(await UI.confirm({title:'Aktifkan versi '+r.id+'?',text:'Pembeli berikutnya akan mengunduh versi ini. Versi aktif sekarang menjadi arsip.',ok:'Aktifkan'})){await act(Promise.all(MOCK.releases.map(x=>api.patch('releases',x.id,{active:x.id===r.id}))),'Versi '+r.id+' aktif.','release','Mengaktifkan APK versi '+r.id+'.').catch(()=>{});c.reload()}},text:'Jadikan aktif'}),h('button',{class:'btn sm',onclick:()=>UI.toast('Unduhan uji '+r.file+' dimulai (simulasi).'),text:'Unduh uji'}),h('button',{class:'btn sm',onclick:()=>copy(r.sha,'SHA-256'),text:'Salin hash'}),h('button',{class:'btn sm red',onclick:async()=>{if(r.active)return UI.toast('Versi aktif tidak bisa dihapus. Aktifkan versi lain dahulu.','bad');if(await UI.confirm({title:'Hapus versi '+r.id+'?',text:'File dihapus permanen dari penyimpanan.',ok:'Hapus',danger:1})){await act(api.remove('releases',r.id),'Versi dihapus.','release','Menghapus APK '+r.id+'.').catch(()=>{});c.reload()}},text:'Hapus'})],
   empty:['Belum ada file APK','Unggah APK Release pertama agar pembeli bisa mengunduh.']});
@@ -350,11 +397,17 @@ applySettings();render();
 /* ===== Integrasi Backend Nyata (override api) ===== */
 const BACKEND_URL = 'http://localhost:3000';
 const _origList = api.list.bind(api);
+console.log('OVERRIDE LOADED, api.list is', typeof api.list);
+console.log('SAME AS ORIG?', api.list === _origList);
+console.log('FUNCTION SOURCE:', api.list.toString().slice(0, 120));
+window.__api = api;
+api.list('orders').then(x => { console.log('TEST LIST LENGTH:', x.length); console.log('FIRST ID:', x[0] && x[0].id); }).catch(e => console.log('TEST LIST ERROR:', e));
 const _origPatch = api.patch.bind(api);
 const _origAdd = api.add.bind(api);
 const _origRemove = api.remove.bind(api);
 
 api.list = async function(res) {
+  console.log('OVERRIDE api.list called with:', res);
   if (res === 'orders') {
     const r = await fetch(BACKEND_URL + '/api/admin/orders');
     if (!r.ok) throw new Error('Gagal memuat pesanan');
@@ -378,24 +431,38 @@ api.list = async function(res) {
 };
 
 api.patch = async function(res, id, p) {
-  if (res === 'orders' && p && p.status === 'paid') {
-    const r = await fetch(BACKEND_URL + '/api/admin/orders/' + id + '/verify', { method: 'POST' });
-    if (!r.ok) throw new Error('Gagal verifikasi');
-    const o = await r.json();
-    // update local mock order
-    const row = MOCK.orders.find(x => x.id === id);
-    if (row) { row.status = 'paid'; row.fee = 475; }
-    return row || { id, status: 'paid' };
+  if (res === 'orders') {
+    if (p && p.status === 'paid') {
+      const r = await fetch(BACKEND_URL + '/api/admin/orders/' + id + '/verify', { method: 'POST' });
+      if (!r.ok) throw new Error('Gagal verifikasi');
+      const row = MOCK.orders.find(x => x.id === id);
+      if (row) { row.status = 'paid'; row.fee = 475; }
+      return row || { id, status: 'paid' };
+    }
+    if (p && p.status) {
+      const r = await fetch(BACKEND_URL + '/api/admin/orders/' + id, { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ status: p.status }) });
+      if (!r.ok) throw new Error('Gagal ubah status');
+      const row = MOCK.orders.find(x => x.id === id);
+      if (row) row.status = p.status;
+      return row || { id, status: p.status };
+    }
   }
   return _origPatch(res, id, p);
 };
 
 api.add = async function(res, item) {
-  if (res === 'releases') {
+  if (res === 'releases' && item._file) {
+    const file = item._file;
+    const b64 = await new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onload = e => resolve(e.target.result.split(',')[1]);
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
     const r = await fetch(BACKEND_URL + '/api/admin/releases', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ version: item.id, filename: item.file, data: item._data, notes: item.notes })
+      body: JSON.stringify({ version: item.id, filename: file.name, data: b64, notes: item.notes })
     });
     if (!r.ok) throw new Error('Gagal upload');
     const o = await r.json();
@@ -408,8 +475,13 @@ api.add = async function(res, item) {
 };
 
 api.remove = async function(res, id) {
+  if (res === 'orders') {
+    const r = await fetch(BACKEND_URL + '/api/admin/orders/' + id, { method: 'DELETE' });
+    if (!r.ok) throw new Error('Gagal hapus');
+    MOCK.orders = MOCK.orders.filter(x => x.id !== id);
+    return;
+  }
   if (res === 'releases') {
-    // backend doesn't support delete yet; just remove locally
     MOCK.releases = MOCK.releases.filter(x => x.id !== id);
     return;
   }
