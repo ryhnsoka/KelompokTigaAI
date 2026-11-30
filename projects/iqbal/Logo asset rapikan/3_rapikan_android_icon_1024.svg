@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <rect width="1024" height="1024" fill="#FFFBEF"/>
+  <g fill="#EADFBF">
+    <circle cx="170" cy="170" r="10"/><circle cx="340" cy="170" r="10"/><circle cx="512" cy="170" r="10"/><circle cx="684" cy="170" r="10"/><circle cx="854" cy="170" r="10"/>
+    <circle cx="170" cy="854" r="10"/><circle cx="340" cy="854" r="10"/><circle cx="512" cy="854" r="10"/><circle cx="684" cy="854" r="10"/><circle cx="854" cy="854" r="10"/>
+  </g>
+  <path d="M 238,431 Q 238,395 274,395 L 385.0,395 Q 403,395 420.6,417.0 L 447,439 L 662,439 Q 698,439 698,475 L 698,719 Q 698,755 662,755 L 274,755 Q 238,755 238,719 Z" fill="#111111" transform="translate(20, 20)"/>
+  <path d="M 302,301 Q 302,265 338,265 L 449.0,265 Q 467,265 484.6,287.0 L 511,309 L 726,309 Q 762,309 762,345 L 762,589 Q 762,625 726,625 L 338,625 Q 302,625 302,589 Z" fill="#A0C4FF" stroke="#111111" stroke-width="22" stroke-linejoin="round"/>
+  <path d="M 270,366 Q 270,330 306,330 L 417.0,330 Q 435,330 452.6,352.0 L 479,374 L 694,374 Q 730,374 730,410 L 730,654 Q 730,690 694,690 L 306,690 Q 270,690 270,654 Z" fill="#FFD97D" stroke="#111111" stroke-width="22" stroke-linejoin="round"/>
+  <path d="M 238,431 Q 238,395 274,395 L 385.0,395 Q 403,395 420.6,417.0 L 447,439 L 662,439 Q 698,439 698,475 L 698,719 Q 698,755 662,755 L 274,755 Q 238,755 238,719 Z" fill="#FFB7CE" stroke="#111111" stroke-width="22" stroke-linejoin="round"/>
+  <polygon points="612.0,480.0 626.6,517.4 664.0,532.0 626.6,546.6 612.0,584.0 597.4,546.6 560.0,532.0 597.4,517.4" fill="#FFE34D" stroke="#111111" stroke-width="16" stroke-linejoin="round"/>
+  <polygon points="778.0,234.0 794.2,275.8 836.0,292.0 794.2,308.2 778.0,350.0 761.8,308.2 720.0,292.0 761.8,275.8" fill="#FFE34D" stroke="#111111" stroke-width="16" stroke-linejoin="round"/>
+</svg>
