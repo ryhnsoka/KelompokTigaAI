@@ -992,5 +992,65 @@ if('IntersectionObserver' in window&&!reduceMotion){
   $$('.reveal').forEach(function(el){io.observe(el);});
 }else{$$('.reveal').forEach(function(el){el.classList.add('in');});}
 </script>
+<script>
+/* ===== Integrasi Backend (minimal) ===== */
+var BACKEND_URL = 'http://localhost:3000';
+function openModal(){
+  var m=$('#modal'),acts=$('#m-acts');
+  acts.innerHTML='';
+  $('#m-title').textContent='Beli RAPiKAN';
+  var body=m.querySelector('p'); if(body) body.innerHTML='Isi data untuk membuat pesanan. Harga Rp25.000 sekali bayar.';
+  var box=m.querySelector('.mbox');
+  var form=document.createElement('div');
+  form.innerHTML='<label style="display:block;margin:12px 0 4px;font-weight:600">Nama</label><input id="buy-name" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px" placeholder="Nama lengkap"><label style="display:block;margin:12px 0 4px;font-weight:600">Email</label><input id="buy-email" type="email" style="width:100%;padding:10px;border:1px solid #ccc;border-radius:8px" placeholder="email@contoh.com"><div id="buy-status" style="margin-top:12px"></div>';
+  box.insertBefore(form, acts);
+  var btn=document.createElement('button');
+  btn.type='button'; btn.className='btn-sm'; btn.id='m-ok'; btn.textContent='Buat Pesanan';
+  btn.addEventListener('click', createOrder);
+  acts.appendChild(btn);
+  lastFocus=document.activeElement;
+  m.classList.add('open');m.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+  $('#m-close').focus();
+}
+async function createOrder(){
+  var name=document.getElementById('buy-name').value.trim();
+  var email=document.getElementById('buy-email').value.trim();
+  if(!name||!email){ toast('Nama dan email wajib'); return; }
+  try{
+    var r=await fetch(BACKEND_URL+'/api/orders',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:name,email:email})});
+    var o=await r.json();
+    if(!r.ok){ toast(o.error||'Gagal'); return; }
+    var st=document.getElementById('buy-status');
+    st.innerHTML='Pesanan dibuat: <b>'+o.id+'</b><br>Status: '+o.status+'<br><br>Upload bukti pembayaran:<br><input id="buy-proof" type="file" accept="image/*"><br><button class="btn-sm" onclick="uploadProof(\''+o.id+'\')">Upload Bukti</button><br><br><button class="btn-sm" onclick="checkStatus(\''+o.id+'\')">Cek Status</button>';
+  }catch(e){ toast('Gagal terhubung ke backend'); }
+}
+async function uploadProof(id){
+  var f=document.getElementById('buy-proof').files[0];
+  if(!f){ toast('Pilih file'); return; }
+  var reader=new FileReader();
+  reader.onload=async function(e){
+    var b64=e.target.result.split(',')[1];
+    try{
+      var r=await fetch(BACKEND_URL+'/api/orders/'+id+'/proof',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({filename:f.name,data:b64})});
+      var o=await r.json();
+      toast(r.ok?'Bukti diupload':'Gagal: '+(o.error||''));
+    }catch(err){ toast('Gagal upload'); }
+  };
+  reader.readAsDataURL(f);
+}
+async function checkStatus(id){
+  try{
+    var r=await fetch(BACKEND_URL+'/api/orders/'+id);
+    var o=await r.json();
+    var st=document.getElementById('buy-status');
+    var html='Status pesanan: <b>'+o.status+'</b>';
+    if(o.status==='paid') html+='<br><br><button class="btn-sm" onclick="downloadApk()">Download APK</button>';
+    st.innerHTML=html;
+  }catch(e){ toast('Gagal cek status'); }
+}
+function downloadApk(){
+  toast('Link unduhan akan tersedia setelah admin verifikasi dan mengirim token.');
+}
+</script>
 </body>
 </html>
