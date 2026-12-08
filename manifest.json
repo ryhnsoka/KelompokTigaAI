@@ -1,8 +1,9 @@
 {
   "name": "RapiKan – Administrasi Pribadi",
   "short_name": "RapiKan",
-  "description": "Aplikasi administrasi pribadi all-in-one untuk orang Indonesia. Simpan dokumen, kelola sandi, pantau pengingat, dan lebih banyak lagi.",
-  "start_url": "./index.html",
+  "description": "Aplikasi administrasi pribadi all-in-one untuk orang Indonesia. Sekali bayar Rp25.000, tanpa langganan.",
+  "start_url": "./app/index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#bfe0ff",

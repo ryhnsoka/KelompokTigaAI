@@ -3,14 +3,18 @@
    Strategi: Cache-First untuk aset statis, Network-First untuk font
    ============================================================ */
 
-const CACHE = 'rapikan-v1';
+const CACHE = 'rapikan-v2';
 const FONT_CACHE = 'rapikan-fonts-v1';
 
-/* Aset yang langsung di-cache saat install */
+/* Aset yang langsung di-cache saat install (landing, aplikasi, pembelian) */
 const STATIC = [
   './',
   './index.html',
-  './manifest.json'
+  './app/index.html',
+  './pembelian.html',
+  './manifest.json',
+  './icons/icon-192.png',
+  './icons/icon-512.png'
 ];
 
 /* Domain font Google – di-cache terpisah agar bisa diperbarui */

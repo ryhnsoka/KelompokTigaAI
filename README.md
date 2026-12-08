@@ -1,19 +1,57 @@
-# Kelompok 3 — Proyek Bisnis Berbasis Vibe Coding
-> Mata Kuliah: Bisnis Digital (2024)
+# RAPiKAN — Kelompok Tiga AI
 
-Repositori kolaboratif untuk eksplorasi ide bisnis, seleksi model bisnis *sustainable*, dan pengembangan prototipe berbasis *vibe coding* menggunakan *harness agent* (AI coding assistant).
+> **Satu aplikasi untuk semua urusan administrasi pribadimu.** Bayar sekali Rp25.000, milik selamanya — tanpa langganan, tanpa iklan.
+
+Repositori ini berisi **website lengkap RAPiKAN** (landing page, aplikasi web, halaman pembelian) hasil
+pengembangan *winning product* pilihan Kelompok Tiga AI untuk mata kuliah **Bisnis Digital**, dibangun dengan
+*vibe coding* menggunakan *harness agent* (AI coding assistant). Arsip riset dan prototipe anggota tim lain tetap
+dipertahankan di folder arsip.
 
 ---
 
-## 👥 Anggota Kelompok & Ruang Kerja
+## 🗺️ Peta Website (3 Halaman)
 
-| No | Nama | NIM | Ruang Kerja Proyek | Fokus Ide Bisnis |
-|:--:|:---|:---:|:---|:---|
-| 1 | **Muhammad Royhan AFN** | 12010224130039 | [`projects/royhan/`](projects/royhan/) | Habit & Health Tracking |
-| 2 | **Malvin Manuel Wibowo** | 12010224120008 | [`projects/malvin/`](projects/malvin/) | Campus Life & Student Budgeting |
-| 3 | **Muhammad Zaky Iqbal Habibi** | 12010224140064 | [`projects/iqbal/`](projects/iqbal/) | RapiKan (Personal Administration) |
-| 4 | **Adiyatma Pratama** | 12010224140059 | [`projects/tama/`](projects/tama/) | Smart Grocery & Household Management |
-| 5 | **Aufa Nur Falah** | 12010224130027 | [`projects/aufa/`](projects/aufa/) | BagiRata (AI Split-Bill & Receipt Scanner) |
+| Halaman | File | Fungsi |
+|:--|:--|:--|
+| 🏠 **Beranda / Landing** | [`index.html`](index.html) | Halaman penjualan: fitur 6 modul, cara pakai, privasi, **harga sekali bayar**, FAQ, SEO (JSON-LD). |
+| 📱 **Aplikasi Web** | [`app/index.html`](app/index.html) | Aplikasi RAPiKAN itu sendiri — coba gratis di browser: 6 modul, kalender, kunci PIN, enkripsi AES-GCM, ekspor CSV/ICS/PDF, cadangan JSON. Data tersimpan di `localStorage` perangkat Anda. |
+| 💳 **Pembelian** | [`pembelian.html`](pembelian.html) | Alur beli sekali bayar: QRIS/transfer → kirim bukti via WhatsApp → verifikasi admin → akses unduhan APK. |
+
+Semua halaman berbagi satu bahasa visual (**neo-brutalism Y2K**: garis hitam + bayangan keras + palet pastel)
+sehingga terasa sebagai satu website utuh.
+
+## 💼 Model Bisnis: One-Time Purchase
+
+RAPiKAN memakai model **sekali bayar (one-time purchase)** — bukan langganan:
+
+- **Harga:** Rp25.000, dibayar satu kali di awal.
+- **Isi:** semua 6 modul terbuka penuh sejak hari pertama — tidak ada paket FREE/PLUS.
+- **Pembaruan:** versi baru tidak perlu dibayar ulang selama produk masih dipelihara.
+- **Verifikasi pembayaran:** manual oleh admin (bukti transfer via WhatsApp / GitHub Issue).
+- **Data pengguna:** tidak ada server data — seluruh catatan tersimpan di perangkat pembeli.
+
+> ⚙️ **Untuk admin/tim:** nomor rekening & WhatsApp di [`pembelian.html`](pembelian.html) masih **placeholder
+> prototype**. Ganti objek `KONFIG` di akhir file itu (dilengkapi komentar) sebelum digunakan sungguhan.
+
+## 🚀 Menjalankan Website Secara Lokal
+
+Tanpa build, tanpa dependensi — murni HTML/CSS/JS statis:
+
+```bash
+# Opsi 1: buka langsung — klik dua kali index.html di browser
+
+# Opsi 2: lewat server lokal (disarankan agar service worker aktif)
+python -m http.server 8080
+# lalu buka http://localhost:8080
+```
+
+## 🌐 Deploy ke GitHub Pages
+
+Repositori ini **siap GitHub Pages** karena `index.html` berada di root:
+
+1. Buka **Settings → Pages** di repositori GitHub.
+2. Pilih **Source: Deploy from a branch**, branch **main**, folder **/ (root)**, lalu **Save**.
+3. Website akan hidup di `https://ryhnsoka.github.io/KelompokTigaAI/`.
 
 ---
 
@@ -21,65 +59,52 @@ Repositori kolaboratif untuk eksplorasi ide bisnis, seleksi model bisnis *sustai
 
 ```text
 KelompokTigaAI/
-├── .gitignore              # Proteksi dependencies (node_modules), cache, & file rahasia (.env)
-├── README.md               # Dokumentasi utama kelompok
-├── AGENTS.md               # Panduan harness agent global
+├── index.html              # 🏠 Landing page RAPiKAN (penjualan + SEO)
+├── pembelian.html          # 💳 Alur pembelian sekali bayar (QRIS/transfer → WA → verifikasi)
+├── app/
+│   └── index.html          # 📱 Aplikasi RAPiKAN (6 modul + kalender + PIN + enkripsi)
+├── manifest.json           # Konfigurasi PWA (start_url → app/index.html)
+├── sw.js                   # Service worker (cache-first; cache v2)
+├── icons/                  # Ikon PWA 192/512 + SVG
+├── README.md               # Dokumen ini
+├── AGENTS.md               # Panduan untuk AI coding agent
+├── .gitignore              # Proteksi node_modules, cache, .env
 │
-├── research/               # Dokumentasi & arsip riset ide bisnis
-│   ├── phase-1-50-ide/     # 50 ide awal (10 ide per anggota)
-│   └── phase-2-seleksi/    # Pendalaman & seleksi 1 ide paling sustain per anggota
+├── projects/               # 📦 ARSIP — workspace prototipe per anggota (tidak diubah)
+│   ├── penentuan-winning-product/  # Analisis pemilihan winning product (RapiKan terpilih)
+│   ├── iqbal/              # Prototipe awal RapiKan (v1 + landing lama + admin panel + APK)
+│   ├── aufa/ malvin/ royhan/ tama/ # Prototipe & riset anggota lain
 │
-└── projects/               # Workspace coding masing-masing anggota (Folder Isolation)
-    ├── royhan/             # Workspace & prototipe Royhan
-    ├── malvin/             # Workspace & prototipe Malvin
-    ├── iqbal/              # Workspace & prototipe Iqbal
-    ├── tama/               # Workspace & prototipe Tama
-    └── aufa/               # Workspace & prototipe Aufa
+└── research/               # 📦 ARSIP — riset bisnis (50 ide → seleksi → kompetitor)
 ```
+
+> Arsip `projects/` dan `research/` **sengaja dipertahankan** sebagai dokumentasi perjalanan riset kelas;
+> website RAPiKAN aktif hanya menggunakan file di root.
+
+## 👥 Anggota Kelompok
+
+| No | Nama | NIM | Peran di Winning Product | Arsip Ide |
+|:--:|:---|:---:|:---|:---|
+| 1 | **Muhammad Royhan AFN** | 12010224130039 | — | Habit & Health Tracking |
+| 2 | **Malvin Manuel Wibowo** | 12010224120008 | — | Fokus (Perencana Tugas) |
+| 3 | **Muhammad Zaky Iqbal Habibi** | 12010224140064 | **RapiKan** — produk terpilih | RapiKan (Administrasi Pribadi) |
+| 4 | **Adiyatma Pratama** | 12010224140059 | — | Smart Grocery & Household |
+| 5 | **Aufa Nur Falah** | 12010224130027 | — | BagiRata (AI Split-Bill) |
+
+Dasar pemilihan produk: [`projects/penentuan-winning-product/README.md`](projects/penentuan-winning-product/README.md)
+(RapiKan skor 4.43/5.00 — peringkat #1).
+
+## 🔀 Alur Kerja Git (Untuk Anggota Tim)
+
+1. **Clone:** `git clone https://github.com/ryhnsoka/KelompokTigaAI.git`
+2. **Branch:** kerja di branch sendiri (`work/<nama>`) — jangan commit langsung ke `main` tanpa review.
+3. **Commit:** gunakan format `feat(nama): deskripsi singkat`.
+4. **PR:** buka Pull Request ke `main`, review oleh admin, lalu merge.
+
+Dilarang keras meng-commit `.env`, API key, token, atau kredensial apa pun.
 
 ---
 
-## 🚀 Panduan Alur Kerja Git (Untuk Anggota Tim)
-
-Untuk menjaga repositori tetap rapi dan **mencegah terjadinya merge conflict**, seluruh anggota wajib mengikuti aturan:
-
-### 1. Pertama Kali Mengambil Repositori (Clone)
-```bash
-git clone https://github.com/ryhnsoka/KelompokTigaAI.git
-cd KelompokTigaAI
-```
-
-### 2. Mulai Bekerja (Tarik Update Terbaru & Pindah ke Branch Sendiri)
-Sebelum mulai ngoding setiap hari, pastikan branch lokalmu up-to-date:
-```bash
-# Pastikan berada di branch kerja masing-masing (misal: work/malvin)
-git checkout work/nama-kamu   # atau git checkout -b work/nama-kamu jika belum ada
-
-# Ambil update terbaru dari main
-git pull origin main
-```
-
-### 3. Vibe Coding dengan Harness Agent
-- Kerjakan prototipe kamu **hanya di dalam folder `projects/<nama-kamu>/`**.
-- Pastikan agent AI membaca file `projects/<nama-kamu>/AGENTS.md`.
-
-### 4. Menyimpan & Mengunggah Perubahan (Commit & Push)
-Setelah selesai mengerjakan fitur:
-```bash
-# Cek perubahan file
-git status
-
-# Simpan perubahan
-git add projects/nama-kamu/
-git commit -m "feat(nama-kamu): deskripsi singkat fitur yang dibuat"
-
-# Push ke branch sendiri
-git push origin work/nama-kamu
-```
-
-### 5. Buat Pull Request (PR)
-1. Buka repositori di browser: [GitHub KelompokTigaAI](https://github.com/ryhnsoka/KelompokTigaAI).
-2. Klik tombol **"Compare & pull request"**.
-3. Pastikan arah merge adalah dari `work/<nama-kamu>` menuju `main`.
-4. Beri judul PR dan jelaskan apa saja yang dibuat, lalu klik **"Create pull request"**.
-5. Admin akan mereview dan melakukan merge ke branch `main`.
+<div align="center">
+<sub>Dibangun dengan vibe coding oleh Kelompok Tiga AI · Bisnis Digital 2024 · RapiKan © sekali bayar, tanpa langganan</sub>
+</div>
