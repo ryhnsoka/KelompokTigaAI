@@ -1,46 +1,48 @@
-# AGENTS.md — KelompokTigaAI (Website RapiKan)
+# AGENTS.md — KelompokTigaAI (Website Full-Stack RapiKan)
 
-Panduan agen AI untuk repositori website **RAPiKAN** — winning product Kelompok 3 (Bisnis Digital 2024).
+Panduan agen AI untuk repositori **RAPiKAN** — winning product Kelompok 3 (Bisnis Digital 2024).
+Stack: **Next.js 14 (App Router) + Prisma/PostgreSQL**, siap deploy ke **Vercel**.
 
 ---
 
-## 1. Apa yang Ada di Repo Ini
+## 1. Peta Proyek
 
-- **Website statis aktif (root):** murni HTML/CSS/JS tanpa build step, tanpa dependency.
-  - `index.html` → landing page (penjualan, model *one-time purchase* Rp25.000, SEO JSON-LD).
-  - `pembelian.html` → alur pembelian sekali bayar (konfigurasi ada di objek `KONFIG` bagian bawah file).
-  - `app/index.html` → aplikasi RapiKan (single-file SPA, data di `localStorage`, kunci PIN, AES-GCM).
-  - `manifest.json`, `sw.js`, `icons/` → PWA (bisa "Add to Home Screen"). Bump versi `CACHE` di `sw.js` setiap mengubah aset utama.
-- **Arsip (JANGAN DIUBAH):** `projects/` (prototipe per anggota + analisis winning product) dan `research/`
-  (riset 50 ide, seleksi, kompetitor). Arsip dipertahankan sebagai dokumentasi kelas.
+- **Website full-stack (aktif):**
+  - `src/app/page.jsx` → landing (`/`), `src/app/beli/page.jsx` → pembelian (`/beli`), `src/app/admin/page.jsx` → dashboard admin (`/admin`).
+  - `src/app/api/**/route.js` → API pesanan/bukti/admin/lisensi/config/health.
+  - `src/lib/` → `prisma.js` (singleton), `store.js` (Prisma ↔ fallback memori), `config.js` (env pembelian), `api.js` (helper respons & token admin).
+  - `prisma/schema.prisma` → model `Purchase` (status: menunggu_pembayaran → menunggu_verifikasi → terverifikasi | ditolak; kode lisensi `RK-XXXX-XXXX`).
+  - `public/` → aset statis: aplikasi RapiKan (`public/app/index.html`), `manifest.json`, `sw.js`, `icons/`.
+- **Arsip (JANGAN DIUBAH):** `projects/` (prototipe anggota + analisis winning product) dan `research/` (riset kelas).
 
 ## 2. Aturan Kerja untuk Agen AI
 
-1. **Folder isolation:** jangan mengubah, menghapus, atau memindahkan isi `projects/` dan `research/`.
-2. **Satu halaman = satu file:** halaman website bersifat *self-contained* (CSS/JS inline) agar tetap bisa
-   dibuka langsung dari file tanpa server. Jaga konsistensi gaya: variabel CSS `:root` di bagian atas `<style>`.
-3. **Model bisnis:** RapiKan adalah **one-time purchase (Rp25.000 sekali bayar)**. Jangan memperkenalkan
-   langganan, paket FREE/PLUS, iklan, atau paywall baru di dalam aplikasi.
-4. **Bahasa & nada:** seluruh copywriting berbahasa Indonesia, ramah orang awam, tanpa jargon teknis.
-5. **Secrets:** jangan pernah commit `.env`, API key, token, nomor rekening/WA sungguhan.
-   Nilai pembayaran di `KONFIG` (`pembelian.html`) harus tetap placeholder sampai admin menggantinya.
-6. **Git:** boleh `git add`/`commit` lokal; **jangan `git push`** tanpa persetujuan pemilik repositori (Royhan).
-   Workflow anggota: branch `work/<nama>` → Pull Request ke `main`.
-7. **Perubahan pada aplikasi (`app/index.html`):** file ini berukuran besar (~2.400 baris) dan sudah teruji.
-   Lakukan perubahan minimal dan terarah; jangan restrukturisasi ulang tanpa alasan kuat.
-   Path asetnya relatif ke root (`../manifest.json`, `../icons/`, `../sw.js`) — jangan diubah ke absolut.
+1. **Folder isolation:** jangan mengubah isi `projects/` dan `research/`.
+2. **Model bisnis:** RapiKan adalah **one-time purchase (Rp25.000)**. Jangan menambah langganan, paket FREE/PLUS, iklan, atau paywall baru.
+3. **Dua mode penyimpanan:** tanpa `DATABASE_URL`, `store.js` memakai Map memori (data hilang saat restart). Semua perubahan harus tetap bekerja di kedua mode — jangan panggil Prisma langsung dari route, selalu lewat `store.js`.
+4. **Secrets:** jangan pernah commit `.env`, token, nomor rekening/WA sungguhan. Kredensial hanya lewat environment variables (lihat `.env.example`). `ADMIN_TOKEN` fallback demo adalah `admin-demo`.
+5. **Bahasa & gaya:** copywriting Indonesia ramah awam; gaya neo-brutalism Y2K (CSS di `src/app/globals.css`, variabel di `:root`).
+6. **Aplikasi RapiKan (`public/app/index.html`):** file besar (~2.400 baris) dan sudah teruji — perubahan minimal. Path asetnya relatif (`../manifest.json`, `../icons/`, `../sw.js`) — jangan diubah.
+7. **Route API:** baca header → tambahkan `export const dynamic = 'force-dynamic'`. Validasi input di server; respons seragam via `ok()/bad()/fail()` dari `lib/api.js`.
+8. **Git:** boleh `git add`/`commit` lokal; **jangan `git push`** tanpa persetujuan pemilik repo (Royhan). Anggota: branch `work/<nama>` → PR ke `main`.
 
 ## 3. Menjalankan & Menguji
 
 ```bash
-python -m http.server 8080   # buka http://localhost:8080
+npm install        # postinstall: prisma generate
+npm run dev        # http://localhost:3000
+npm run build      # prisma generate && next build — WAJIB lolos sebelum push
+npm run db:push    # terapkan skema bila DATABASE_URL diset
 ```
 
-- Uji manual minimal: landing terbuka → "Coba versi Web" → tambah 1 item di sebuah modul → refresh (data tetap ada) → "Beli" → `pembelian.html` → tombol salin rekening & tombol WhatsApp.
-- Gunakan `p2/esc()/uid()` dsb. yang sudah ada di aplikasi; ikuti pola kode yang ada.
+Uji manual minimal: `/` terbuka → `/beli` buat pesanan → kirim bukti → `/admin` (token) verifikasi → status menampilkan kode lisensi → `/api/health` menunjukkan mode penyimpanan.
 
-## 4. Info Repo
+## 4. Deploy
 
-- Remote: `https://github.com/ryhnsoka/KelompokTigaAI.git`
-- Branch utama: `main` · Branch anggota: `work/<nama>`
-- Deploy: GitHub Pages dari `main` root (lihat README → "Deploy ke GitHub Pages").
+- **Vercel:** import repo → auto-deteksi Next.js. Env opsional: `DATABASE_URL`, `ADMIN_TOKEN`, `WHATSAPP_ADMIN`, `REKENING_*`, `HARGA_IDR`. Detail di README.
+- **Database:** Vercel Postgres / Neon / Supabase (PostgreSQL). Jalankan `npx prisma db push` sekali ke URL produksi.
+
+## 5. Info Repo
+
+- Remote: `https://github.com/ryhnsoka/KelompokTigaAI.git` · Branch utama: `main` · Branch anggota: `work/<nama>`.
+- Peta halaman & API: lihat README → "Peta Website" dan "Arsitektur & API".

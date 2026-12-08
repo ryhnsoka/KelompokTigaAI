@@ -1,20 +1,17 @@
 /* ============================================================
-   RapiKan – Service Worker
+   RapiKan – Service Worker (versi Next.js / Vercel)
    Strategi: Cache-First untuk aset statis, Network-First untuk font
    ============================================================ */
 
-const CACHE = 'rapikan-v2';
+const CACHE = 'rapikan-next-v1';
 const FONT_CACHE = 'rapikan-fonts-v1';
 
-/* Aset yang langsung di-cache saat install (landing, aplikasi, pembelian) */
+/* Aset yang langsung di-cache saat install (aplikasi + aset statis) */
 const STATIC = [
-  './',
-  './index.html',
-  './app/index.html',
-  './pembelian.html',
-  './manifest.json',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  '/app/index.html',
+  '/manifest.json',
+  '/icons/icon-192.png',
+  '/icons/icon-512.png'
 ];
 
 /* Domain font Google – di-cache terpisah agar bisa diperbarui */
