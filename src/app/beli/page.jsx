@@ -310,7 +310,8 @@ export default function BeliPage() {
                         <div style={{ marginTop: 10 }}>
                           <p style={{ fontSize: 13, fontWeight: 700, margin: '0 0 6px' }}>Kode lisensi Anda (sekali bayar, aktif selamanya):</p>
                           <span className="lic">{o.licenseCode}</span>
-                          <p className="note">Gunakan kode ini saat aktivasi APK. Simpan baik-baik, jangan dibagikan.</p>
+                          <p className="note">Gunakan kode ini untuk mengunduh APK. Simpan baik-baik, jangan dibagikan.</p>
+                          <a className="btn-sm dark" href={'/unduh?kode=' + encodeURIComponent(o.licenseCode)} style={{ marginTop: 10 }}>⬇ Unduh APK →</a>
                         </div>
                       ) : o.status === 'ditolak' ? (
                         <p className="msg err" style={{ marginTop: 10 }}>Pesanan ditolak admin. Hubungi kami via WhatsApp untuk bantuan.</p>

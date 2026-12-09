@@ -12,7 +12,8 @@
     "start": "next start",
     "postinstall": "prisma generate",
     "db:push": "prisma db push",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "smoke": "node scripts/smoke-test.mjs"
   },
   "dependencies": {
     "@prisma/client": "^5.19.1",

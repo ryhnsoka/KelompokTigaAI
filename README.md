@@ -17,7 +17,10 @@ Arsip riset kelas (`research/`, `projects/`) tetap dipertahankan sebagai dokumen
 | 🏠 **Beranda** | `/` | Landing page penjualan: 6 modul, privasi, harga sekali bayar, FAQ, SEO (JSON-LD). |
 | 💳 **Pembelian** | `/beli` | Alur beli berbasis database: buat pesanan → bayar (QRIS/transfer) → kirim bukti → cek status → terima kode lisensi. |
 | 🔐 **Admin** | `/admin` | Dashboard verifikasi pembelian (login token) → terbitkan kode lisensi `RK-XXXX-XXXX`. |
+| ⬇️ **Unduh** | `/unduh?kode=...` | Validasi kode lisensi via API → unduh APK Android resmi (`public/download/RapiKan-debug.apk`). |
 | 📱 **Aplikasi Web** | `/app/index.html` | Aplikasi RAPiKAN (coba gratis): 6 modul, kalender, kunci PIN, enkripsi AES-GCM, ekspor CSV/ICS/PDF, cadangan JSON. Data di `localStorage` perangkat. |
+
+> 📌 **STATUS LENGKAP (sudah / belum / instruksi AI):** lihat [`docs/STATUS.md`](docs/STATUS.md). Baca dulu sebelum mengubah proyek agar tidak mengulang pekerjaan.
 
 ## 🏗️ Arsitektur & API
 
@@ -27,6 +30,7 @@ src/
 │   ├── page.jsx              # Landing (/)
 │   ├── beli/page.jsx         # Pembelian (/beli) — client component, panggil API
 │   ├── admin/page.jsx        # Dashboard admin (/admin) — login token
+│   ├── unduh/page.jsx        # Unduh APK (/unduh) — validasi kode lisensi
 │   ├── layout.jsx            # Root layout (font, manifest, metadata)
 │   ├── globals.css           # Seluruh style (neo-brutalism Y2K)
 │   └── api/
@@ -45,6 +49,10 @@ src/
 │   └── api.js                # Helper respons & auth token admin
 prisma/schema.prisma          # Skema: model Purchase (pesanan, bukti, lisensi)
 public/                       # Aset statis: aplikasi RapiKan (public/app/), manifest, sw, icons
+│   ├── app/index.html        #   Aplikasi RapiKan (PWA)
+│   └── download/RapiKan-debug.apk  # APK Android untuk pembeli terverifikasi
+scripts/smoke-test.mjs        # Uji otomatis alur API + unduhan (npm run smoke)
+docs/STATUS.md                # 📌 Catatan status: sudah/belum + panduan AI (baca dulu!)
 ```
 
 Status pesanan: `menunggu_pembayaran` → `menunggu_verifikasi` → `terverifikasi` (kode lisensi diterbitkan) / `ditolak`.
@@ -68,6 +76,7 @@ npm run dev          # http://localhost:3000
 
 - Tanpa database: langsung jalan (mode memori).
 - Kredensial pembelian diatur lewat env (lihat `.env.example`): `WHATSAPP_ADMIN`, `REKENING_*`, `HARGA_IDR`, `ADMIN_TOKEN`.
+- Uji alur penuh: `npm run build && npm start`, lalu di terminal lain `npm run smoke`.
 
 ## ▲ Deploy ke Vercel
 

@@ -3,16 +3,21 @@
 Panduan agen AI untuk repositori **RAPiKAN** — winning product Kelompok 3 (Bisnis Digital 2024).
 Stack: **Next.js 14 (App Router) + Prisma/PostgreSQL**, siap deploy ke **Vercel**.
 
+> 📌 **WAJIB: baca [`docs/STATUS.md`](docs/STATUS.md) lebih dulu.** Di sana ada daftar apa yang SUDAH dan
+> BELUM dikerjakan. **Jangan ulang** migrasi Next.js/Prisma, landing page, atau API yang sudah ada.
+
 ---
 
 ## 1. Peta Proyek
 
 - **Website full-stack (aktif):**
-  - `src/app/page.jsx` → landing (`/`), `src/app/beli/page.jsx` → pembelian (`/beli`), `src/app/admin/page.jsx` → dashboard admin (`/admin`).
+  - `src/app/page.jsx` → landing (`/`), `src/app/beli/page.jsx` → pembelian (`/beli`), `src/app/admin/page.jsx` → dashboard admin (`/admin`), `src/app/unduh/page.jsx` → unduh APK (`/unduh`).
   - `src/app/api/**/route.js` → API pesanan/bukti/admin/lisensi/config/health.
   - `src/lib/` → `prisma.js` (singleton), `store.js` (Prisma ↔ fallback memori), `config.js` (env pembelian), `api.js` (helper respons & token admin).
   - `prisma/schema.prisma` → model `Purchase` (status: menunggu_pembayaran → menunggu_verifikasi → terverifikasi | ditolak; kode lisensi `RK-XXXX-XXXX`).
-  - `public/` → aset statis: aplikasi RapiKan (`public/app/index.html`), `manifest.json`, `sw.js`, `icons/`.
+  - `public/` → aset statis: aplikasi RapiKan (`public/app/index.html`), APK (`public/download/RapiKan-debug.apk`), `manifest.json`, `sw.js`, `icons/`.
+  - `scripts/smoke-test.mjs` → uji otomatis seluruh alur API + unduhan (`npm run smoke`).
+  - `docs/STATUS.md` → catatan status sudah/belum + instruksi lanjutan (baca dulu!).
 - **Arsip (JANGAN DIUBAH):** `projects/` (prototipe anggota + analisis winning product) dan `research/` (riset kelas).
 
 ## 2. Aturan Kerja untuk Agen AI
@@ -33,6 +38,8 @@ npm install        # postinstall: prisma generate
 npm run dev        # http://localhost:3000
 npm run build      # prisma generate && next build — WAJIB lolos sebelum push
 npm run db:push    # terapkan skema bila DATABASE_URL diset
+npm start          # jalankan build produksi di :3000
+npm run smoke      # di terminal lain — uji API + unduhan otomatis (BASE_URL/ADMIN_TOKEN opsional)
 ```
 
 Uji manual minimal: `/` terbuka → `/beli` buat pesanan → kirim bukti → `/admin` (token) verifikasi → status menampilkan kode lisensi → `/api/health` menunjukkan mode penyimpanan.
