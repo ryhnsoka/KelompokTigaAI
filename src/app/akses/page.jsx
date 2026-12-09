@@ -1,18 +1,18 @@
 'use client';
 
 /* ============================================================
-   RAPiKAN — Halaman Unduh (/unduh)
-   Kode lisensi divalidasi lewat /api/licenses/check (database atau memori).
-   Setelah valid & status "terverifikasi", tombol unduh APK muncul.
+   RAPiKAN — Halaman Akses (/akses)
+   Produk berupa WEBSITE responsif (bukan APK). Kode lisensi
+   divalidasi lewat /api/licenses/check, lalu pembeli diarahkan
+   ke aplikasi web /app/index.html?lisensi=KODE.
    ============================================================ */
 import { useEffect, useState } from 'react';
 
-export default function UnduhPage() {
+export default function AksesPage() {
   const [code, setCode] = useState('');
   const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
 
-  /* Baca ?kode= dari URL (dihindari useSearchParams agar tidak butuh Suspense) */
   useEffect(() => {
     const fromUrl = new URLSearchParams(window.location.search).get('kode') || '';
     if (fromUrl) { setCode(fromUrl.toUpperCase()); check(fromUrl); }
@@ -37,7 +37,7 @@ export default function UnduhPage() {
     }
   }
 
-  const bisaUnduh = result && result.valid && result.status === 'terverifikasi';
+  const bisaAkses = result && result.valid && result.status === 'terverifikasi';
 
   return (
     <>
@@ -59,12 +59,12 @@ export default function UnduhPage() {
 
       <section className="sec-band">
         <div className="wrap narrow center">
-          <span className="orb" style={{ '--oc': '#4fb43c' }}>⬇ Unduhan Resmi</span>
+          <span className="orb" style={{ '--oc': '#4fb43c' }}>✨ Akses Web App</span>
           <h1 style={{ fontWeight: 900, fontSize: 'clamp(32px,5vw,52px)', marginTop: 14 }}>
-            Unduh <em>RAPiKAN</em>
+            Buka <em>RAPiKAN</em>
           </h1>
           <p className="sub">Masukkan kode lisensi yang Anda terima setelah pembayaran terverifikasi.
-            Kode hanya berlaku untuk pesanan yang sudah diverifikasi admin.</p>
+            RAPiKAN adalah <b>website responsif</b> — bisa dibuka di HP, tablet, atau laptop, tanpa memasang APK.</p>
 
           <article className="card" style={{ maxWidth: 620, margin: '28px auto 0' }}>
             <h3>🔑 Verifikasi kode lisensi</h3>
@@ -79,23 +79,23 @@ export default function UnduhPage() {
               </button>
             </form>
 
-            {result && !bisaUnduh && (
+            {result && !bisaAkses && (
               <p className="msg err" style={{ marginTop: 14 }}>
                 {result.error || 'Kode belum aktif. Pastikan pembayaran sudah diverifikasi admin.'}
               </p>
             )}
 
-            {bisaUnduh && (
+            {bisaAkses && (
               <div style={{ marginTop: 18 }}>
                 <p style={{ fontSize: 13.5, margin: '0 0 8px' }}>
                   Lisensi aktif untuk <b>{result.name || 'pembeli'}</b> · {result.licenseCode || code}
                 </p>
-                <a className="btn-lg" href="/download/RapiKan-debug.apk" download>
-                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 19h16"/></svg>
-                  <span><small>Android · File APK</small><b>Unduh RAPiKAN</b></span>
+                <a className="btn-lg" href={'/app/index.html?lisensi=' + encodeURIComponent(code)}>
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12h14m0 0l-5-5m5 5l-5 5"/></svg>
+                  <span><small>Website · Mobile-friendly</small><b>Buka Aplikasi Web</b></span>
                 </a>
-                <p className="note">Saat memasang, Android mungkin meminta izin “sumber tidak dikenal” —
-                  izinkan hanya untuk file ini. Unduh versi Web gratis di <a href="/app/index.html">/app</a>.</p>
+                <p className="note">Di HP, gunakan menu browser <b>“Tambahkan ke Layar Utama”</b> agar RAPiKAN
+                  tampil seperti aplikasi. Data Anda tetap tersimpan di perangkat.</p>
               </div>
             )}
           </article>

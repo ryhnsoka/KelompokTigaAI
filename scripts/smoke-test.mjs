@@ -69,10 +69,20 @@ if (!code || !/^RK-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) {
   console.log(`  ✓ Format kode lisensi (${code})`); passed++;
 }
 
-/* 5. Cek lisensi & unduhan APK */
+/* 5. Cek lisensi & akses web app responsif (bukan APK) */
 await call('POST /api/licenses/check', '/api/licenses/check',
   json({ licenseCode: code || 'RK-AAAA-AAAA' }), { status: 200, ok: true });
-await call('GET /download/RapiKan-debug.apk', '/download/RapiKan-debug.apk', {}, { status: 200 });
+await call('GET /akses?kode=...', '/akses?kode=' + encodeURIComponent(code || ''), {}, { status: 200 });
+const appRes = await call('GET /app/index.html', '/app/index.html', {}, { status: 200 });
+if (appRes.res) {
+  try {
+    const html = await appRes.res.text();
+    const mobile = html.includes('name="viewport"');
+    const lisensi = html.includes('rp-lisensi');
+    if (mobile && lisensi) { console.log('  ✓ Web app mobile-friendly + badge lisensi'); passed++; }
+    else { console.error(`  ✗ Web app: viewport=${mobile}, badge lisensi=${lisensi}`); failed++; }
+  } catch (e) { console.error(`  ✗ Gagal membaca /app/index.html: ${e.message}`); failed++; }
+}
 
 console.log(`\nHasil: ${passed} lulus, ${failed} gagal`);
 process.exit(failed ? 1 : 0);

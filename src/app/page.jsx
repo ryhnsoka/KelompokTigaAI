@@ -12,10 +12,10 @@ const JSON_LD = {
   '@graph': [
     { '@type': 'WebSite', name: 'RAPiKAN', inLanguage: 'id', url: 'https://rapikan.vercel.app/' },
     {
-      '@type': 'MobileApplication',
+      '@type': 'WebApplication',
       name: 'RAPiKAN',
       applicationCategory: 'UtilitiesApplication',
-      operatingSystem: 'Android',
+      operatingSystem: 'Web browser (responsif)',
       inLanguage: 'id',
       description:
         'Aplikasi administrasi pribadi: tugas & catatan, kotak sandi, loker dokumen, tagihan & pengingat, pinjaman, serta servis & perawatan kendaraan.',
@@ -26,12 +26,12 @@ const JSON_LD = {
       mainEntity: [
         { '@type': 'Question', name: 'Apa itu RAPiKAN?', acceptedAnswer: { '@type': 'Answer', text: 'RAPiKAN adalah aplikasi administrasi pribadi untuk merapikan tugas dan catatan, kotak sandi, loker dokumen, tagihan dan pengingat, catatan pinjaman, serta servis dan perawatan kendaraan, dalam satu tempat dan berbahasa Indonesia.' } },
         { '@type': 'Question', name: 'Berapa harganya dan apakah ada biaya lain?', acceptedAnswer: { '@type': 'Answer', text: 'Harganya Rp25.000 dengan pembayaran satu kali di awal. Tidak ada langganan bulanan atau tahunan, tidak ada paket FREE atau PLUS. Pembaruan versi tidak perlu dibayar ulang selama produk masih dipelihara.' } },
-        { '@type': 'Question', name: 'Bagaimana cara membeli RAPiKAN?', acceptedAnswer: { '@type': 'Answer', text: 'Buka halaman pembelian, buat pesanan, bayar via QRIS atau transfer bank, kirim bukti, tunggu verifikasi admin, lalu terima kode lisensi dan akses unduhan APK.' } },
+        { '@type': 'Question', name: 'Bagaimana cara membeli RAPiKAN?', acceptedAnswer: { '@type': 'Answer', text: 'Buka halaman pembelian, buat pesanan, bayar via QRIS atau transfer bank, kirim bukti, tunggu verifikasi admin, lalu terima kode lisensi dan buka aplikasi web RAPiKAN.' } },
         { '@type': 'Question', name: 'Bolehkah mencoba dulu sebelum membeli?', acceptedAnswer: { '@type': 'Answer', text: 'Boleh. Versi Web RAPiKAN bisa dicoba gratis langsung di browser tanpa memasang apa pun, dan data tersimpan di perangkat Anda.' } },
         { '@type': 'Question', name: 'Apakah data saya aman?', acceptedAnswer: { '@type': 'Answer', text: 'Catatan, sandi, dan foto disimpan di perangkat Anda, dan Kunci PIN 4 angka tersedia sebagai pilihan. Namun tidak ada sistem yang aman 100%.' } },
-        { '@type': 'Question', name: 'Apakah RAPiKAN butuh internet?', acceptedAnswer: { '@type': 'Answer', text: 'Mencatat dan membuka data Anda tidak memerlukan koneksi internet. Pembelian dan pengunduhan file APK membutuhkan internet.' } },
-        { '@type': 'Question', name: 'Mengapa Android meminta izin sumber tidak dikenal?', acceptedAnswer: { '@type': 'Answer', text: 'Karena RAPiKAN belum tersedia di Play Store dan dipasang langsung lewat file APK. Unduh file hanya dari tautan resmi yang Anda terima setelah pembelian.' } },
-        { '@type': 'Question', name: 'Kapan RAPiKAN hadir di iPhone?', acceptedAnswer: { '@type': 'Answer', text: 'Versi iPhone masih dalam rencana dan belum ada tanggal rilis. Untuk saat ini, RAPiKAN hanya untuk Android dan Web.' } },
+        { '@type': 'Question', name: 'Apakah RAPiKAN butuh internet?', acceptedAnswer: { '@type': 'Answer', text: 'Membuka halaman dan memvalidasi lisensi memerlukan internet. Setelah halaman aplikasi dimuat, mencatat data tidak memerlukan koneksi internet.' } },
+        { '@type': 'Question', name: 'Apakah perlu memasang aplikasi atau APK?', acceptedAnswer: { '@type': 'Answer', text: 'Tidak. RAPiKAN adalah website responsif yang dibuka langsung di browser HP, tablet, atau laptop. Di HP, gunakan menu Tambahkan ke Layar Utama agar tampil seperti aplikasi — tidak ada file APK.' } },
+        { '@type': 'Question', name: 'Perangkat apa saja yang didukung?', acceptedAnswer: { '@type': 'Answer', text: 'Semua perangkat dengan browser modern: Android, iPhone/iPad, dan komputer. Tampilan menyesuaikan ukuran layar.' } },
       ],
     },
   ],
@@ -120,7 +120,7 @@ export default function LandingPage() {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M6 7h12l1 13H5zM9 7a3 3 0 0 1 6 0" />
                   </svg>
-                  <span><small>Android · Sekali bayar</small><b>Beli RAPiKAN</b></span>
+                  <span><small>Website · Sekali bayar</small><b>Beli RAPiKAN</b></span>
                 </a>
                 <a className="btn-sm alt" href="/app/index.html">Coba versi Web gratis →</a>
               </div>
@@ -257,7 +257,7 @@ export default function LandingPage() {
                 <div className="per">sekali bayar · bukan per bulan</div>
                 <ul>
                   <li><span className="ok">✓</span>Semua 6 modul terbuka penuh sejak hari pertama</li>
-                  <li><span className="ok">✓</span>File APK Android + versi Web (PWA) untuk perangkat milik sendiri</li>
+                  <li><span className="ok">✓</span>Aplikasi web responsif (PWA) — tanpa APK, bisa dibuka di HP, tablet, dan laptop</li>
                   <li><span className="ok">✓</span>Pembaruan versi tidak perlu dibayar ulang selama produk masih dipelihara</li>
                   <li><span className="ok">✓</span>Tanpa iklan, tanpa pelacakan, tanpa biaya tersembunyi</li>
                   <li><span className="ok">✓</span>Membuat folder sebanyak apa pun — gratis</li>
@@ -266,9 +266,9 @@ export default function LandingPage() {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M6 7h12l1 13H5zM9 7a3 3 0 0 1 6 0" />
                   </svg>
-                  <span><small>Android · Sekali bayar</small><b>Beli RAPiKAN</b></span>
+                  <span><small>Website · Sekali bayar</small><b>Beli RAPiKAN</b></span>
                 </a>
-                <p className="note">Masih ragu? <a href="/app/index.html">Coba versi Web dulu — gratis</a>, tanpa daftar apa pun.</p>
+                <p className="note">Masih ragu? <a href="/app/index.html">Coba demo dulu — gratis</a>, tanpa daftar apa pun.</p>
               </article>
               <article className="compare reveal d1">
                 <h3>Langganan bulanan vs RAPiKAN sekali bayar</h3>
@@ -295,12 +295,12 @@ export default function LandingPage() {
             <div className="faq-list">
               <details><summary>Apa itu RAPiKAN?</summary><div className="ans"><p>RAPiKAN adalah aplikasi administrasi pribadi untuk merapikan tugas &amp; catatan, kotak sandi, loker dokumen, tagihan &amp; pengingat, catatan pinjaman, serta servis &amp; perawatan kendaraan — dalam satu tempat dan berbahasa Indonesia penuh.</p></div></details>
               <details><summary>Berapa harganya dan apakah ada biaya lain?</summary><div className="ans"><p>Harganya <b>Rp25.000 dengan pembayaran satu kali di awal</b>. Tidak ada langganan bulanan atau tahunan, tidak ada paket FREE atau PLUS, dan menambah folder tidak dikenai biaya tambahan. Pembaruan versi tidak perlu dibayar ulang selama produk masih dipelihara.</p></div></details>
-              <details><summary>Bagaimana cara membeli RAPiKAN?</summary><div className="ans"><p>Buka <a href="/beli">halaman pembelian</a>: buat pesanan, bayar lewat QRIS atau transfer bank, kirim bukti pembayaran, tunggu verifikasi admin, lalu terima kode lisensi dan akses unduhan APK.</p></div></details>
-              <details><summary>Bolehkah mencoba dulu sebelum membeli?</summary><div className="ans"><p>Boleh. <a href="/app/index.html">Versi Web</a> bisa dicoba gratis langsung di browser tanpa memasang apa pun, dan data tersimpan di perangkat Anda. Pembelian sekali bayar diperuntukkan bagi file APK Android.</p></div></details>
+              <details><summary>Bagaimana cara membeli RAPiKAN?</summary><div className="ans"><p>Buka <a href="/beli">halaman pembelian</a>: buat pesanan, bayar lewat QRIS atau transfer bank, kirim bukti pembayaran, tunggu verifikasi admin, lalu terima kode lisensi dan buka aplikasi web RAPiKAN.</p></div></details>
+              <details><summary>Bolehkah mencoba dulu sebelum membeli?</summary><div className="ans"><p>Boleh. <a href="/app/index.html">Versi demo</a> bisa dibuka gratis langsung di browser tanpa memasang apa pun, dan data tersimpan di perangkat Anda. Pembelian sekali bayar diperuntukkan bagi kode lisensi aplikasi web.</p></div></details>
               <details><summary>Apakah data saya aman?</summary><div className="ans"><p>Catatan, sandi, dan foto disimpan di perangkat Anda, dan Kunci PIN 4 angka tersedia sebagai pilihan. Namun tidak ada sistem yang aman 100%. Kunci PIN tidak menggantikan kunci layar HP, dan file cadangan sebaiknya disimpan di tempat yang Anda percaya.</p></div></details>
-              <details><summary>Apakah RAPiKAN butuh internet?</summary><div className="ans"><p>Mencatat dan membuka data Anda tidak memerlukan koneksi internet. Pembelian dan pengunduhan file APK tentu membutuhkan internet.</p></div></details>
-              <details><summary>Mengapa Android meminta izin “sumber tidak dikenal”?</summary><div className="ans"><p>Karena RAPiKAN belum tersedia di Play Store dan dipasang langsung lewat file APK. Android meminta izin ini untuk aplikasi yang dipasang dari luar Play Store. Unduh file hanya dari tautan resmi yang Anda terima setelah pembelian.</p></div></details>
-              <details><summary>Kapan RAPiKAN hadir di iPhone?</summary><div className="ans"><p>Versi iPhone masih dalam rencana dan belum ada tanggal rilis. Untuk saat ini, RAPiKAN hanya untuk Android dan Web.</p></div></details>
+              <details><summary>Apakah RAPiKAN butuh internet?</summary><div className="ans"><p>Membuka halaman dan memvalidasi lisensi memerlukan internet. Setelah halaman aplikasi dimuat, mencatat data tetap bisa dilakukan tanpa koneksi internet.</p></div></details>
+              <details><summary>Apakah perlu memasang aplikasi atau APK?</summary><div className="ans"><p>Tidak. RAPiKAN murni <b>website responsif</b> yang dibuka di browser HP, tablet, atau laptop. Di HP, pilih menu browser <b>“Tambahkan ke Layar Utama”</b> agar tampil seperti aplikasi — tidak ada file APK yang dipasang.</p></div></details>
+              <details><summary>Perangkat apa saja yang didukung?</summary><div className="ans"><p>Semua perangkat dengan browser modern — Android, iPhone/iPad, dan komputer. Tampilan otomatis menyesuaikan ukuran layar.</p></div></details>
             </div>
           </div>
         </section>
@@ -318,7 +318,7 @@ export default function LandingPage() {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M6 7h12l1 13H5zM9 7a3 3 0 0 1 6 0" />
                   </svg>
-                  <span><small>Android · Sekali bayar</small><b>Beli RAPiKAN</b></span>
+                  <span><small>Website · Sekali bayar</small><b>Beli RAPiKAN</b></span>
                 </a>
                 <a className="btn-sm alt" href="/app/index.html">Coba Web gratis →</a>
               </div>

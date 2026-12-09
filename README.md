@@ -4,7 +4,8 @@
 
 Website **full-stack** RAPiKAN — *winning product* pilihan Kelompok Tiga AI (mata kuliah Bisnis Digital, dibangun
 dengan *vibe coding*). Dibangun dengan **Next.js 14 (App Router) + Prisma/PostgreSQL**, **siap deploy ke Vercel**,
-dan tetap bisa berjalan tanpa database (*mode memori*).
+dan tetap bisa berjalan tanpa database (*mode memori*). **Produk yang dikirim adalah website responsif
+mobile-friendly — bukan APK / aplikasi Android.**
 
 Arsip riset kelas (`research/`, `projects/`) tetap dipertahankan sebagai dokumentasi.
 
@@ -17,7 +18,7 @@ Arsip riset kelas (`research/`, `projects/`) tetap dipertahankan sebagai dokumen
 | 🏠 **Beranda** | `/` | Landing page penjualan: 6 modul, privasi, harga sekali bayar, FAQ, SEO (JSON-LD). |
 | 💳 **Pembelian** | `/beli` | Alur beli berbasis database: buat pesanan → bayar (QRIS/transfer) → kirim bukti → cek status → terima kode lisensi. |
 | 🔐 **Admin** | `/admin` | Dashboard verifikasi pembelian (login token) → terbitkan kode lisensi `RK-XXXX-XXXX`. |
-| ⬇️ **Unduh** | `/unduh?kode=...` | Validasi kode lisensi via API → unduh APK Android resmi (`public/download/RapiKan-debug.apk`). |
+| ✨ **Akses** | `/akses?kode=...` | Validasi kode lisensi via API → buka aplikasi web responsif (`/app/index.html`). |
 | 📱 **Aplikasi Web** | `/app/index.html` | Aplikasi RAPiKAN (coba gratis): 6 modul, kalender, kunci PIN, enkripsi AES-GCM, ekspor CSV/ICS/PDF, cadangan JSON. Data di `localStorage` perangkat. |
 
 > 📌 **STATUS LENGKAP (sudah / belum / instruksi AI):** lihat [`docs/STATUS.md`](docs/STATUS.md). Baca dulu sebelum mengubah proyek agar tidak mengulang pekerjaan.
@@ -30,7 +31,7 @@ src/
 │   ├── page.jsx              # Landing (/)
 │   ├── beli/page.jsx         # Pembelian (/beli) — client component, panggil API
 │   ├── admin/page.jsx        # Dashboard admin (/admin) — login token
-│   ├── unduh/page.jsx        # Unduh APK (/unduh) — validasi kode lisensi
+│   ├── akses/page.jsx        # Akses web app (/akses) — validasi kode lisensi
 │   ├── layout.jsx            # Root layout (font, manifest, metadata)
 │   ├── globals.css           # Seluruh style (neo-brutalism Y2K)
 │   └── api/
@@ -49,9 +50,8 @@ src/
 │   └── api.js                # Helper respons & auth token admin
 prisma/schema.prisma          # Skema: model Purchase (pesanan, bukti, lisensi)
 public/                       # Aset statis: aplikasi RapiKan (public/app/), manifest, sw, icons
-│   ├── app/index.html        #   Aplikasi RapiKan (PWA)
-│   └── download/RapiKan-debug.apk  # APK Android untuk pembeli terverifikasi
-scripts/smoke-test.mjs        # Uji otomatis alur API + unduhan (npm run smoke)
+│   └── app/index.html        #   Aplikasi web responsif (PWA) — produk utama
+scripts/smoke-test.mjs        # Uji otomatis alur API + akses web (npm run smoke)
 docs/STATUS.md                # 📌 Catatan status: sudah/belum + panduan AI (baca dulu!)
 ```
 

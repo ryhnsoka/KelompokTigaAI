@@ -2368,5 +2368,35 @@ function pwaInstall(){
   <span>Pasang RapiKan di HP</span>
   <span style="font-size:16px;color:#ff9aa2">✦</span>
 </div>
+<!-- ===== LISENSI WEB (one-time purchase): ?lisensi= divalidasi lewat API ===== -->
+<script>
+(function(){
+  function badge(teks,aktif){
+    if(document.getElementById('rp-lisensi')) return;
+    var b=document.createElement('div'); b.id='rp-lisensi';
+    b.style.cssText='position:fixed;top:10px;right:12px;z-index:80;background:#fffdf4;border:1.5px solid #111;border-radius:999px;padding:6px 14px;box-shadow:3px 3px 0 #111;font:700 11px Poppins,sans-serif;color:'+(aktif?'#111':'#c25a6a');
+    b.textContent=(aktif?'✓ ':'✕ ')+teks;
+    document.body.appendChild(b);
+  }
+  try{
+    var kode=new URLSearchParams(location.search).get('lisensi');
+    if(kode){
+      kode=kode.toUpperCase();
+      fetch('/api/licenses/check',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({licenseCode:kode})})
+        .then(function(r){return r.json();})
+        .then(function(d){
+          if(d.ok&&d.license&&d.license.valid&&d.license.status==='terverifikasi'){
+            localStorage.setItem('rapikan_lisensi',JSON.stringify({kode:kode,sejak:new Date().toISOString()}));
+            history.replaceState(null,'',location.pathname); /* sembunyikan kode dari URL */
+            badge('Lisensi aktif · '+kode,true);
+          }else{ badge('Kode lisensi tidak aktif',false); }
+        }).catch(function(){});
+    }else{
+      var s=localStorage.getItem('rapikan_lisensi');
+      if(s){ try{ badge('Lisensi aktif · '+JSON.parse(s).kode,true); }catch(e){} }
+    }
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
