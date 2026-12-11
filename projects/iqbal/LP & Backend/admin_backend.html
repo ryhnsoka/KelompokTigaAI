@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>RAPiKAN Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#111;--paper:#fffbef;--pink:#ff9aa2;--hot:#ff4fa0;--blue:#3f7bf0;--sky:#a9d3ff;--mint:#b5e8b0;--sun:#ffe34d;--lilac:#d7b3ff;--rose:#ffd1dc;--sans:'Poppins',system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:'Instrument Serif',Georgia,serif;--pad:16px}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 var(--sans);color:var(--ink);background:var(--paper) radial-gradient(#eadfbf 1px,transparent 1.2px) 0 0/18px 18px;overflow-x:hidden}
+body.compact{--pad:10px;font-size:13px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+h1,h2,h3{margin:0;line-height:1.1}
+h1{font:italic 400 34px var(--serif)}h2{font:italic 400 26px var(--serif)}h3{font-size:15px;font-weight:800}
+.app{display:grid;grid-template-columns:238px 1fr;min-height:100dvh}
+aside{background:#fff;border-right:2px solid var(--ink);padding:16px 12px;position:sticky;top:0;height:100dvh;overflow:auto;display:flex;flex-direction:column;gap:4px;z-index:40}
+.logo{display:flex;align-items:flex-end;padding:4px 8px 14px;font-weight:900;font-size:25px;line-height:1}
+.logo b{color:var(--c);transform:rotate(var(--r));text-shadow:-1.5px 0 #111,1.5px 0 #111,0 -1.5px #111,0 1.5px #111,2px 2px 0 #111}
+.logo small{font:600 11px var(--sans);margin:0 0 3px 8px;background:var(--sun);border:1.5px solid var(--ink);border-radius:8px;padding:0 6px}
+nav button{display:flex;gap:10px;align-items:center;width:100%;padding:9px 12px;border:2px solid transparent;border-radius:12px;background:none;font-weight:600;text-align:left}
+nav button:hover{background:#fff4f6}
+nav button.on{background:var(--rose);border-color:var(--ink);box-shadow:2px 2px 0 var(--ink);font-weight:800}
+nav .badge{margin-left:auto}
+svg.i{width:18px;height:18px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{min-width:0;padding:0 22px 48px}
+.top{position:sticky;top:0;z-index:30;display:flex;gap:10px;align-items:center;padding:12px 0;background:rgba(255,251,239,.92);backdrop-filter:blur(8px)}
+.top .sp{flex:1}
+.burger{display:none}
+.search{flex:1;max-width:360px;display:flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:0 10px;box-shadow:2px 2px 0 var(--ink)}
+.search input{border:0;outline:0;background:none;padding:8px 0;width:100%}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#fff;border:2px solid var(--ink);border-radius:12px;padding:7px 14px;font-weight:700;box-shadow:3px 3px 0 var(--ink);transition:transform .08s,box-shadow .08s;white-space:nowrap}
+.btn:active{transform:translate(3px,3px);box-shadow:none}
+.btn.pri{background:var(--pink)}.btn.red{background:#ff6b6b}.btn.sun{background:var(--sun)}
+.btn.sm{padding:3px 10px;font-size:12px;border-radius:9px;box-shadow:2px 2px 0 var(--ink)}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.ico{width:38px;height:38px;padding:0;position:relative}
+.dot{position:absolute;top:-6px;right:-6px;background:#ff3b30;color:#fff;border:1.5px solid var(--ink);border-radius:99px;font-size:10px;min-width:18px;height:18px;display:grid;place-items:center}
+.card{background:#fff;border:2px solid var(--ink);border-radius:16px;box-shadow:4px 4px 0 var(--ink);padding:var(--pad)}
+.head{display:flex;gap:12px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;margin:6px 0 16px}
+.head p{margin:2px 0 0;color:#555}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}.g2{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.stat{position:relative;overflow:hidden}.stat b{display:block;font-size:26px;font-weight:900;letter-spacing:-.02em}.stat span{color:#444;font-size:12.5px}
+.stat::after{content:"";position:absolute;right:-18px;top:-18px;width:64px;height:64px;border-radius:50%;background:var(--c);border:2px solid var(--ink)}
+.chip{display:inline-block;border:1.5px solid var(--ink);border-radius:99px;padding:0 10px;font-size:12px;font-weight:700;background:#eee;white-space:nowrap}
+.s-paid,.s-approved,.s-active,.s-diterima{background:var(--mint)}.s-pending,.s-review,.s-menunggu{background:var(--sun)}
+.s-failed,.s-rejected,.s-revoked,.s-blocked,.s-gagal,.s-dicabut{background:var(--rose)}.s-expired,.s-cancelled,.s-inactive,.s-habis{background:#e3e3e3}
+.s-order,.s-access{background:var(--sky)}.s-product,.s-release{background:var(--lilac)}.s-setting,.s-auth{background:#ffe3b0}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools input,.tools select,.frm input,.frm select,.frm textarea{border:2px solid var(--ink);border-radius:10px;padding:7px 10px;background:#fff;min-width:0}
+.tools input{flex:1;min-width:160px}
+.tw{overflow-x:auto;border:2px solid var(--ink);border-radius:14px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:640px}
+th{background:#fff7d6;text-align:left;font-weight:700;padding:9px 12px;border-bottom:2px solid var(--ink);font-size:12.5px;white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px dashed #cfcfcf;vertical-align:middle}
+tr:last-child td{border-bottom:0}tbody tr:hover{background:#fffaf0}
+td small{display:block;color:#666;font-size:11.5px}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px}
+.lnk{background:none;border:0;padding:0;font-weight:700;text-decoration:underline;color:var(--blue)}
+.pg{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;color:#444;font-size:13px}
+.empty,.err{text-align:center;padding:34px 16px;border:2px dashed #bdb59b;border-radius:16px;background:rgba(255,255,255,.6)}
+.empty h3,.err h3{font:italic 400 24px var(--serif);margin-bottom:4px}
+.err{border-color:#ff6b6b;background:#fff0f0}
+.sk{height:46px;border-radius:12px;background:#eadfbf;margin-bottom:10px;animation:pulse 1.2s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.45}}
+.cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.proof{padding:0;overflow:hidden}.proof img{width:100%;display:block;border-bottom:2px solid var(--ink);cursor:zoom-in}.proof .b{padding:12px;display:grid;gap:8px}
+.bar{height:10px;border:1.5px solid var(--ink);border-radius:6px;background:#eee;overflow:hidden;min-width:70px}.bar i{display:block;height:100%;background:var(--mint)}
+.chart{display:flex;gap:8px;align-items:flex-end;height:170px;padding-top:10px}
+.chart div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:11px;gap:4px}
+.chart i{display:block;width:100%;background:var(--sky);border:2px solid var(--ink);border-radius:8px 8px 0 0;min-height:3px}
+dl{display:grid;grid-template-columns:130px 1fr;gap:6px 10px;margin:0}dt{color:#555}dd{margin:0;overflow-wrap:anywhere}
+.tl{list-style:none;margin:0;padding:0 0 0 14px;border-left:2px solid var(--ink)}.tl li{margin:0 0 10px;position:relative}.tl li::before{content:"";position:absolute;left:-21px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--sun);border:2px solid var(--ink)}
+dialog{border:2px solid var(--ink);border-radius:18px;box-shadow:6px 6px 0 var(--ink);padding:0;width:min(560px,94vw);max-height:92dvh;background:#fffdf4;color:var(--ink)}
+dialog.wide{width:min(760px,94vw)}dialog::backdrop{background:rgba(17,17,17,.5)}
+.dh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:16px 18px 6px}.db{padding:8px 18px 18px;display:grid;gap:14px}
+.x{width:34px;height:34px;border-radius:50%;border:2px solid var(--ink);background:#fff;font-weight:900;box-shadow:2px 2px 0 var(--ink)}
+.frm{display:grid;gap:12px}.frm label{display:grid;gap:4px;font-weight:700;font-size:12.5px}.frm .e{color:#c0261b;font-weight:600;min-height:0}
+.frm .ck{display:flex;gap:8px;align-items:center}.frm .ck input{width:20px;height:20px;accent-color:#111}
+.acts{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+.menu{position:fixed;z-index:90;background:#fff;border:2px solid var(--ink);border-radius:12px;box-shadow:4px 4px 0 var(--ink);padding:6px;min-width:190px;max-width:300px}
+.menu button{display:block;width:100%;text-align:left;border:0;background:none;padding:8px 10px;border-radius:8px}.menu button:hover{background:var(--rose)}.menu .r{color:#c0261b}.menu p{margin:0;padding:6px 10px;font-size:12.5px}
+.toasts{position:fixed;right:16px;bottom:16px;z-index:100;display:grid;gap:8px;max-width:min(380px,90vw)}
+.toast{background:var(--mint);border:2px solid var(--ink);border-radius:12px;box-shadow:3px 3px 0 var(--ink);padding:10px 14px;font-weight:600}.toast.bad{background:#ffb4b4}
+.note{background:#fff3b8;border:1.5px dashed #c9a400;border-radius:12px;padding:8px 12px;font-size:12.5px}
+.set{display:grid;gap:12px}.sw{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:8px 0;border-bottom:1px dashed #cfcfcf}
+.sw input{width:42px;height:22px;accent-color:#111}
+.scrim{display:none}
+@media(max-width:900px){.app{grid-template-columns:1fr}aside{position:fixed;left:0;top:0;width:260px;transform:translateX(-105%);transition:transform .2s}body.nav aside{transform:none}body.nav .scrim{display:block;position:fixed;inset:0;background:rgba(17,17,17,.4);z-index:35}.burger{display:inline-flex}main{padding:0 14px 40px}h1{font-size:28px}.search{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside id="side" aria-label="Navigasi utama"></aside>
+  <div class="scrim" id="scrim"></div>
+  <main>
+    <header class="top">
+      <button class="btn ico burger" id="burger" aria-label="Buka menu"><svg class="i" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <form class="search" id="gsearch" role="search"><svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg><input id="gq" placeholder="Cari Order ID, nama, atau email" aria-label="Cari pesanan"></form>
+      <span class="sp"></span>
+      <span class="chip s-pending" id="modechip" title="Mode pembayaran">Sandbox</span>
+      <button class="btn ico" id="bell" aria-label="Notifikasi"><svg class="i" viewBox="0 0 24 24"><path id="bellp"/></svg><span class="dot" id="belln"></span></button>
+      <button class="btn" id="usr">admin@rapikan.test</button>
+    </header>
+    <div id="view" aria-live="polite"></div>
+  </main>
+</div>
+<dialog id="dlg"></dialog><dialog id="dlg2"></dialog>
+<div class="toasts" id="toasts" role="status"></div>
+
+<script>
+/* ===================== UTIL ===================== */
+const $=(s,r=document)=>r.querySelector(s);
+function h(t,a={},...k){const e=document.createElement(t);for(const[n,v]of Object.entries(a)){if(v==null||v===false)continue;if(n==='class')e.className=v;else if(n.startsWith('on'))e.addEventListener(n.slice(2),v);else if(n==='text')e.textContent=v;else e.setAttribute(n,v===true?'':v)}k.flat(9).forEach(c=>{if(c!=null&&c!==false)e.append(c.nodeType?c:document.createTextNode(c))});return e}
+const rp=n=>'Rp'+Number(n||0).toLocaleString('id-ID');
+const fd=d=>new Date(d).toLocaleString('id-ID',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'Asia/Jakarta'});
+const ago=hr=>new Date(Date.now()-hr*36e5).toISOString();
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const chip=(s,l)=>h('span',{class:'chip s-'+s,text:l||LBL[s]||s});
+const LBL={paid:'Lunas',pending:'Menunggu',failed:'Gagal',expired:'Kedaluwarsa',cancelled:'Dibatalkan',approved:'Disetujui',review:'Perlu dicek',rejected:'Ditolak',active:'Aktif',inactive:'Nonaktif',revoked:'Dicabut',blocked:'Diblokir',diterima:'Diterima',menunggu:'Menunggu',gagal:'Gagal',habis:'Habis',order:'Pesanan',access:'Akses',product:'Produk',release:'APK',setting:'Pengaturan',auth:'Login'};
+const ICONS={dash:'M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z',orders:'M6 2h12l2 4v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6zM4 6h16M9 10a3 3 0 0 0 6 0',payments:'M2 6h20v12H2zM2 10h20M6 15h4',proofs:'M4 3h16v18l-3-2-3 2-3-2-3 2-4-2zM8 8h8M8 12h8',products:'M21 8l-9-5-9 5v8l9 5 9-5zM3 8l9 5 9-5M12 13v8',releases:'M12 3v12m0 0l-5-5m5 5l5-5M4 20h16',links:'M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1',customers:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8',activity:'M12 8v4l3 2M3 12a9 9 0 1 0 3-6.7L3 8M3 3v5h5',settings:'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19 12l2 1-2 3-2-1a7 7 0 0 1-2 1l-.5 2h-3L11 16a7 7 0 0 1-2-1l-2 1-2-3 2-1a7 7 0 0 1 0-2L3 9l2-3 2 1a7 7 0 0 1 2-1l.5-2h3L13 6a7 7 0 0 1 2 1l2-1 2 3-2 1a7 7 0 0 1 0 2z'};
+const ico=k=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('class','i');const p=document.createElementNS('http://www.w3.org/2000/svg','path');p.setAttribute('d',ICONS[k]);s.append(p);return s};
+$('#bellp').setAttribute('d','M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0');
+function copy(t,l='Teks'){(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>UI.toast(l+' disalin.'),()=>UI.toast('Salin manual: '+t,'bad'))}
+function exportCSV(name,rows,cols){const q=v=>{let s=v==null?'':String(v);if(typeof v==='string'&&/^[=+\-@\t\r]/.test(s))s="'"+s;return /[",\r\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  const t='\uFEFF'+[cols.map(c=>c[0]).join(',')].concat(rows.map(r=>cols.map(c=>q(c[1](r))).join(','))).join('\r\n');
+  const a=h('a',{href:URL.createObjectURL(new Blob([t],{type:'text/csv'})),download:name});document.body.append(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);UI.toast('File '+name+' diunduh ('+rows.length+' baris).')}
+
+/* ===================== MOCK DATA (ganti dengan API nyata) ===================== */
+const MOCK=(()=>{
+  const IDS='RPK-7K2M9Q4XA1,RPK-3H8TW5N0BC,RPK-9D4VR2J6YE,RPK-5G1ZP7S3KF,RPK-2B6XQ8M4TH,RPK-8N3C0W9JDV,RPK-4F7Y1R5ZGA,RPK-6S9K2E8PMB,RPK-1T5H4D7XWQ,RPK-0J3N6V2CYR,RPK-E2W7B4Q6HT,RPK-B4C8D2F6GJ,RPK-K3M7N1P5QS,RPK-T9V2W6X0YZ'.split(',');
+  const N=['Dina Pratiwi','Raka Mahendra','Sari Wulandari','Agus Setiawan','Intan Permata','Fajar Nugroho','Lestari Dewi','Michael Tan','Nadia Putri','Yoga Prasetyo','Budi Santoso','Citra Anggraini','Eko Wibowo','Fitri Handayani'];
+  const S=['paid','paid','paid','paid','paid','pending','pending','expired','failed','cancelled','paid','paid','paid','pending'];
+  const orders=N.map((n,i)=>({id:IDS[i],name:n,email:n.toLowerCase().replace(/[^a-z]+/g,'.')+'@example.test',product:'rapikan-android',amount:25000,fee:S[i]==='paid'?475:0,status:S[i],method:'QRIS',payId:'pay_'+(1000+i),created:ago(i*13+2)}));
+  const paid=orders.filter(o=>o.status==='paid');
+  return{
+    orders,
+    customers:N.map((n,i)=>({id:orders[i].email,name:n,email:orders[i].email,note:'',blocked:false,joined:orders[i].created})),
+    products:[{id:'rapikan-android',name:'RAPiKAN untuk Android',price:25000,active:true,limit:5,desc:'Aplikasi administrasi pribadi, bayar sekali tanpa langganan.'},{id:'rapikan-ios',name:'RAPiKAN untuk iPhone',price:25000,active:false,limit:5,desc:'Segera hadir.'}],
+    releases:[{id:'1.0.0',file:'rapikan-1.0.0.apk',size:18.0,sha:'3f9a1c7be2d84a60f1b9c5d27e8a4413',date:ago(120),active:true,notes:'Rilis publik pertama.'},{id:'0.9.0',file:'rapikan-0.9.0-beta.apk',size:17.2,sha:'a81d0be44c9f27736e5d1a08bb34c2f9',date:ago(400),active:false,notes:'Beta internal.'}],
+    links:paid.map((o,i)=>({id:'lnk'+i,orderId:o.id,name:o.name,token:'dl_'+o.id.slice(4).toLowerCase()+'x9',used:[5,2,0,1,0,3][i%6],max:5,expires:ago(i===3?-5:-(160-i*12)),revoked:i===2})),
+    proofs:orders.filter(o=>o.status!=='cancelled').map((o,i)=>({id:'pf'+i,orderId:o.id,name:o.name,uploaded:o.created,status:o.status==='paid'?'approved':o.status==='pending'?'review':'rejected'})),
+    activity:[['order','Menandai pesanan RPK-7K2M9Q4XA1 lunas (verifikasi otomatis).',90],['access','Mencabut link unduhan pesanan RPK-9D4VR2J6YE.',50],['release','Mengaktifkan APK versi 1.0.0.',120],['product','Mengubah deskripsi produk RAPiKAN untuk Android.',200],['setting','Mengubah batas unduhan menjadi 5 kali.',300],['auth','Login berhasil.',330]].map((a,i)=>({id:'a'+i,type:a[0],text:a[1],admin:'admin@rapikan.test',time:ago(a[2])})),
+    notifs:[{id:1,text:'Pembayaran RPK-E2W7B4Q6HT berhasil diterima.',read:false},{id:2,text:'Pesanan RPK-8N3C0W9JDV menunggu pembayaran.',read:false},{id:3,text:'Bukti pembayaran RPK-4F7Y1R5ZGA perlu dicek.',read:true}],
+    settings:{biz:'RAPiKAN',email:'support@example.test',dlMax:5,dlDays:7,mode:'sandbox',tz:'Asia/Jakarta (WIB)',nPaid:true,nFail:true,nLow:false,density:'normal',simError:false,simSlow:false}
+  };
+})();
+const logAct=(type,text)=>MOCK.activity.unshift({id:'a'+Date.now()+Math.random(),type,text,admin:'admin@rapikan.test',time:new Date().toISOString()});
+
+/* ===================== API (INTEGRASI: ganti isi fungsi ini dengan fetch ke backend) ===================== */
+const api={
+  async _(fn){await sleep(MOCK.settings.simSlow?1600:280);if(MOCK.settings.simError)throw new Error('Server tidak merespons (mode simulasi error aktif di Pengaturan).');return fn()},
+  list(res){return this._(()=>structuredClone(MOCK[res]))},           // GET  /<res>
+  add(res,item){return this._(()=>{MOCK[res].unshift(item);return item})},   // POST /<res>
+  patch(res,id,p){return this._(()=>{const r=MOCK[res].find(x=>x.id===id);if(!r)throw new Error('Data tidak ditemukan.');Object.assign(r,p);return r})}, // PATCH /<res>/:id
+  remove(res,id){return this._(()=>{MOCK[res]=MOCK[res].filter(x=>x.id!==id)})}, // DELETE /<res>/:id
+  getSettings(){return this._(()=>({...MOCK.settings}))},
+  saveSettings(p){return this._(()=>Object.assign(MOCK.settings,p))},
+  action(name,payload){return this._(()=>({ok:true,name,payload}))}  // aksi khusus: kirim ulang link, sinkron status, dsb.
+};
+
+/* ===================== KOMPONEN UI ===================== */
+const dlg=$('#dlg'),dlg2=$('#dlg2');
+const UI={
+  toast(m,t){const e=h('div',{class:'toast'+(t==='bad'?' bad':''),text:m});$('#toasts').append(e);setTimeout(()=>e.remove(),3600)},
+  show(node,{wide,top}={}){const d=top?dlg2:dlg;d.className=wide?'wide':'';d.replaceChildren(node);if(!d.open)d.showModal()},
+  closeAll(){dlg2.close();dlg.close()},
+  head(title,sub,d){return h('div',{class:'dh'},h('div',{},h('h2',{text:title}),sub&&h('p',{text:sub,style:'margin:2px 0 0;color:#555'})),h('button',{class:'x','aria-label':'Tutup',onclick:()=>d.close(),text:'✕'}))},
+  confirm({title,text,ok='Ya, lanjutkan',danger}){return new Promise(res=>{let done=false;const fin=v=>{if(!done){done=true;res(v)}};
+    dlg2.onclose=()=>fin(false);
+    UI.show(h('div',{},UI.head(title,null,dlg2),h('div',{class:'db'},h('p',{text:text,style:'margin:0'}),h('div',{class:'acts'},h('button',{class:'btn',onclick:()=>dlg2.close(),text:'Batal'}),h('button',{class:'btn '+(danger?'red':'pri'),onclick:()=>{fin(true);dlg2.close()},text:ok})))),{top:1})})},
+  form({title,sub,fields,values={},submit='Simpan',onSubmit,wide}){
+    const f=h('form',{class:'frm',novalidate:true}),refs={};
+    fields.forEach(fl=>{const v=values[fl.k]??fl.def??'';let inp;
+      if(fl.type==='select')inp=h('select',{},fl.options.map(o=>{const[a,b]=Array.isArray(o)?o:[o,o];return h('option',{value:a,selected:String(a)===String(v)},b)}));
+      else if(fl.type==='textarea'){inp=h('textarea',{rows:3,placeholder:fl.ph});inp.value=v}
+      else if(fl.type==='checkbox')inp=h('input',{type:'checkbox',checked:!!v});
+      else inp=h('input',{type:fl.type||'text',value:fl.type==='file'?null:v,placeholder:fl.ph,min:fl.min,max:fl.max,accept:fl.accept,maxlength:fl.max_len});
+      const err=h('span',{class:'e'});refs[fl.k]={inp,err,fl};
+      f.append(fl.type==='checkbox'?h('label',{class:'ck'},inp,fl.label):h('label',{},fl.label+(fl.req?' *':''),inp,fl.hint&&h('small',{text:fl.hint,style:'font-weight:400;color:#666'}),err))});
+    const btn=h('button',{class:'btn pri',type:'submit',text:submit});
+    f.append(h('div',{class:'acts'},h('button',{class:'btn',type:'button',onclick:()=>dlg2.close(),text:'Batal'}),btn));
+    f.addEventListener('submit',async e=>{e.preventDefault();const out={};let bad=null;
+      for(const[k,{inp,err,fl}]of Object.entries(refs)){let v=fl.type==='checkbox'?inp.checked:fl.type==='file'?inp.files[0]:inp.value.trim();err.textContent='';
+        if(fl.type==='number'&&v!=='')v=Number(v);
+        if(fl.req&&(v===''||v==null))err.textContent='Wajib diisi.';
+        else if(fl.type==='email'&&v&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))err.textContent='Format email belum benar.';
+        else if(fl.type==='number'&&v!==''&&(Number.isNaN(v)||(fl.min!=null&&v<fl.min)))err.textContent='Minimal '+fl.min+'.';
+        if(err.textContent&&!bad)bad=inp;out[k]=v}
+      if(bad){bad.focus();return}
+      btn.disabled=true;btn.textContent='Menyimpan…';
+      try{await onSubmit(out);dlg2.close()}catch(x){UI.toast(x.message||'Gagal menyimpan.','bad');btn.disabled=false;btn.textContent=submit}});
+    UI.show(h('div',{},UI.head(title,sub,dlg2),h('div',{class:'db'},f)),{top:1,wide})},
+  menu(anchor,items){document.querySelectorAll('.menu').forEach(m=>m.remove());const r=anchor.getBoundingClientRect();
+    const m=h('div',{class:'menu',style:`top:${Math.min(r.bottom+6,innerHeight-60)}px;left:${Math.max(8,Math.min(r.right-220,innerWidth-310))}px`},items.map(i=>i.text?h('p',{text:i.text}):h('button',{class:i.danger?'r':'',onclick:()=>{m.remove();i.onClick()},text:i.label})));
+    document.body.append(m);setTimeout(()=>addEventListener('click',()=>m.remove(),{once:true}),0)}
+};
+const skeleton=()=>h('div',{},[1,2,3,4].map(()=>h('div',{class:'sk'})));
+const errState=(e,retry)=>h('div',{class:'err',role:'alert'},h('h3',{text:'Data gagal dimuat'}),h('p',{text:e.message}),h('button',{class:'btn pri',onclick:retry,text:'Coba lagi'}));
+const pageHead=(t,s,...b)=>h('div',{class:'head'},h('div',{},h('h1',{text:t}),h('p',{text:s})),h('div',{class:'row'},b));
+
+/* ===================== ENGINE HALAMAN DAFTAR ===================== */
+const LP={};
+function listPage(c){
+  const st=LP[c.id]||(LP[c.id]={q:'',f:{},page:1,size:c.size||8});if(S.q){st.q=S.q;S.q='';st.page=1}
+  const root=h('div'),body=h('div');let rows=[];
+  const ctx={reload:()=>load(),rows:()=>rows};
+  const head=pageHead(c.title,c.sub,(c.actions?c.actions(ctx):[]));
+  const qi=h('input',{type:'search',placeholder:c.ph||'Cari…','aria-label':'Pencarian',value:st.q});let tm;
+  qi.oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=qi.value;st.page=1;draw()},180)};
+  const sels=(c.filters||[]).map(f=>{const s=h('select',{'aria-label':f.label},h('option',{value:''},f.label+': semua'),f.opts.map(o=>h('option',{value:o[0],selected:st.f[f.k]===o[0]},o[1])));s.onchange=()=>{st.f[f.k]=s.value;st.page=1;draw()};return s});
+  const tools=h('div',{class:'tools'},qi,sels,h('button',{class:'btn sm',onclick:()=>{st.q='';st.f={};st.page=1;qi.value='';sels.forEach(s=>s.value='');draw()},text:'Reset filter'}),c.csv&&h('button',{class:'btn sm sun',onclick:()=>exportCSV(c.id+'.csv',filtered(),c.csv),text:'Ekspor CSV'}));
+  const filtered=()=>rows.filter(r=>{const q=st.q.toLowerCase();if(q&&!c.search.map(k=>String(r[k]??'')).join(' ').toLowerCase().includes(q))return false;return(c.filters||[]).every(f=>!st.f[f.k]||(f.test?f.test(r,st.f[f.k]):r[f.k]===st.f[f.k]))});
+  function draw(){const all=filtered(),pages=Math.max(1,Math.ceil(all.length/st.size));if(st.page>pages)st.page=pages;
+    const view=all.slice((st.page-1)*st.size,st.page*st.size);body.replaceChildren();
+    if(c.summary)body.append(c.summary(rows));
+    if(!all.length){const filt=rows.length>0;body.append(h('div',{class:'empty'},h('h3',{text:filt?'Tidak ada hasil':c.empty[0]}),h('p',{text:filt?'Ubah kata kunci atau filter, lalu coba lagi.':c.empty[1]}),filt&&h('button',{class:'btn',onclick:()=>{st.q='';st.f={};qi.value='';sels.forEach(s=>s.value='');draw()},text:'Reset filter'})));return}
+    if(c.card)body.append(h('div',{class:'cards'},view.map(r=>c.card(r,ctx))));
+    else body.append(h('div',{class:'tw'},h('table',{},h('thead',{},h('tr',{},c.cols.map(x=>h('th',{text:x[0]})),c.rowActions&&h('th',{text:'Aksi'}))),h('tbody',{},view.map(r=>h('tr',{},c.cols.map(x=>h('td',{},x[1](r,ctx))),c.rowActions&&h('td',{},h('div',{class:'row'},c.rowActions(r,ctx)))))))));
+    body.append(h('div',{class:'pg'},h('span',{text:`Menampilkan ${(st.page-1)*st.size+1}–${Math.min(st.page*st.size,all.length)} dari ${all.length}`}),
+      h('div',{class:'row'},h('select',{'aria-label':'Baris per halaman',onchange:e=>{st.size=+e.target.value;st.page=1;draw()}},[5,8,15,30].map(n=>h('option',{value:n,selected:n===st.size},n+' / halaman'))),
+        h('button',{class:'btn sm',disabled:st.page<=1,onclick:()=>{st.page--;draw()},text:'‹ Sebelumnya'}),h('span',{text:`Hal ${st.page}/${pages}`}),h('button',{class:'btn sm',disabled:st.page>=pages,onclick:()=>{st.page++;draw()},text:'Berikutnya ›'}))))}
+  async function load(){body.replaceChildren(skeleton());try{rows=await(c.load?c.load():api.list(c.res));draw()}catch(e){body.replaceChildren(errState(e,load))}}
+  root.append(head,tools,body);load();return root}
+
+/* ===================== AKSI BISNIS (dipakai banyak halaman) ===================== */
+const act=async(p,okMsg,type,logText)=>{try{await p;logAct(type,logText);UI.toast(okMsg)}catch(e){UI.toast(e.message,'bad');throw e}};
+const orderStatusForm=(o,ctx)=>UI.form({title:'Ubah status pesanan',sub:o.id,fields:[{k:'status',label:'Status baru',type:'select',options:['pending','paid','failed','expired','cancelled'].map(s=>[s,LBL[s]]),def:o.status}],values:{status:o.status},onSubmit:async v=>{await act(api.patch('orders',o.id,{status:v.status}),'Status diubah menjadi '+LBL[v.status]+'.','order',`Mengubah status ${o.id} menjadi ${LBL[v.status]}.`);ctx.reload();dlg.close()}});
+const cancelOrder=async(o,ctx)=>{if(await UI.confirm({title:'Batalkan pesanan?',text:`Pesanan ${o.id} atas nama ${o.name} akan dibatalkan. Link unduhan yang terkait sebaiknya dicabut.`,ok:'Batalkan pesanan',danger:1})){await act(api.patch('orders',o.id,{status:'cancelled'}),'Pesanan dibatalkan.','order','Membatalkan pesanan '+o.id+'.').catch(()=>{});ctx.reload();dlg.close()}};
+const resendLink=async o=>{await act(api.action('resend_link',{orderId:o.id}),'Link unduhan dikirim ulang ke '+o.email+' (simulasi).','access','Mengirim ulang link unduhan '+o.id+'.').catch(()=>{})};
+const newOrder=ctx=>UI.form({title:'Pesanan manual',sub:'Untuk pembelian di luar alur otomatis.',fields:[{k:'name',label:'Nama pembeli',req:1,max_len:60},{k:'email',label:'Email',type:'email',req:1},{k:'amount',label:'Jumlah (Rp)',type:'number',min:1000,def:25000,req:1}],onSubmit:async v=>{const id='RPK-'+Math.random().toString(36).slice(2,12).toUpperCase().replace(/[ILOU]/g,'7');await act(api.add('orders',{id,name:v.name,email:v.email,product:'rapikan-android',amount:v.amount,fee:0,status:'pending',method:'Manual',payId:'-',created:new Date().toISOString()}),'Pesanan '+id+' dibuat.','order','Membuat pesanan manual '+id+'.');ctx.reload()}});
+function orderDetail(o,ctx){
+  const tl=[['Pesanan dibuat',o.created]];if(o.status==='paid')tl.push(['Pembayaran diterima (webhook)',new Date(new Date(o.created).getTime()+12e4).toISOString()]);if(o.status==='expired')tl.push(['Pembayaran kedaluwarsa',new Date(new Date(o.created).getTime()+36e5).toISOString()]);if(o.status==='failed')tl.push(['Pembayaran gagal',new Date(new Date(o.created).getTime()+3e5).toISOString()]);if(o.status==='cancelled')tl.push(['Pesanan dibatalkan',o.created]);
+  const lk=MOCK.links.find(l=>l.orderId===o.id),pf=MOCK.proofs.find(p=>p.orderId===o.id);
+  UI.show(h('div',{},UI.head('Pesanan '+o.id,null,dlg),h('div',{class:'db'},
+    h('div',{class:'row'},chip(o.status),chip('order',o.method)),
+    h('div',{class:'card'},h('dl',{},h('dt',{text:'Pembeli'}),h('dd',{text:o.name}),h('dt',{text:'Email'}),h('dd',{text:o.email}),h('dt',{text:'Produk'}),h('dd',{text:o.product}),h('dt',{text:'Payment ID'}),h('dd',{class:'mono',text:o.payId}),h('dt',{text:'Jumlah'}),h('dd',{text:rp(o.amount)}),h('dt',{text:'Biaya gateway'}),h('dd',{text:rp(o.fee)}),h('dt',{text:'Diterima bersih'}),h('dd',{text:o.status==='paid'?rp(o.amount-o.fee):'-'}))),
+    h('div',{class:'card'},h('h3',{text:'Riwayat',style:'margin-bottom:10px'}),h('ul',{class:'tl'},tl.map(t=>h('li',{},h('b',{text:t[0]}),h('small',{text:fd(t[1]),style:'display:block;color:#666'}))))),
+    h('div',{class:'card'},h('h3',{text:'Akses unduhan',style:'margin-bottom:6px'}),lk?h('p',{style:'margin:0',text:`Terpakai ${lk.used}/${lk.max} kali · ${linkStatus(lk)[1]} · berlaku sampai ${fd(lk.expires)}`}):h('p',{style:'margin:0',text:'Belum ada link. Link dibuat setelah pembayaran terverifikasi.'})),
+    h('div',{class:'acts'},pf&&h('button',{class:'btn',onclick:()=>proofZoom(pf),text:'Lihat bukti'}),h('button',{class:'btn',onclick:()=>copy(o.id,'Order ID'),text:'Salin Order ID'}),o.status==='paid'&&h('button',{class:'btn',onclick:()=>resendLink(o),text:'Kirim ulang link'}),h('button',{class:'btn sun',onclick:()=>orderStatusForm(o,ctx),text:'Ubah status'}),o.status!=='cancelled'&&h('button',{class:'btn red',onclick:()=>cancelOrder(o,ctx),text:'Batalkan'})))));
+}
+const proofSvg=p=>{const o=MOCK.orders.find(x=>x.id===p.orderId)||{};const s=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220"><rect width="300" height="220" fill="#fffdf4"/><rect x="10" y="10" width="280" height="200" rx="14" fill="none" stroke="#111" stroke-width="3"/><rect x="24" y="24" width="60" height="60" fill="#111"/><rect x="32" y="32" width="14" height="14" fill="#fff"/><rect x="62" y="62" width="14" height="14" fill="#fff"/><path d="M96 30h30M96 44h50M96 58h20" stroke="#111" stroke-width="4"/><text x="24" y="120" font-family="Arial" font-weight="700" font-size="22">Pembayaran QRIS</text><text x="24" y="150" font-family="Arial" font-size="20">${rp(o.amount)}</text><text x="24" y="176" font-family="Arial" font-size="13">${o.payId||''} · ${p.orderId}</text><text x="24" y="196" font-family="Arial" font-size="11" fill="#777">Contoh gambar (mock)</text></svg>`;return 'data:image/svg+xml;utf8,'+encodeURIComponent(s)};
+const proofZoom=p=>UI.show(h('div',{},UI.head('Bukti '+p.orderId,p.name,dlg),h('div',{class:'db'},h('img',{src:proofSvg(p),alt:'Bukti pembayaran '+p.orderId,style:'width:100%;border:2px solid var(--ink);border-radius:12px'}),h('div',{class:'row'},chip(p.status),h('span',{text:'Diunggah '+fd(p.uploaded)})))),{wide:1});
+const linkStatus=l=>l.revoked?['revoked','Dicabut']:new Date(l.expires)<new Date()?['expired','Kedaluwarsa']:l.used>=l.max?['habis','Habis']:['active','Aktif'];
+
+/* ===================== HALAMAN ===================== */
+const S={page:'dashboard',q:'',range:7};
+const PAGES={};
+PAGES.dashboard=async()=>{
+  const[o,l]=await Promise.all([api.list('orders'),api.list('links')]);
+  const paid=o.filter(x=>x.status==='paid'),rev=paid.reduce((s,x)=>s+x.amount,0),fee=paid.reduce((s,x)=>s+x.fee,0),root=h('div'),chart=h('div',{class:'card'});
+  const drawChart=()=>{const n=S.range,days=[...Array(n)].map((_,k)=>{const i=n-1-k;const d=new Date(Date.now()-i*864e5);return{lbl:d.toLocaleDateString('id-ID',{day:'numeric',month:'short',timeZone:'Asia/Jakarta'}),v:paid.filter(x=>Math.floor((Date.now()-new Date(x.created))/864e5)===i).reduce((s,x)=>s+x.amount,0)}}),mx=Math.max(1,...days.map(d=>d.v));
+    chart.replaceChildren(h('div',{class:'row',style:'justify-content:space-between'},h('h3',{text:'Penjualan harian (lunas)'}),h('select',{'aria-label':'Rentang',onchange:e=>{S.range=+e.target.value;drawChart()}},[7,14].map(v=>h('option',{value:v,selected:v===n},v+' hari')))),h('div',{class:'chart'},days.map(d=>h('div',{},h('span',{text:d.v?(d.v/1000)+'k':''}),h('i',{style:`height:${d.v/mx*100}%`,title:rp(d.v)}),h('span',{text:d.lbl})))))};drawChart();
+  const cnt=s=>o.filter(x=>x.status===s).length;
+  root.append(pageHead('Dashboard','Ringkasan penjualan RAPiKAN.',h('button',{class:'btn',onclick:()=>go('orders'),text:'Lihat semua pesanan'}),h('button',{class:'btn pri',onclick:()=>go('releases'),text:'Kelola APK'})),
+    h('div',{class:'note',style:'margin-bottom:14px',text:'Mode Sandbox: semua angka adalah data uji dan tidak mewakili uang sungguhan.'}),
+    h('div',{class:'grid g4'},[['Pendapatan kotor',rp(rev),'var(--mint)'],['Diterima bersih',rp(rev-fee),'var(--sky)'],['Pesanan lunas',paid.length,'var(--sun)'],['Menunggu bayar',cnt('pending'),'var(--rose)'],['Unduhan terpakai',l.reduce((s,x)=>s+x.used,0),'var(--lilac)']].map(s=>h('div',{class:'card stat',style:'--c:'+s[2]},h('span',{text:s[0]}),h('b',{text:String(s[1])})))),
+    h('div',{class:'grid g2',style:'margin-top:14px'},chart,h('div',{class:'card'},h('h3',{text:'Status pesanan',style:'margin-bottom:10px'}),['paid','pending','failed','expired','cancelled'].map(s=>h('div',{class:'sw'},chip(s),h('b',{text:String(cnt(s))}))))),
+    h('div',{class:'card',style:'margin-top:14px'},h('h3',{text:'Pesanan terbaru',style:'margin-bottom:10px'}),h('div',{class:'tw'},h('table',{},h('tbody',{},o.slice(0,5).map(x=>h('tr',{},h('td',{},h('button',{class:'lnk mono',onclick:()=>orderDetail(x,{reload:()=>go('dashboard')}),text:x.id})),h('td',{text:x.name}),h('td',{text:rp(x.amount)}),h('td',{},chip(x.status)),h('td',{text:fd(x.created)}))))))));
+  return root};
+PAGES.orders=()=>listPage({id:'orders',title:'Pesanan',sub:'Semua pembelian RAPiKAN beserta status pembayarannya.',res:'orders',ph:'Cari Order ID, nama, email, Payment ID',search:['id','name','email','payId'],
+  filters:[{k:'status',label:'Status',opts:Object.keys({paid:1,pending:1,failed:1,expired:1,cancelled:1}).map(s=>[s,LBL[s]])}],
+  actions:ctx=>[h('button',{class:'btn pri',onclick:()=>newOrder(ctx),text:'+ Pesanan manual'})],
+  csv:[['order_id',r=>r.id],['nama',r=>r.name],['email',r=>r.email],['jumlah',r=>r.amount],['status',r=>r.status],['dibuat',r=>r.created]],
+  cols:[['Dibuat',r=>fd(r.created)],['Order ID',(r,x)=>h('button',{class:'lnk mono',onclick:()=>orderDetail(r,x),text:r.id})],['Pembeli',r=>h('span',{},r.name,h('small',{text:r.email}))],['Jumlah',r=>rp(r.amount)],['Status',r=>chip(r.status)]],
+  rowActions:(r,x)=>[h('button',{class:'btn sm',onclick:()=>orderDetail(r,x),text:'Detail'}),h('button',{class:'btn sm',onclick:e=>UI.menu(e.currentTarget,[{label:'Ubah status',onClick:()=>orderStatusForm(r,x)},{label:'Kirim ulang link',onClick:()=>resendLink(r)},{label:'Salin Order ID',onClick:()=>copy(r.id,'Order ID')},{label:'Batalkan pesanan',danger:1,onClick:()=>cancelOrder(r,x)}]),text:'Lainnya ▾'})],
+  empty:['Belum ada pesanan','Pesanan muncul setelah pembeli mencoba checkout.']});
+PAGES.payments=()=>listPage({id:'payments',title:'Pembayaran',sub:'Pantau transaksi QRIS dan status webhook dari penyedia pembayaran.',res:'orders',ph:'Cari Payment ID atau Order ID',search:['payId','id','name'],
+  filters:[{k:'status',label:'Status',opts:[['paid','Lunas'],['pending','Menunggu'],['failed','Gagal'],['expired','Kedaluwarsa']]}],
+  summary:rows=>h('div',{class:'grid g4',style:'margin-bottom:12px'},[['Lunas','paid'],['Menunggu','pending'],['Gagal','failed'],['Kedaluwarsa','expired']].map(s=>h('div',{class:'card stat',style:'--c:var(--sky)'},h('span',{text:s[0]}),h('b',{text:String(rows.filter(r=>r.status===s[1]).length)})))),
+  actions:ctx=>[h('button',{class:'btn',onclick:async e=>{const b=e.currentTarget;b.disabled=true;b.textContent='Menyinkronkan…';try{await api.action('sync_payments');UI.toast('Status disinkronkan dengan penyedia pembayaran (simulasi).')}catch(x){UI.toast(x.message,'bad')}b.disabled=false;b.textContent='Sinkronkan status';ctx.reload()},text:'Sinkronkan status'}),
+    h('button',{class:'btn sun',onclick:()=>{const pend=ctx.rows().filter(r=>r.status==='pending');if(!pend.length)return UI.toast('Tidak ada pesanan menunggu untuk disimulasikan.','bad');UI.form({title:'Simulasikan webhook',sub:'Uji tampilan saat pembayaran diterima.',fields:[{k:'id',label:'Pesanan menunggu',type:'select',options:pend.map(p=>[p.id,p.id+' · '+p.name])}],submit:'Kirim webhook uji',onSubmit:async v=>{await act(api.patch('orders',v.id,{status:'paid',fee:475}),'Webhook uji diterima: pesanan lunas.','order','Webhook uji: '+v.id+' lunas.');ctx.reload()}})},text:'Simulasikan webhook'})],
+  cols:[['Payment ID',r=>h('span',{class:'mono',text:r.payId})],['Order ID',(r,x)=>h('button',{class:'lnk mono',onclick:()=>orderDetail(r,x),text:r.id})],['Metode',r=>r.method],['Jumlah',r=>rp(r.amount)],['Biaya',r=>r.fee?rp(r.fee):'-'],['Bersih',r=>r.status==='paid'?rp(r.amount-r.fee):'-'],['Status',r=>chip(r.status)],['Webhook',r=>{const w=r.status==='paid'?'diterima':r.status==='pending'?'menunggu':r.status==='failed'?'gagal':'menunggu';return chip(w)}]],
+  rowActions:r=>[h('button',{class:'btn sm',onclick:async()=>{try{await api.action('check_payment',{id:r.payId});UI.toast(`Status ${r.payId} di penyedia: ${LBL[r.status]} (simulasi).`)}catch(e){UI.toast(e.message,'bad')}},text:'Cek status'})],
+  csv:[['payment_id',r=>r.payId],['order_id',r=>r.id],['jumlah',r=>r.amount],['biaya',r=>r.fee],['status',r=>r.status]],empty:['Belum ada transaksi','Transaksi muncul setelah ada pesanan.']});
+PAGES.proofs=()=>listPage({id:'proofs',title:'Bukti pembayaran',sub:'Tinjau bukti pembayaran. Pesanan lunas lewat verifikasi otomatis tetap dapat dicek di sini.',res:'proofs',ph:'Cari Order ID atau nama',search:['orderId','name'],size:8,
+  filters:[{k:'status',label:'Status',opts:[['approved','Disetujui'],['review','Perlu dicek'],['rejected','Ditolak']]}],
+  card:(p,x)=>h('div',{class:'card proof'},h('img',{src:proofSvg(p),alt:'Bukti '+p.orderId,onclick:()=>proofZoom(p)}),h('div',{class:'b'},h('div',{class:'row',style:'justify-content:space-between'},h('b',{class:'mono',text:p.orderId}),chip(p.status)),h('span',{text:p.name+' · '+fd(p.uploaded)}),
+    h('div',{class:'row'},h('button',{class:'btn sm',onclick:()=>proofZoom(p),text:'Perbesar'}),p.status!=='approved'&&h('button',{class:'btn sm pri',onclick:async()=>{if(await UI.confirm({title:'Setujui bukti?',text:`Pesanan ${p.orderId} akan ditandai lunas dan link unduhan dapat dikirim.`,ok:'Setujui'})){await act(Promise.all([api.patch('proofs',p.id,{status:'approved'}),api.patch('orders',p.orderId,{status:'paid',fee:475})]),'Bukti disetujui. Pesanan lunas.','order','Menyetujui bukti '+p.orderId+'.').catch(()=>{});x.reload()}},text:'Setujui'}),p.status!=='rejected'&&h('button',{class:'btn sm red',onclick:async()=>{if(await UI.confirm({title:'Tolak bukti?',text:'Pembeli perlu mengirim bukti yang valid.',ok:'Tolak',danger:1})){await act(api.patch('proofs',p.id,{status:'rejected'}),'Bukti ditolak.','order','Menolak bukti '+p.orderId+'.').catch(()=>{});x.reload()}},text:'Tolak'})))),
+  empty:['Belum ada bukti pembayaran','Bukti yang diunggah pembeli akan tampil di sini.']});
+PAGES.products=()=>{const f=(p,ctx)=>UI.form({title:p?'Edit produk':'Produk baru',fields:[{k:'name',label:'Nama produk',req:1,max_len:60},{k:'price',label:'Harga (Rp)',type:'number',min:1000,req:1,hint:'Harga saat ini Rp25.000, sekali bayar tanpa langganan.'},{k:'limit',label:'Batas unduhan per pembelian',type:'number',min:1,req:1},{k:'desc',label:'Deskripsi',type:'textarea'},{k:'active',label:'Tampilkan di halaman beli',type:'checkbox'}],values:p||{price:25000,limit:5,active:true},onSubmit:async v=>{if(p)await act(api.patch('products',p.id,v),'Produk diperbarui.','product','Mengubah produk '+p.name+'.');else await act(api.add('products',{...v,id:'prd-'+Date.now().toString(36)}),'Produk ditambahkan.','product','Menambah produk '+v.name+'.');ctx.reload()}});
+  return listPage({id:'products',title:'Produk & harga',sub:'Atur produk yang dijual dan harganya.',res:'products',search:['name','id'],ph:'Cari produk',filters:[{k:'active',label:'Status',opts:[['1','Aktif'],['0','Nonaktif']],test:(r,v)=>String(+r.active)===v}],
+  actions:c=>[h('button',{class:'btn pri',onclick:()=>f(null,c),text:'+ Produk'})],
+  cols:[['Produk',r=>h('span',{},r.name,h('small',{class:'mono',text:r.id}))],['Harga',r=>rp(r.price)],['Batas unduh',r=>r.limit+'×'],['Status',r=>chip(r.active?'active':'inactive')],['Deskripsi',r=>r.desc||'-']],
+  rowActions:(r,c)=>[h('button',{class:'btn sm',onclick:()=>f(r,c),text:'Edit'}),h('button',{class:'btn sm',onclick:async()=>{await act(api.patch('products',r.id,{active:!r.active}),r.active?'Produk dinonaktifkan.':'Produk diaktifkan.','product',(r.active?'Menonaktifkan ':'Mengaktifkan ')+r.name+'.').catch(()=>{});c.reload()},text:r.active?'Nonaktifkan':'Aktifkan'}),h('button',{class:'btn sm red',onclick:async()=>{if(await UI.confirm({title:'Hapus produk?',text:`Produk "${r.name}" dihapus permanen. Pesanan lama tidak ikut terhapus.`,ok:'Hapus',danger:1})){await act(api.remove('products',r.id),'Produk dihapus.','product','Menghapus produk '+r.name+'.').catch(()=>{});c.reload()}},text:'Hapus'})],
+  empty:['Belum ada produk','Tambahkan produk pertama.']})};
+PAGES.releases=()=>listPage({id:'releases',title:'Versi & file APK',sub:'Kelola file APK yang diunduh pembeli. Hanya satu versi yang aktif.',res:'releases',search:['id','file','notes'],ph:'Cari versi atau nama file',
+  filters:[{k:'active',label:'Status',opts:[['1','Aktif'],['0','Arsip']],test:(r,v)=>String(+r.active)===v}],
+  actions:c=>[h('button',{class:'btn pri',onclick:()=>UI.form({title:'Unggah versi baru',sub:'Simulasi: file tidak dikirim ke mana pun.',fields:[{k:'id',label:'Nomor versi',req:1,ph:'1.0.1'},{k:'file',label:'File APK',type:'file',accept:'.apk',req:1},{k:'notes',label:'Catatan rilis',type:'textarea'}],submit:'Unggah',onSubmit:async v=>{if(MOCK.releases.some(r=>r.id===v.id))throw new Error('Versi '+v.id+' sudah ada.');if(!/\.apk$/i.test(v.file.name))throw new Error('File harus berformat .apk.');await sleep(900);await act(api.add('releases',{id:v.id,file:v.file.name,size:+(v.file.size/1048576).toFixed(1),sha:Array.from(crypto.getRandomValues(new Uint8Array(16)),b=>b.toString(16).padStart(2,'0')).join(''),date:new Date().toISOString(),active:false,notes:v.notes}),'Versi '+v.id+' terunggah (belum aktif).','release','Mengunggah APK versi '+v.id+'.');c.reload()}}),text:'+ Unggah versi'})],
+  cols:[['Versi',r=>h('b',{text:r.id})],['File',r=>h('span',{},r.file,h('small',{class:'mono',text:'sha256 '+r.sha.slice(0,12)+'…'}))],['Ukuran',r=>r.size+' MB'],['Diunggah',r=>fd(r.date)],['Status',r=>chip(r.active?'active':'inactive',r.active?'Aktif':'Arsip')],['Catatan',r=>r.notes||'-']],
+  rowActions:(r,c)=>[!r.active&&h('button',{class:'btn sm pri',onclick:async()=>{if(await UI.confirm({title:'Aktifkan versi '+r.id+'?',text:'Pembeli berikutnya akan mengunduh versi ini. Versi aktif sekarang menjadi arsip.',ok:'Aktifkan'})){await act(Promise.all(MOCK.releases.map(x=>api.patch('releases',x.id,{active:x.id===r.id}))),'Versi '+r.id+' aktif.','release','Mengaktifkan APK versi '+r.id+'.').catch(()=>{});c.reload()}},text:'Jadikan aktif'}),h('button',{class:'btn sm',onclick:()=>UI.toast('Unduhan uji '+r.file+' dimulai (simulasi).'),text:'Unduh uji'}),h('button',{class:'btn sm',onclick:()=>copy(r.sha,'SHA-256'),text:'Salin hash'}),h('button',{class:'btn sm red',onclick:async()=>{if(r.active)return UI.toast('Versi aktif tidak bisa dihapus. Aktifkan versi lain dahulu.','bad');if(await UI.confirm({title:'Hapus versi '+r.id+'?',text:'File dihapus permanen dari penyimpanan.',ok:'Hapus',danger:1})){await act(api.remove('releases',r.id),'Versi dihapus.','release','Menghapus APK '+r.id+'.').catch(()=>{});c.reload()}},text:'Hapus'})],
+  empty:['Belum ada file APK','Unggah APK Release pertama agar pembeli bisa mengunduh.']});
+PAGES.links=()=>listPage({id:'links',title:'Akses & link unduhan',sub:'Link unduhan per pembelian. Batas awal 5 kali dalam 7 hari.',res:'links',ph:'Cari Order ID, nama, atau token',search:['orderId','name','token'],
+  filters:[{k:'st',label:'Status',opts:[['active','Aktif'],['expired','Kedaluwarsa'],['habis','Habis'],['revoked','Dicabut']],test:(r,v)=>linkStatus(r)[0]===v}],
+  actions:c=>[h('button',{class:'btn pri',onclick:async()=>{const o=(await api.list('orders')).filter(x=>x.status==='paid'&&!MOCK.links.some(l=>l.orderId===x.id&&!l.revoked));if(!o.length)return UI.toast('Semua pesanan lunas sudah punya link aktif.','bad');UI.form({title:'Buat link unduhan',fields:[{k:'orderId',label:'Pesanan lunas',type:'select',options:o.map(x=>[x.id,x.id+' · '+x.name])},{k:'max',label:'Batas unduhan',type:'number',min:1,def:MOCK.settings.dlMax,req:1},{k:'days',label:'Masa berlaku (hari)',type:'number',min:1,def:MOCK.settings.dlDays,req:1}],onSubmit:async v=>{const ord=o.find(x=>x.id===v.orderId);await act(api.add('links',{id:'lnk'+Date.now(),orderId:v.orderId,name:ord.name,token:'dl_'+Math.random().toString(36).slice(2,12),used:0,max:v.max,expires:new Date(Date.now()+v.days*864e5).toISOString(),revoked:false}),'Link dibuat.','access','Membuat link unduhan '+v.orderId+'.');c.reload()}})},text:'+ Buat link'})],
+  cols:[['Order',r=>h('span',{},h('span',{class:'mono',text:r.orderId}),h('small',{text:r.name}))],['Token',r=>h('span',{class:'mono',text:r.token.slice(0,8)+'••••'})],['Terpakai',r=>h('div',{},h('div',{class:'bar'},h('i',{style:`width:${Math.min(100,r.used/r.max*100)}%`})),h('small',{text:r.used+' / '+r.max}))],['Berlaku sampai',r=>fd(r.expires)],['Status',r=>{const s=linkStatus(r);return chip(s[0],s[1])}]],
+  rowActions:(r,c)=>[h('button',{class:'btn sm',onclick:()=>copy('https://rapikan.example/download/'+r.token,'Link'),text:'Salin link'}),h('button',{class:'btn sm',disabled:r.revoked,onclick:async()=>{await act(api.patch('links',r.id,{used:0,expires:new Date(Date.now()+MOCK.settings.dlDays*864e5).toISOString()}),'Unduhan direset dan masa berlaku diperpanjang.','access','Mereset link '+r.orderId+'.').catch(()=>{});c.reload()},text:'Reset'}),h('button',{class:'btn sm red',disabled:r.revoked,onclick:async()=>{if(await UI.confirm({title:'Cabut link?',text:`Link ${r.orderId} tidak bisa dipakai lagi. Pembeli perlu link baru.`,ok:'Cabut link',danger:1})){await act(api.patch('links',r.id,{revoked:true}),'Link dicabut.','access','Mencabut link '+r.orderId+'.').catch(()=>{});c.reload()}},text:'Cabut'})],
+  empty:['Belum ada link unduhan','Link dibuat otomatis setelah pembayaran terverifikasi.']});
+PAGES.customers=()=>listPage({id:'customers',title:'Pelanggan',sub:'Daftar pembeli beserta riwayat pembeliannya.',ph:'Cari nama atau email',search:['name','email'],
+  load:async()=>{const[c,o]=await Promise.all([api.list('customers'),api.list('orders')]);return c.map(x=>{const m=o.filter(r=>r.email===x.email);return{...x,n:m.length,spent:m.filter(r=>r.status==='paid').reduce((s,r)=>s+r.amount,0),list:m}})},
+  filters:[{k:'blocked',label:'Status',opts:[['0','Normal'],['1','Diblokir']],test:(r,v)=>String(+r.blocked)===v},{k:'n',label:'Pembelian',opts:[['paid','Pernah beli']],test:r=>r.spent>0}],
+  csv:[['nama',r=>r.name],['email',r=>r.email],['pesanan',r=>r.n],['total_belanja',r=>r.spent]],
+  cols:[['Nama',r=>h('span',{},r.name,h('small',{text:r.email}))],['Pesanan',r=>r.n],['Total belanja',r=>rp(r.spent)],['Bergabung',r=>fd(r.joined)],['Status',r=>chip(r.blocked?'blocked':'active',r.blocked?'Diblokir':'Normal')],['Catatan',r=>r.note||'-']],
+  rowActions:(r,c)=>[h('button',{class:'btn sm',onclick:()=>UI.show(h('div',{},UI.head(r.name,r.email,dlg),h('div',{class:'db'},h('p',{style:'margin:0',text:r.note||'Belum ada catatan.'}),h('div',{class:'tw'},h('table',{style:'min-width:0'},h('tbody',{},r.list.length?r.list.map(o=>h('tr',{},h('td',{},h('button',{class:'lnk mono',onclick:()=>orderDetail(o,{reload:()=>go('customers')}),text:o.id})),h('td',{text:rp(o.amount)}),h('td',{},chip(o.status)))):h('tr',{},h('td',{text:'Belum ada pesanan.'})))))))),text:'Detail'}),
+    h('button',{class:'btn sm',onclick:()=>UI.form({title:'Catatan pelanggan',sub:r.name,fields:[{k:'note',label:'Catatan internal',type:'textarea'}],values:{note:r.note},onSubmit:async v=>{await act(api.patch('customers',r.id,{note:v.note}),'Catatan disimpan.','order','Mengubah catatan pelanggan '+r.name+'.');c.reload()}}),text:'Catatan'}),
+    h('button',{class:'btn sm '+(r.blocked?'':'red'),onclick:async()=>{if(r.blocked||await UI.confirm({title:'Blokir pelanggan?',text:`${r.name} tidak akan bisa membeli atau mengunduh lagi.`,ok:'Blokir',danger:1})){await act(api.patch('customers',r.id,{blocked:!r.blocked}),r.blocked?'Blokir dibuka.':'Pelanggan diblokir.','order',(r.blocked?'Membuka blokir ':'Memblokir ')+r.name+'.').catch(()=>{});c.reload()}},text:r.blocked?'Buka blokir':'Blokir'})],
+  empty:['Belum ada pelanggan','Pelanggan tercatat otomatis saat ada pembelian.']});
+PAGES.activity=()=>listPage({id:'activity',title:'Riwayat aktivitas',sub:'Jejak semua tindakan admin.',res:'activity',ph:'Cari aktivitas atau admin',search:['text','admin'],size:10,
+  filters:[{k:'type',label:'Jenis',opts:['order','access','product','release','setting','auth'].map(t=>[t,LBL[t]])}],
+  csv:[['waktu',r=>r.time],['admin',r=>r.admin],['jenis',r=>r.type],['aktivitas',r=>r.text]],
+  cols:[['Waktu',r=>fd(r.time)],['Admin',r=>r.admin],['Jenis',r=>chip(r.type)],['Aktivitas',r=>r.text]],empty:['Belum ada aktivitas','Tindakan admin akan tercatat di sini.']});
+PAGES.settings=async()=>{
+  const s=await api.getSettings(),root=h('div'),form=h('form',{class:'frm',novalidate:true}),R={};
+  const fld=(k,l,type='text',extra={})=>{const i=h('input',{type,value:type==='checkbox'?null:s[k],checked:type==='checkbox'&&s[k],...extra});R[k]=i;return type==='checkbox'?h('label',{class:'sw'},h('span',{text:l}),i):h('label',{},l,i,h('span',{class:'e',id:'e_'+k}))};
+  const sel=(k,l,o)=>{const i=h('select',{},o.map(v=>h('option',{value:v[0],selected:s[k]===v[0]},v[1])));R[k]=i;return h('label',{},l,i)};
+  form.append(h('div',{class:'card set'},h('h3',{text:'Bisnis'}),fld('biz','Nama bisnis'),fld('email','Email dukungan','email'),sel('tz','Zona waktu',[['Asia/Jakarta (WIB)','WIB (Jakarta)'],['Asia/Makassar (WITA)','WITA (Makassar)'],['Asia/Jayapura (WIT)','WIT (Jayapura)']]),sel('mode','Mode pembayaran',[['sandbox','Sandbox (uji)'],['live','Live (uang sungguhan)']])),
+    h('div',{class:'card set',style:'margin-top:14px'},h('h3',{text:'Unduhan'}),fld('dlMax','Batas unduhan per pembelian','number',{min:1}),fld('dlDays','Masa berlaku link (hari)','number',{min:1})),
+    h('div',{class:'card set',style:'margin-top:14px'},h('h3',{text:'Notifikasi'}),fld('nPaid','Pembayaran berhasil','checkbox'),fld('nFail','Pembayaran gagal','checkbox'),fld('nLow','Pengingat stok unduhan hampir habis','checkbox')),
+    h('div',{class:'card set',style:'margin-top:14px'},h('h3',{text:'Tampilan & uji coba'}),sel('density','Kepadatan tampilan',[['normal','Normal'],['compact','Ringkas']]),fld('simSlow','Simulasikan koneksi lambat','checkbox'),fld('simError','Simulasikan server error','checkbox'),h('div',{class:'acts',style:'justify-content:flex-start'},h('button',{type:'button',class:'btn red',onclick:async()=>{if(await UI.confirm({title:'Reset data demo?',text:'Muat ulang halaman untuk mengembalikan semua mock data ke kondisi awal.',ok:'Muat ulang',danger:1}))location.reload()},text:'Reset data demo'}))),
+    h('div',{class:'acts',style:'margin-top:14px'},h('button',{class:'btn pri',type:'submit',text:'Simpan pengaturan'})));
+  form.onsubmit=async e=>{e.preventDefault();const p={};let bad=false;for(const[k,i]of Object.entries(R)){p[k]=i.type==='checkbox'?i.checked:i.type==='number'?Number(i.value):i.value.trim()}
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.email)){UI.toast('Format email dukungan belum benar.','bad');R.email.focus();return}
+    if(!p.biz){UI.toast('Nama bisnis wajib diisi.','bad');R.biz.focus();return}
+    if(!(p.dlMax>=1&&p.dlDays>=1)){UI.toast('Batas unduhan dan masa berlaku minimal 1.','bad');return}
+    if(p.mode==='live'&&s.mode!=='live'&&!await UI.confirm({title:'Pindah ke mode Live?',text:'Pembayaran berikutnya memakai uang sungguhan. Pastikan integrasi sudah diuji.',ok:'Pindah ke Live',danger:1}))return;
+    try{await api.saveSettings(p);logAct('setting','Menyimpan pengaturan dashboard.');applySettings();UI.toast('Pengaturan disimpan.')}catch(x){UI.toast(x.message,'bad')}};
+  root.append(pageHead('Pengaturan','Atur bisnis, unduhan, notifikasi, dan tampilan dashboard.'),form);return root};
+
+/* ===================== SHELL ===================== */
+const NAV=[['dashboard','Dashboard'],['orders','Pesanan'],['payments','Pembayaran'],['proofs','Bukti pembayaran'],['products','Produk & harga'],['releases','Versi & APK'],['links','Akses & link'],['customers','Pelanggan'],['activity','Riwayat aktivitas'],['settings','Pengaturan']];
+function drawNav(){const side=$('#side');side.replaceChildren(h('div',{class:'logo'},[['R','#ff8fc2','-5deg'],['A','#8ec5ff','3deg'],['P','#ffe34d','-3deg'],['ı','#b5e8b0','4deg'],['K','#d7b3ff','-4deg'],['A','#ffb3a7','3deg'],['N','#ff8fc2','-4deg']].map(l=>h('b',{style:`--c:${l[1]};--r:${l[2]}`,text:l[0]})),h('small',{text:'admin'})),
+  h('nav',{},NAV.map(n=>h('button',{class:S.page===n[0]?'on':'',onclick:()=>go(n[0]),'aria-current':S.page===n[0]?'page':null},ico(n[0]),n[1],n[0]==='proofs'&&MOCK.proofs.filter(p=>p.status==='review').length?h('span',{class:'chip s-pending badge',text:String(MOCK.proofs.filter(p=>p.status==='review').length)}):null))))}
+const go=p=>{if(location.hash==='#'+p)render();else location.hash=p;document.body.classList.remove('nav')};
+async function render(){const p=PAGES[location.hash.slice(1)]?location.hash.slice(1):'dashboard';S.page=p;drawNav();const v=$('#view');v.replaceChildren(skeleton());document.title=NAV.find(n=>n[0]===p)[1]+' · RAPiKAN Admin';
+  try{const n=await PAGES[p]();v.replaceChildren(n)}catch(e){v.replaceChildren(errState(e,render))}scrollTo(0,0)}
+function applySettings(){const s=MOCK.settings;document.body.classList.toggle('compact',s.density==='compact');const m=$('#modechip');m.textContent=s.mode==='live'?'Live':'Sandbox';m.className='chip '+(s.mode==='live'?'s-rejected':'s-pending');const u=MOCK.notifs.filter(n=>!n.read).length;$('#belln').textContent=u;$('#belln').style.display=u?'':'none'}
+$('#bell').onclick=e=>{e.stopPropagation();UI.menu(e.currentTarget,[{text:'Notifikasi'}].concat(MOCK.notifs.map(n=>({label:(n.read?'':'● ')+n.text,onClick:()=>{n.read=true;applySettings();go('orders')}})),[{label:'Tandai semua dibaca',onClick:()=>{MOCK.notifs.forEach(n=>n.read=true);applySettings();UI.toast('Semua notifikasi ditandai dibaca.')}}]))};
+$('#usr').onclick=e=>{e.stopPropagation();UI.menu(e.currentTarget,[{label:'Pengaturan',onClick:()=>go('settings')},{label:'Riwayat aktivitas saya',onClick:()=>go('activity')},{label:'Keluar',danger:1,onClick:async()=>{if(await UI.confirm({title:'Keluar dari dashboard?',text:'Ini simulasi. Login sungguhan akan dipasang oleh OpenCode.',ok:'Keluar'}))UI.toast('Anda keluar (simulasi).')}}])};
+$('#gsearch').onsubmit=e=>{e.preventDefault();S.q=$('#gq').value.trim();$('#gq').value='';if(location.hash==='#orders')render();else go('orders')};
+$('#burger').onclick=()=>document.body.classList.toggle('nav');$('#scrim').onclick=()=>document.body.classList.remove('nav');
+addEventListener('hashchange',render);addEventListener('keydown',e=>{if(e.key==='Escape')document.body.classList.remove('nav')});
+applySettings();render();
+</script>
+</body>
+</html>

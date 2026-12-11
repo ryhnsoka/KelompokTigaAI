@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1340 380" width="1340" height="380">
+  <!-- Stacked Folder Symbol -->
+  <path d="M 60,154 Q 60,136 78,136 L 131.0,136 Q 140,136 148.8,147.0 L 162,158 L 266,158 Q 284,158 284,176 L 284,296 Q 284,314 266,314 L 78,314 Q 60,314 60,296 Z" fill="#111111" transform="translate(10, 10)"/>
+  <path d="M 96,86 Q 96,68 114,68 L 167.0,68 Q 176,68 184.8,79.0 L 198,90 L 302,90 Q 320,90 320,108 L 320,228 Q 320,246 302,246 L 114,246 Q 96,246 96,228 Z" fill="#A0C4FF" stroke="#111111" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M 78,120 Q 78,102 96,102 L 149.0,102 Q 158,102 166.8,113.0 L 180,124 L 284,124 Q 302,124 302,142 L 302,262 Q 302,280 284,280 L 96,280 Q 78,280 78,262 Z" fill="#FFD97D" stroke="#111111" stroke-width="12" stroke-linejoin="round"/>
+  <path d="M 60,154 Q 60,136 78,136 L 131.0,136 Q 140,136 148.8,147.0 L 162,158 L 266,158 Q 284,158 284,176 L 284,296 Q 284,314 266,314 L 78,314 Q 60,314 60,296 Z" fill="#FFB7CE" stroke="#111111" stroke-width="12" stroke-linejoin="round"/>
+  <polygon points="242.0,182.0 248.7,199.3 266.0,206.0 248.7,212.7 242.0,230.0 235.3,212.7 218.0,206.0 235.3,199.3" fill="#FFE34D" stroke="#111111" stroke-width="9" stroke-linejoin="round"/>
+  <polygon points="330.0,54.0 337.8,74.2 358.0,82.0 337.8,89.8 330.0,110.0 322.2,89.8 302.0,82.0 322.2,74.2" fill="#FFE34D" stroke="#111111" stroke-width="9" stroke-linejoin="round"/>
+  <!-- Geometric Wordmark RAPiKAN -->
+  <g transform="translate(405, 118) scale(1.02)">
+    <!-- Hard Shadow Layer -->
+    <g transform="translate(8, 8)">
+    <path d="M 0,160 L 0,0 L 66,0 Q 106,0 106,46 Q 106,86 70,92 L 108,160 L 66,160 L 36,96 L 36,160 Z M 36,30 L 36,66 L 62,66 Q 74,66 74,48 Q 74,30 62,30 Z" fill="#111111" stroke="#111111" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M 164,0 L 206,0 L 246,160 L 208,160 L 200,126 L 170,126 L 162,160 L 124,160 Z M 185,38 L 176,96 L 194,96 Z" fill="#111111" stroke="#111111" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M 264,160 L 264,0 L 330,0 Q 370,0 370,50 Q 370,100 330,100 L 300,100 L 300,160 Z M 300,32 L 300,68 L 324,68 Q 336,68 336,50 Q 336,32 324,32 Z" fill="#111111" stroke="#111111" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M 392,52 L 430,52 L 430,160 L 392,160 Z" fill="#111111" stroke="#111111" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M 454,0 L 490,0 L 490,64 L 530,0 L 570,0 L 522,74 L 574,160 L 532,160 L 490,88 L 490,160 L 454,160 Z" fill="#111111" stroke="#111111" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M 626,0 L 668,0 L 708,160 L 670,160 L 662,126 L 632,126 L 624,160 L 586,160 Z M 647,38 L 638,96 L 656,96 Z" fill="#111111" stroke="#111111" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M 726,160 L 726,0 L 762,0 L 808,94 L 808,0 L 844,0 L 844,160 L 808,160 L 762,66 L 762,160 Z" fill="#111111" stroke="#111111" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd"/>
+      <polygon points="411.0,-10.0 418.3,8.7 437.0,16.0 418.3,23.3 411.0,42.0 403.7,23.3 385.0,16.0 403.7,8.7" fill="#111111" stroke="#111111" stroke-width="14" stroke-linejoin="round"/>
+    </g>
+    <!-- Main Colored Letterforms -->
+    <path d="M 0,160 L 0,0 L 66,0 Q 106,0 106,46 Q 106,86 70,92 L 108,160 L 66,160 L 36,96 L 36,160 Z M 36,30 L 36,66 L 62,66 Q 74,66 74,48 Q 74,30 62,30 Z" fill="#FF8FC2" stroke="#111111" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M 164,0 L 206,0 L 246,160 L 208,160 L 200,126 L 170,126 L 162,160 L 124,160 Z M 185,38 L 176,96 L 194,96 Z" fill="#8EC5FF" stroke="#111111" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M 264,160 L 264,0 L 330,0 Q 370,0 370,50 Q 370,100 330,100 L 300,100 L 300,160 Z M 300,32 L 300,68 L 324,68 Q 336,68 336,50 Q 336,32 324,32 Z" fill="#FFE34D" stroke="#111111" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M 392,52 L 430,52 L 430,160 L 392,160 Z" fill="#B5E8B0" stroke="#111111" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M 454,0 L 490,0 L 490,64 L 530,0 L 570,0 L 522,74 L 574,160 L 532,160 L 490,88 L 490,160 L 454,160 Z" fill="#D7B3FF" stroke="#111111" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M 626,0 L 668,0 L 708,160 L 670,160 L 662,126 L 632,126 L 624,160 L 586,160 Z M 647,38 L 638,96 L 656,96 Z" fill="#FFB3A7" stroke="#111111" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd"/>
+    <path d="M 726,160 L 726,0 L 762,0 L 808,94 L 808,0 L 844,0 L 844,160 L 808,160 L 762,66 L 762,160 Z" fill="#FF8FC2" stroke="#111111" stroke-width="16" stroke-linejoin="round" fill-rule="evenodd"/>
+    <!-- Signature 4-Point Star on 'i' -->
+    <polygon points="411.0,-10.0 418.3,8.7 437.0,16.0 418.3,23.3 411.0,42.0 403.7,23.3 385.0,16.0 403.7,8.7" fill="#FFE34D" stroke="#111111" stroke-width="14" stroke-linejoin="round"/>
+  </g>
+</svg>

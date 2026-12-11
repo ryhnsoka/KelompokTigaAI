@@ -1,0 +1,1468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Analisis Kompetitor Micro-Journaling &amp; Pelacak Emosi ala Daylio | Muhammad Royhan AFN</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+
+      --bg-light: #faf8f4;
+      --surface-light: #ffffff;
+      --surface-alt-light: #f2ede4;
+      --ink-light: #1e1d1a;
+      --muted-light: #5c574f;
+      --accent-light: #1a5c53;
+      --accent-soft-light: #e5f2ef;
+      --accent-ink-light: #113e38;
+      --warm-light: #9e5325;
+      --warm-soft-light: #faeee6;
+      --warn-light: #7c5c12;
+      --warn-soft-light: #f9f1db;
+      --neutral-soft-light: #ece7de;
+      --border-light: #e3dcd0;
+      --shadow-light: rgba(30, 29, 26, 0.06);
+
+      --bg-dark: #111518;
+      --surface-dark: #181d22;
+      --surface-alt-dark: #20272e;
+      --ink-dark: #ede9e0;
+      --muted-dark: #aba498;
+      --accent-dark: #5ec4b5;
+      --accent-soft-dark: #193330;
+      --accent-ink-dark: #c5efe8;
+      --warm-dark: #e69d6d;
+      --warm-soft-dark: #302218;
+      --warn-dark: #e3c26b;
+      --warn-soft-dark: #2d2616;
+      --neutral-soft-dark: #262d35;
+      --border-dark: #2c353e;
+      --shadow-dark: rgba(0, 0, 0, 0.34);
+
+      --bg: var(--bg-light);
+      --surface: var(--surface-light);
+      --surface-alt: var(--surface-alt-light);
+      --ink: var(--ink-light);
+      --muted: var(--muted-light);
+      --accent: var(--accent-light);
+      --accent-soft: var(--accent-soft-light);
+      --accent-ink: var(--accent-ink-light);
+      --warm: var(--warm-light);
+      --warm-soft: var(--warm-soft-light);
+      --warn: var(--warn-light);
+      --warn-soft: var(--warn-soft-light);
+      --neutral-soft: var(--neutral-soft-light);
+      --border: var(--border-light);
+      --shadow: var(--shadow-light);
+
+      --font-display: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --radius-sm: 6px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not(.theme-light) {
+        --bg: var(--bg-dark);
+        --surface: var(--surface-dark);
+        --surface-alt: var(--surface-alt-dark);
+        --ink: var(--ink-dark);
+        --muted: var(--muted-dark);
+        --accent: var(--accent-dark);
+        --accent-soft: var(--accent-soft-dark);
+        --accent-ink: var(--accent-ink-dark);
+        --warm: var(--warm-dark);
+        --warm-soft: var(--warm-soft-dark);
+        --warn: var(--warn-dark);
+        --warn-soft: var(--warn-soft-dark);
+        --neutral-soft: var(--neutral-soft-dark);
+        --border: var(--border-dark);
+        --shadow: var(--shadow-dark);
+      }
+    }
+
+    :root.theme-light {
+      color-scheme: light;
+    }
+
+    :root.theme-dark {
+      color-scheme: dark;
+      --bg: var(--bg-dark);
+      --surface: var(--surface-dark);
+      --surface-alt: var(--surface-alt-dark);
+      --ink: var(--ink-dark);
+      --muted: var(--muted-dark);
+      --accent: var(--accent-dark);
+      --accent-soft: var(--accent-soft-dark);
+      --accent-ink: var(--accent-ink-dark);
+      --warm: var(--warm-dark);
+      --warm-soft: var(--warm-soft-dark);
+      --warn: var(--warn-dark);
+      --warn-soft: var(--warn-soft-dark);
+      --neutral-soft: var(--neutral-soft-dark);
+      --border: var(--border-dark);
+      --shadow: var(--shadow-dark);
+    }
+
+    @supports (color: light-dark(white, black)) {
+      :root {
+        --bg: light-dark(var(--bg-light), var(--bg-dark));
+        --surface: light-dark(var(--surface-light), var(--surface-dark));
+        --surface-alt: light-dark(var(--surface-alt-light), var(--surface-alt-dark));
+        --ink: light-dark(var(--ink-light), var(--ink-dark));
+        --muted: light-dark(var(--muted-light), var(--muted-dark));
+        --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
+        --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
+        --warm: light-dark(var(--warm-light), var(--warm-dark));
+        --warm-soft: light-dark(var(--warm-soft-light), var(--warm-soft-dark));
+        --warn: light-dark(var(--warn-light), var(--warn-dark));
+        --warn-soft: light-dark(var(--warn-soft-light), var(--warn-soft-dark));
+        --neutral-soft: light-dark(var(--neutral-soft-light), var(--neutral-soft-dark));
+        --border: light-dark(var(--border-light), var(--border-dark));
+        --shadow: light-dark(var(--shadow-light), var(--shadow-dark));
+      }
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      accent-color: var(--accent);
+      scrollbar-color: var(--muted) var(--surface-alt);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.72;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: var(--accent);
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
+    a:hover {
+      color: var(--accent-ink);
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    summary:focus-visible,
+    .table-wrapper:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    .skip-link {
+      position: absolute;
+      inset-inline-start: 1rem;
+      inset-block-start: -3rem;
+      z-index: 50;
+      padding: 0.55rem 0.9rem;
+      border-radius: var(--radius-sm);
+      background: var(--accent);
+      color: var(--surface);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      inset-block-start: 0.75rem;
+    }
+
+    .container {
+      width: min(100% - 2rem, 1020px);
+      margin-inline: auto;
+    }
+
+    .site-header {
+      border-block-end: 1px solid var(--border);
+      background: var(--surface);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-block: 0.9rem;
+      border-block-end: 1px solid var(--border);
+    }
+
+    .brand-eyebrow {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .top-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .pill-link,
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .pill-link-accent {
+      background: var(--accent-soft);
+      border-color: transparent;
+      color: var(--accent-ink);
+    }
+
+    .hero {
+      padding-block: 2.75rem 2.25rem;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      margin-block-end: 0.85rem;
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+
+    h1 {
+      margin: 0 0 1rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.85rem, 3.6vw, 2.72rem);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+      font-weight: 700;
+    }
+
+    .lead {
+      max-inline-size: 70ch;
+      margin: 0 0 1.4rem;
+      font-size: 1.07rem;
+      color: var(--muted);
+    }
+
+    .meta-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.4rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .meta-strip strong {
+      color: var(--ink);
+    }
+
+    .doc-nav {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-block-end: 1px solid var(--border);
+      padding-block: 0.65rem;
+    }
+
+    .doc-nav ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.85rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .doc-nav a {
+      display: inline-block;
+      padding: 0.28rem 0.65rem;
+      border-radius: var(--radius-sm);
+      color: var(--muted);
+      font-size: 0.86rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .doc-nav a:hover {
+      background: var(--surface-alt);
+      color: var(--ink);
+    }
+
+    main {
+      padding-block: 2.25rem 4rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(205px, 1fr));
+      gap: 1rem;
+      margin-block-end: 2.75rem;
+    }
+
+    .kpi-card {
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: 0 4px 14px var(--shadow);
+    }
+
+    .kpi-value {
+      display: block;
+      font-family: var(--font-display);
+      font-size: 1.52rem;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.2;
+      margin-block-end: 0.25rem;
+    }
+
+    .kpi-label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    article > section {
+      margin-block-start: 3rem;
+      padding-block-start: 2rem;
+      border-block-start: 1px solid var(--border);
+    }
+
+    article > section:first-of-type {
+      margin-block-start: 0;
+      padding-block-start: 0;
+      border-block-start: none;
+    }
+
+    h2 {
+      margin: 0 0 1rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.38rem, 2.3vw, 1.85rem);
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    h3 {
+      margin: 1.75rem 0 0.65rem;
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      line-height: 1.35;
+      color: var(--accent-ink);
+    }
+
+    p {
+      margin: 0 0 1.05rem;
+      max-inline-size: 74ch;
+    }
+
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.1rem;
+      margin-block: 1.35rem;
+    }
+
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 1.15rem;
+      margin-block: 1.35rem;
+    }
+
+    .editorial-card {
+      padding: 1.35rem 1.45rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: 0 4px 14px var(--shadow);
+    }
+
+    .editorial-card h3 {
+      margin-block-start: 0;
+    }
+
+    .editorial-card p:last-child,
+    .editorial-card ul:last-child {
+      margin-block-end: 0;
+    }
+
+    .void-callout {
+      margin-block: 1.35rem;
+      padding: 1.35rem 1.55rem;
+      border-inline-start: 4px solid var(--warm);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      background: var(--warm-soft);
+    }
+
+    .void-callout h3 {
+      margin-block-start: 0;
+      color: var(--warm);
+    }
+
+    .void-callout p:last-child {
+      margin-block-end: 0;
+    }
+
+    /* Responsive table */
+    .table-wrapper {
+      overflow: auto;
+      max-inline-size: 100%;
+      container-type: inline-size;
+      margin-block: 1.45rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      box-shadow: 0 4px 14px var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    caption {
+      padding: 0.95rem 1.15rem 0.6rem;
+      text-align: start;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--ink);
+      background: var(--surface);
+    }
+
+    thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 2;
+    }
+
+    thead th {
+      padding: 0.72rem 0.85rem;
+      text-align: start;
+      font-size: 0.79rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: var(--ink);
+      background: var(--surface-alt);
+      border-block-start: 1px solid var(--border);
+      border-block-end: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody th,
+    tbody td {
+      padding: 0.8rem 0.85rem;
+      border-block-end: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tbody tr:last-child th,
+    tbody tr:last-child td {
+      border-block-end: none;
+    }
+
+    tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      text-align: start;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface);
+      min-inline-size: 165px;
+    }
+
+    tbody tr.highlight-row th,
+    tbody tr.highlight-row td {
+      background: var(--accent-soft);
+    }
+
+    .comp-cat {
+      display: block;
+      margin-block-start: 0.22rem;
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .status-badge {
+      display: inline-block;
+      padding: 0.16rem 0.58rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .status-yes {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .status-partial {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .status-no {
+      background: var(--neutral-soft);
+      color: var(--muted);
+    }
+
+    .threat-high {
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+
+    .threat-med {
+      background: var(--warn-soft);
+      color: var(--warn);
+    }
+
+    .threat-low {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+
+    .col-target {
+      background: var(--accent-soft);
+    }
+
+    @container (width < 600px) {
+      table,
+      thead,
+      tbody,
+      tr,
+      th,
+      td {
+        display: block;
+      }
+
+      thead {
+        display: none;
+      }
+
+      tbody {
+        padding: 0.75rem;
+      }
+
+      tbody tr {
+        margin-block-end: 1rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        background: var(--surface);
+      }
+
+      tbody tr:last-child {
+        margin-block-end: 0;
+      }
+
+      tbody th {
+        position: static;
+        background: var(--surface-alt);
+        border-block-end: 1px solid var(--border);
+        min-inline-size: 0;
+      }
+
+      tbody tr.highlight-row th {
+        background: var(--accent-soft);
+      }
+
+      tbody td {
+        display: grid;
+        grid-template-columns: minmax(115px, 40%) 1fr;
+        align-items: start;
+        gap: 0.65rem;
+      }
+
+      tbody td::before {
+        content: attr(data-label) ": ";
+        font-weight: 700;
+        color: var(--muted);
+        font-size: 0.8rem;
+      }
+    }
+
+    /* Native accessible accordions */
+    .accordion-group {
+      display: grid;
+      gap: 0.8rem;
+      margin-block-start: 1.3rem;
+    }
+
+    details {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      overflow: hidden;
+    }
+
+    summary {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 0.65ch;
+      padding: 0.95rem 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--surface-alt);
+      cursor: pointer;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::before {
+      content: "";
+      inline-size: 1em;
+      block-size: 1em;
+      flex-shrink: 0;
+      background-color: currentColor;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='none' stroke='%23000' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m4 6 4 4 4-4'/%3E%3C/svg%3E") no-repeat center / contain;
+      rotate: -90deg;
+    }
+
+    details[open] > summary::before {
+      rotate: 0deg;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      summary::before {
+        transition: rotate 0.2s ease;
+      }
+
+      details::details-content {
+        transition: block-size 0.28s ease-in-out, content-visibility 0.28s ease-in-out, display 0.28s ease-in-out;
+        transition-behavior: allow-discrete;
+      }
+    }
+
+    details::details-content {
+      interpolate-size: allow-keywords;
+      overflow: clip;
+      contain: layout;
+    }
+
+    details:not([open])::details-content {
+      block-size: 0;
+    }
+
+    .details-body {
+      padding: 1.15rem 1.3rem;
+    }
+
+    .details-body p:last-child,
+    .details-body ul:last-child {
+      margin-block-end: 0;
+    }
+
+    .summary-title {
+      font-size: 0.98rem;
+      line-height: 1.4;
+    }
+
+    /* Positioning quadrant */
+    .quadrant-figure {
+      margin: 1.5rem 0;
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: 0 4px 16px var(--shadow);
+    }
+
+    .quadrant-stage {
+      position: relative;
+      block-size: 460px;
+      margin: 1.65rem 1.25rem 2.25rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+
+    .quadrant-target-zone {
+      position: absolute;
+      inset-inline-start: 50%;
+      inset-block-start: 0;
+      inline-size: 50%;
+      block-size: 50%;
+      background: var(--accent-soft);
+      opacity: 0.65;
+    }
+
+    .quadrant-axis-x {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-start: 50%;
+      block-size: 1px;
+      background: var(--border);
+    }
+
+    .quadrant-axis-y {
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 50%;
+      inline-size: 1px;
+      background: var(--border);
+    }
+
+    .axis-label {
+      position: absolute;
+      padding: 0.2rem 0.55rem;
+      border-radius: var(--radius-sm);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      z-index: 2;
+    }
+
+    .axis-top {
+      inset-block-start: 0.55rem;
+      inset-inline-start: 50%;
+      transform: translateX(-50%);
+    }
+
+    .axis-bottom {
+      inset-block-end: 0.55rem;
+      inset-inline-start: 50%;
+      transform: translateX(-50%);
+    }
+
+    .axis-left {
+      inset-inline-start: 0.55rem;
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+    }
+
+    .axis-right {
+      inset-inline-end: 0.55rem;
+      inset-block-start: 50%;
+      transform: translateY(-50%);
+    }
+
+    .q-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    .q-node.is-hero {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: var(--surface);
+      padding: 0.38rem 0.82rem;
+      font-size: 0.82rem;
+      z-index: 4;
+    }
+
+    .q-node.is-direct {
+      border-color: var(--warm);
+      background: var(--warm-soft);
+      color: var(--warm);
+    }
+
+    .pt-royhan { inset-inline-start: 78%; inset-block-start: 22%; }
+    .pt-howwefeel { inset-inline-start: 68%; inset-block-start: 42%; }
+    .pt-finch { inset-inline-start: 74%; inset-block-start: 57%; }
+    .pt-stoic { inset-inline-start: 61%; inset-block-start: 52%; }
+    .pt-daylio { inset-inline-start: 83%; inset-block-start: 77%; }
+    .pt-reflectly { inset-inline-start: 69%; inset-block-start: 82%; }
+    .pt-riliv { inset-inline-start: 33%; inset-block-start: 28%; }
+    .pt-bicarakan { inset-inline-start: 18%; inset-block-start: 22%; }
+    .pt-kalm { inset-inline-start: 24%; inset-block-start: 37%; }
+    .pt-rosebud { inset-inline-start: 27%; inset-block-start: 63%; }
+    .pt-dayone { inset-inline-start: 16%; inset-block-start: 79%; }
+
+    @media (max-width: 680px) {
+      .quadrant-stage {
+        block-size: 400px;
+        margin: 1rem 0 1.2rem;
+      }
+
+      .q-node {
+        font-size: 0.68rem;
+        padding: 0.2rem 0.45rem;
+      }
+
+      .q-node.is-hero {
+        font-size: 0.72rem;
+        padding: 0.28rem 0.6rem;
+      }
+    }
+
+    .quadrant-figure figcaption {
+      font-size: 0.89rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .swot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.1rem;
+      margin-block: 1.35rem 2rem;
+    }
+
+    .swot-card {
+      padding: 1.3rem 1.4rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    .swot-card h3 {
+      margin-block-start: 0;
+      font-size: 1.08rem;
+    }
+
+    .swot-strength { border-block-start: 4px solid var(--accent); }
+    .swot-weakness { border-block-start: 4px solid var(--warn); }
+    .swot-opportunity { border-block-start: 4px solid var(--accent-ink); }
+    .swot-threat { border-block-start: 4px solid var(--warm); }
+
+    .swot-card ul,
+    .mvp-list {
+      margin: 0;
+      padding-inline-start: 1.25rem;
+      display: grid;
+      gap: 0.48rem;
+      font-size: 0.93rem;
+    }
+
+    .guardrail-box {
+      margin-block-start: 1.5rem;
+      padding: 1.25rem 1.4rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-alt);
+    }
+
+    .guardrail-box h3 {
+      margin-block-start: 0;
+    }
+
+    .ref-list {
+      margin: 0;
+      padding-inline-start: 1.35rem;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+    }
+
+    .site-footer {
+      border-block-start: 1px solid var(--border);
+      padding-block: 1.75rem 2.5rem;
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem 1.5rem;
+    }
+
+    @media print {
+      .doc-nav,
+      .top-actions {
+        display: none;
+      }
+
+      .editorial-card,
+      .swot-card,
+      .table-wrapper,
+      .kpi-card,
+      .quadrant-figure {
+        box-shadow: none;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#konten-utama" class="skip-link">Langsung ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container top-bar">
+      <span class="brand-eyebrow">Kelompok Tiga AI | Fase 3: Riset Kompetitor Komprehensif</span>
+      <div class="top-actions">
+        <a class="pill-link" href="../phase-1-50-ide/masalah-kesehatan-royhan.md">Tahap 1: 10 Masalah</a>
+        <a class="pill-link pill-link-accent" href="../phase-2-seleksi/riset-dan-seleksi-royhan.html">Kembali ke Fase 2: Riset Masalah</a>
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Mode Tampilan: Sistem</button>
+      </div>
+    </div>
+
+    <div class="container hero">
+      <span class="hero-tag">Produk Pilihan: Micro-Journaling &amp; Pelacak Emosi ala Daylio (Masalah #4)</span>
+      <h1>Analisis Kompetitor Aplikasi Micro-Journaling dan Pelacak Emosi ala Daylio untuk Pasar Indonesia</h1>
+      <p class="lead">Audit menyeluruh terhadap tujuh aplikasi jurnal dan pelacak suasana hati global (Daylio, Finch, Stoic., How We Feel, Reflectly, Rosebud, Day One) serta tiga platform kesehatan mental lokal Indonesia (Riliv, Bicarakan.id, KALM) untuk merumuskan celah pasar, posisi produk, dan cetak biru MVP.</p>
+      <div class="meta-strip">
+        <span><strong>Penulis:</strong> Muhammad Royhan AFN (NIM 12010224130039)</span>
+        <span><strong>Kelas:</strong> Bisnis Digital (2024), Kelompok 3</span>
+        <span><strong>Pembaruan:</strong> 23 November 2026</span>
+      </div>
+    </div>
+  </header>
+
+  <nav class="doc-nav" aria-label="Navigasi dokumen">
+    <div class="container">
+      <ul>
+        <li><a href="#justifikasi">Justifikasi Pilihan</a></li>
+        <li><a href="#ringkasan-celah">Ringkasan &amp; Celah Pasar</a></li>
+        <li><a href="#profil-kompetitor">10 Kompetitor</a></li>
+        <li><a href="#matriks-fitur">Matriks Fitur</a></li>
+        <li><a href="#peta-posisi">Peta Posisi</a></li>
+        <li><a href="#swot-mvp">SWOT &amp; Cetak Biru MVP</a></li>
+        <li><a href="#referensi">Referensi</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main id="konten-utama" class="container">
+    <div class="kpi-grid" aria-label="Ringkasan temuan kompetitor">
+      <div class="kpi-card">
+        <span class="kpi-value">10 Kompetitor</span>
+        <span class="kpi-label">7 pemain global (USD) dan 3 platform kesehatan mental Indonesia</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">&gt;87% Celah</span>
+        <span class="kpi-label">Treatment gap kesehatan jiwa Indonesia; depresi tertinggi usia 15-24 (SKI 2023)</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">USD 36-108/thn</span>
+        <span class="kpi-label">Tarif langganan berbayar pesaing jurnal global di luar jangkauan pelajar</span>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-value">&lt;60 Detik</span>
+        <span class="kpi-label">Target beban interaksi malam agar kebiasaan bertahan melewati minggu pertama</span>
+      </div>
+    </div>
+
+    <article>
+      <section id="justifikasi" aria-labelledby="h-justifikasi">
+        <h2 id="h-justifikasi">1. Justifikasi Pemilihan Arah Produk: Mengapa Model Daylio (#4)?</h2>
+        <p>Pada matriks seleksi Fase 2, persoalan pengingat peregangan layar (#5, skor 4.70) dan estimasi kalori makanan lokal (#7, skor 4.55) memang menempati dua peringkat teratas berdasarkan bobot pasar dan B2B/B2C. Kendati demikian, memilih arah pengembangan produk menuntut pembacaan atas keunggulan eksekusi nyata dan keterpaduan fitur dalam satu kebiasaan harian yang paling ringan dijaga konsistensinya.</p>
+        <p>Oleh sebab itu, saya memutuskan membawa <strong>Masalah #4 (Meredakan Cemas dan Overthinking Malam Hari lewat Micro-Journaling ala Daylio)</strong> ke tahap riset kompetitor dan pengembangan prototipe atas tiga pertimbangan mendasar berikut:</p>
+
+        <div class="card-grid-3">
+          <div class="editorial-card">
+            <h3>1. Kelayakan MVP Tertinggi (Skor 5/5)</h3>
+            <p>Pelacak emosi berbasis ikon dan curhat singkat berjalan utuh di peramban modern (web atau PWA) memakai penyimpanan lokal privat (IndexedDB/localStorage) serta pengenalan suara bawaan (Web Speech API). Pengembang dapat mengirim prototipe cepat tanpa biaya server bulanan, tanpa keharusan melatih model AI pembaca piring makanan, dan tanpa integrasi kalender rapat kantor.</p>
+          </div>
+
+          <div class="editorial-card">
+            <h3>2. Daya Gabung Lintas Masalah Harian</h3>
+            <p>Arsitektur pencatatan satu menit ala Daylio menjadi wadah alami yang merangkum empat masalah Fase 2 sekaligus dalam satu sesi pukul 22.00-23.30: memilih ikon emosi &amp; melakukan <em>brain-dump</em> cemas malam (#4), menandai pemicu fisik/kafein/tidur berbasis N-of-1 (#3), memarkir tugas esok pagi untuk memutus begadang layar (#6), serta satu baris syukur mikro (#10).</p>
+          </div>
+
+          <div class="editorial-card">
+            <h3>3. Pijakan Ilmiah dan Urgensi Lokal</h3>
+            <p>Data SKI 2023 Kementerian Kesehatan RI mencatat prevalensi depresi tertinggi pada usia 15 hingga 24 tahun (2%, di atas nasional 1,4%) dengan kesenjangan pengobatan melampaui 87%. Secara klinis, menulis terstruktur (Sohal et al., 2022) dan intervensi sesaat ringan beban di ponsel pintar (O'Driscoll et al., 2025) terbukti membantu menurunkan gejala distres dan kecemasan.</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="ringkasan-celah" aria-labelledby="h-celah">
+        <h2 id="h-celah">2. Ringkasan Eksekutif &amp; Peta Celah Pasar (Market Void) Indonesia</h2>
+        <p>Pasar aplikasi jurnal dan pelacak suasana hati sebenarnya sangat ramai di tingkat global, sedangkan di Indonesia ekosistem layanan kesehatan mental tumbuh pesat dari sisi konseling psikolog daring. Namun ketika keduanya disandingkan dengan rutinitas pukul 22.00 hingga 01.00 mahasiswa dan pekerja muda Indonesia, justru terlihat jurang yang sangat jelas antara dua kutub yang berseberangan.</p>
+
+        <div class="card-grid-2">
+          <div class="editorial-card">
+            <h3>Kutub A: Aplikasi Pelacak &amp; Jurnal Global</h3>
+            <p>Pemain global didominasi aplikasi berbahasa Inggris dengan harga berlangganan dalam dolar AS, mulai dari <strong>USD 35,99/tahun</strong> (Daylio) hingga <strong>USD 107,99/tahun</strong> atau sekitar Rp1,7 juta (Rosebud). Produk yang ringan seperti Daylio sangat nyaman diketuk dalam 30 detik, namun berhenti di pencatatan pasif tanpa panduan mengurai pikiran yang kalut menjelang tidur. Sebaliknya, produk yang mendalam seperti Rosebud atau Day One menuntut biaya mahal, menulis paragraf panjang, atau memproses curahan sensitif di server AI luar negeri.</p>
+          </div>
+
+          <div class="editorial-card">
+            <h3>Kutub B: Platform Kesehatan Mental Lokal Indonesia</h3>
+            <p>Pelopor lokal seperti <strong>Riliv</strong>, <strong>Bicarakan.id</strong>, dan <strong>KALM</strong> berfokus pada layanan konseling psikolog berlisensi (berkisar <strong>Rp50.000 hingga Rp549.000 per sesi</strong>) dan perpustakaan meditasi audio. Model tersebut penting untuk penanganan klinis, tetapi terasa terlalu berat baik dari segi biaya maupun komitmen waktu bagi anak muda yang sekadar butuh merapikan kepala sebelum tidur setiap malam.</p>
+          </div>
+        </div>
+
+        <div class="void-callout">
+          <h3>Celah Pasar yang Dibidik (The Market Void)</h3>
+          <p>Belum tersedia aplikasi web atau PWA berbahasa Indonesia yang memadukan <strong>kecepatan ketuk ikon ala Daylio (&lt;30 detik)</strong> dengan <strong>protokol pereda cemas malam 60 detik (<em>brain-dump</em> teks atau suara)</strong>, <strong>korelasi pemicu harian personal</strong>, serta <strong>arsitektur privat <em>local-first</em> tanpa wajib akun</strong> yang dapat membawa ringkasan pola 14 hari menuju konsultasi psikolog lokal bila dibutuhkan.</p>
+        </div>
+      </section>
+
+      <section id="profil-kompetitor" aria-labelledby="h-profil">
+        <h2 id="h-profil">3. Profil &amp; Matriks Perbandingan 10 Kompetitor Utama</h2>
+        <p>Audit berikut memetakan tujuh tolok ukur global yang paling sering dijadikan rujukan oleh pengguna muda serta tiga pemain lokal utama Indonesia. Seluruh tarif mencerminkan harga publik yang tercatat pada dokumentasi produk dan toko aplikasi periode 2024 hingga 2026.</p>
+
+        <div tabindex="0" role="region" aria-labelledby="cap-kompetitor" class="table-wrapper">
+          <table>
+            <caption id="cap-kompetitor">Perbandingan 10 Kompetitor Langsung dan Tidak Langsung (7 Global &amp; 3 Lokal Indonesia)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Kompetitor</th>
+                <th scope="col">Model &amp; Tarif Riil</th>
+                <th scope="col">Kekuatan Utama</th>
+                <th scope="col">Kelemahan untuk Pasar Indonesia</th>
+                <th scope="col">Ancaman</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="highlight-row">
+                <th scope="row">Daylio <span class="comp-cat">Global &middot; Micro-Diary</span></th>
+                <td data-label="Model &amp; Tarif Riil">Freemium. Bulanan ~USD 4,99/bln; Tahunan ~USD 35,99/thn (uji coba 7 hari); Lifetime ~USD 59,99 (sering tersembunyi saat langganan aktif).</td>
+                <td data-label="Kekuatan Utama">Check-in suasana hati dan ikon aktivitas kurang dari 30 detik, 2.000+ ikon kustom, ekspor PDF, kunci PIN, dan grafik stabilitas tren jangka panjang.</td>
+                <td data-label="Kelemahan untuk Pasar Indonesia">Pencatatan pasif tanpa panduan mengurai cemas malam; kritik pengguna soal pergeseran harga ke langganan tahunan serta sinkronisasi lintas perangkat yang kaku.</td>
+                <td data-label="Ancaman"><span class="status-badge threat-high">Tinggi (Acuan)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Finch <span class="comp-cat">Global &middot; Self-Care Pet</span></th>
+                <td data-label="Model &amp; Tarif Riil">Gratis dermawan; Finch Plus ~USD 9,99/bln atau ~USD 69,99/thn (promo sesekali ~USD 39,99/thn).</td>
+                <td data-label="Kekuatan Utama">Retensi Gen Z tinggi lewat hewan virtual, menggabungkan kebiasaan kecil, refleksi malam, pernapasan, dan suara pengantar tidur.</td>
+                <td data-label="Kelemahan untuk Pasar Indonesia">Estetika gamifikasi yang imut dapat terasa kekanak-kanakan bagi mahasiswa/pekerja yang sedang menghadapi stres serius; berbahasa Inggris.</td>
+                <td data-label="Ancaman"><span class="status-badge threat-med">Sedang-Tinggi</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Stoic. <span class="comp-cat">Global &middot; Reflective Routine</span></th>
+                <td data-label="Model &amp; Tarif Riil">Gratis dasar; Premium ~USD 6,99/bln atau ~USD 39,99/thn; Premium + AI ~USD 12,99/bln atau ~USD 99,99/thn.</td>
+                <td data-label="Kekuatan Utama">Alur persiapan pagi dan refleksi malam terstruktur, ekspor Therapy Notes, pemblokir aplikasi pengganggu, serta kunci biometrik.</td>
+                <td data-label="Kelemahan untuk Pasar Indonesia">Dominan pada ekosistem Apple, nuansa filsafat Stoa terasa berat saat lelah, tarif paket refleksi AI mendekati Rp1,6 juta/tahun, antarmuka Inggris.</td>
+                <td data-label="Ancaman"><span class="status-badge threat-med">Sedang</span></td>
+              </tr>
+              <tr>
+                <th scope="row">How We Feel <span class="comp-cat">Global &middot; Yale Nonprofit</span></th>
+                <td data-label="Model &amp; Tarif Riil"><strong>100% Gratis</strong> (didukung hibah/donasi nirlaba, tanpa langganan maupun pembelian dalam aplikasi).</td>
+                <td data-label="Kekuatan Utama">Roda 144 nuansa emosi dari Yale Center for Emotional Intelligence, strategi regulasi video 1 menit, penyimpanan lokal privat, fitur check-in teman.</td>
+                <td data-label="Kelemahan untuk Pasar Indonesia">144 istilah emosi berbahasa Inggris justru membebani pengguna Indonesia yang lelah tengah malam; belum menyediakan pencatatan suara atau konteks lokal.</td>
+                <td data-label="Ancaman"><span class="status-badge threat-med">Sedang-Tinggi</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Reflectly <span class="comp-cat">Global &middot; Prompted Journal</span></th>
+                <td data-label="Model &amp; Tarif Riil">Gratis terbatas; Premium ~USD 9,99/bln atau kisaran USD 47,99 hingga 59,99/thn.</td>
+                <td data-label="Kekuatan Utama">Desain visual bersih dan hangat, alur tanya jawab harian yang mendorong pengguna membangun kebiasaan check-in singkat.</td>
+                <td data-label="Kelemahan untuk Pasar Indonesia">Banyak ulasan pengguna menilai klaim kecerdasan buatannya terasa seperti templat pertanyaan statis; selisih nilai berbayar dinilai tipis.</td>
+                <td data-label="Ancaman"><span class="status-badge threat-low">Rendah-Sedang</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Rosebud <span class="comp-cat">Global &middot; AI CBT Coach</span></th>
+                <td data-label="Model &amp; Tarif Riil">Gratis sangat terbatas; Rosebud Bloom USD 12,99/bln atau USD 107,99/thn (tersedia diskon pelajar).</td>
+                <td data-label="Kekuatan Utama">Jurnal percakapan AI berbasis kerangka CBT, mendukung suara dan teks, memori jangka panjang lintas entri untuk menandai pola pikir berulang.</td>
+                <td data-label="Kelemahan untuk Pasar Indonesia">Biaya tahunan setara ~Rp1,7 juta di luar daya beli mayoritas pelajar Indonesia; catatan sensitif dikirim ke server LLM cloud.</td>
+                <td data-label="Ancaman"><span class="status-badge threat-med">Sedang</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Day One <span class="comp-cat">Global &middot; Long-Form Diary</span></th>
+                <td data-label="Model &amp; Tarif Riil">Gratis dasar; Silver USD 49,99/thn (sinkronisasi multi-perangkat, media, ekspor PDF); Gold USD 74,99/thn (ringkasan AI).</td>
+                <td data-label="Kekuatan Utama">Standar emas enkripsi <em>end-to-end</em>, kebijakan eksplisit menolak melatih model AI dengan isi jurnal pengguna, dukungan multi-buku harian.</td>
+                <td data-label="Kelemahan untuk Pasar Indonesia">Format halaman kosong panjang kerap memicu keengganan menulis saat seseorang merasa cemas dan lelah pada malam hari.</td>
+                <td data-label="Ancaman"><span class="status-badge threat-low">Rendah</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Riliv <span class="comp-cat">Lokal &middot; Meditasi &amp; Psikolog</span></th>
+                <td data-label="Model &amp; Tarif Riil">Freemium (konten <em>Riliv Hening</em> sebagian gratis); konseling daring mulai Rp50.000 hingga ratusan ribu rupiah per sesi.</td>
+                <td data-label="Kekuatan Utama">Rekam jejak kuat di Indonesia, ratusan konten meditasi audio berbahasa Indonesia, akses langsung ke psikolog berlisensi.</td>
+                <td data-label="Kelemahan untuk Pasar Indonesia">Berorientasi pada terapi terjadwal dan audio terpandu, sehingga tidak menyediakan <em>micro-journaling</em> ikon serta korelasi pemicu cepat ala Daylio.</td>
+                <td data-label="Ancaman"><span class="status-badge threat-med">Sedang (Komplementer)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Bicarakan.id <span class="comp-cat">Lokal &middot; Konseling Klinis</span></th>
+                <td data-label="Model &amp; Tarif Riil">Konseling daring Rp249.000-Rp349.000/jam; tatap muka Rp399.000-Rp549.000/sesi (e-journaling &amp; latihan napas gratis sebagai pelengkap).</td>
+                <td data-label="Kekuatan Utama">Kurasi psikolog klinis tepercaya serta fitur catatan emosional pelengkap bagi klien sebelum atau sesudah sesi konsultasi.</td>
+                <td data-label="Kelemahan untuk Pasar Indonesia">Inti bisnis bertumpu pada sesi konseling berbayar tinggi; modul jurnal berfungsi sebagai pendukung sekunder tanpa analitik pemicu cepat.</td>
+                <td data-label="Ancaman"><span class="status-badge threat-low">Rendah-Sedang (Komplementer)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">KALM <span class="comp-cat">Lokal &middot; Chat Konseling</span></th>
+                <td data-label="Model &amp; Tarif Riil">Paket konseling teks/video mulai ~Rp99.000 (paket singkat) hingga Rp350.000-Rp500.000+ per paket berdurasi.</td>
+                <td data-label="Kekuatan Utama">Menurunkan rasa sungkan berkat layanan konseling berbasis chat asinkron maupun video dengan konselor berbahasa Indonesia.</td>
+                <td data-label="Kelemahan untuk Pasar Indonesia">Tetap berbentuk layanan terapi berbayar per paket, belum menjadi alat refleksi harian ringan biaya rendah sebelum seseorang siap berkonsultasi.</td>
+                <td data-label="Ancaman"><span class="status-badge threat-low">Rendah (Komplementer)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Bedah Mendalam Empat Kelompok Benchmark Utama</h3>
+        <p>Untuk menghindari kesalahan desain yang berulang pada aplikasi populer, empat ringkasan berikut merangkum pelajaran operasional dari ulasan pengguna serta model monetisasi masing-masing kelompok pesaing.</p>
+
+        <div class="accordion-group">
+          <details open>
+            <summary><span class="summary-title">Battlecard 1: Daylio (Acuan Langsung Micro-Journaling &amp; Pelajaran Monetisasi)</span></summary>
+            <div class="details-body">
+              <p>Keberhasilan Daylio bertumpu pada satu prinsip sederhana: memangkas friksi menulis menjadi ketukan ikon suasana hati dan label aktivitas harian dalam hitungan detik. Pengguna merasa sukses mengisi rekam harian bahkan ketika energi mental mereka sedang habis.</p>
+              <p>Namun dua celah besar muncul dari pengalaman penggunanya. Pertama, sifat Daylio yang pasif mencatat korelasi membuat pengguna tetap sendirian menghadapi pikiran yang berputar saat jam tidur; mengetahui bahwa suasana hati memburuk pada hari Senin tidak langsung memberi langkah menenangkan diri di pukul 23.00. Kedua, pergeseran dari pembelian sekali bayar menuju langganan tahunan (~USD 35,99) serta paket seumur hidup yang tersembunyi memicu kekecewaan di kalangan pengguna lama. Produk kita wajib mempertahankan kecepatan ketuk Daylio, lalu menambahkan alur penenang malam 60 detik sekaligus menjaga transparansi harga tanpa jebakan langganan.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="summary-title">Battlecard 2: How We Feel (Standar Gratis Nirlaba &amp; Beban Kosakata Bahasa Inggris)</span></summary>
+            <div class="details-body">
+              <p>Dikembangkan bersama Yale Center for Emotional Intelligence, How We Feel menjadi ancaman unik karena tersedia 100% gratis dengan kualitas antarmuka tinggi, pendekatan ilmiah 4 kuadran emosi (energi &times; rasa nyaman), dan penyimpanan lokal privat di perangkat.</p>
+              <p>Keunggulan kita terhadap model ini terletak pada konteks bahasa dan momen kritis malam hari. Memilih satu kata dari 144 nuansa emosi bahasa Inggris (seperti membedakan <em>apprehensive</em>, <em>uneasy</em>, dan <em>overwhelmed</em>) menuntut tenaga kognitif tambahan saat seseorang lelah mengantuk. Prototipe lokal dapat memadatkan spektrum awal menjadi 5 sampai 6 kondisi akrab berbahasa Indonesia dengan fokus praktis memisahkan kecemasan kendali besok dan gangguan di luar kendali.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="summary-title">Battlecard 3: Finch &amp; Stoic. (Retensi Kebiasaan vs Kedalaman Refleksi)</span></summary>
+            <div class="details-body">
+              <p>Finch membuktikan betapa kuatnya efek keterikatan emosional lewat hewan virtual untuk mendorong mahasiswa check-in beruntun, sedangkan Stoic. menunjukkan daya tarik pengelompokan rutinitas pagi/malam plus fitur ekspor <em>Therapy Notes</em> bagi psikolog.</p>
+              <p>Kita mengambil pelajaran terbaik dari keduanya tanpa ikut meniru kelemahannya: membawa struktur penutupan hari malam yang terarah serta fitur ringkasan siap konsultasi ala Stoic., namun tampil dalam desain tenang dewasa yang nyaman dibuka pukul 23.00 tanpa gamifikasi anak-anak yang mencolok seperti pada Finch.</p>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="summary-title">Battlecard 4: Riliv, Bicarakan.id, &amp; KALM (Posisi Jembatan Praterapi)</span></summary>
+            <div class="details-body">
+              <p>Memasuki ranah kesehatan mental tanpa izin praktik psikolog menuntut batas produk yang jujur. Platform lokal seperti Riliv, Bicarakan.id, dan KALM sudah memiliki jaringan psikolog klinis terverifikasi yang dibutuhkan pengguna dengan gangguan berat.</p>
+              <p>Daripada bersaing merebut pasar konseling berbayar Rp50.000 hingga Rp549.000 per sesi, produk kita menempati tahap hulu (<em>pre-clinical self-regulation</em>) setiap hari. Ekspor PDF satu halaman berisi pola pemicu, frekuensi cemas malam, dan jam tidur dua minggu terakhir justru menjadikan produk kita jembatan awal sebelum pengguna menemui psikolog di platform lokal tersebut.</p>
+            </div>
+          </details>
+        </div>
+      </section>
+
+      <section id="matriks-fitur" aria-labelledby="h-fitur">
+        <h2 id="h-fitur">4. Matriks Fitur Mendalam (Feature-by-Feature Matrix)</h2>
+        <p>Perbandingan berikut menguji tujuh kemampuan inti yang dibutuhkan pengguna muda Indonesia saat mengalami kecemasan malam, keluhan pemicu harian, dan penundaan jam tidur.</p>
+
+        <div tabindex="0" role="region" aria-labelledby="cap-fitur" class="table-wrapper">
+          <table>
+            <caption id="cap-fitur">Perbandingan Kemampuan Inti Kompetitor vs Produk Pilihan Royhan (MVP)</caption>
+            <thead>
+              <tr>
+                <th scope="col">Dimensi Kemampuan</th>
+                <th scope="col">Daylio</th>
+                <th scope="col">How We Feel</th>
+                <th scope="col">Finch</th>
+                <th scope="col">Stoic.</th>
+                <th scope="col">Rosebud</th>
+                <th scope="col">Riliv</th>
+                <th scope="col" class="col-target">Produk Royhan (MVP)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Check-in Ikon &lt;30 Detik</th>
+                <td data-label="Daylio"><span class="status-badge status-yes">Ada</span></td>
+                <td data-label="How We Feel"><span class="status-badge status-yes">Ada</span></td>
+                <td data-label="Finch"><span class="status-badge status-yes">Ada</span></td>
+                <td data-label="Stoic."><span class="status-badge status-partial">Sebagian</span></td>
+                <td data-label="Rosebud"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Riliv"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Produk Royhan (MVP)" class="col-target"><span class="status-badge status-yes">Ada (Inti)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Alur Brain-Dump Malam Teks/Suara</th>
+                <td data-label="Daylio"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="How We Feel"><span class="status-badge status-partial">Sebagian</span></td>
+                <td data-label="Finch"><span class="status-badge status-partial">Sebagian</span></td>
+                <td data-label="Stoic."><span class="status-badge status-yes">Ada</span></td>
+                <td data-label="Rosebud"><span class="status-badge status-yes">Ada</span></td>
+                <td data-label="Riliv"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Produk Royhan (MVP)" class="col-target"><span class="status-badge status-yes">Ada (60 dtk)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Korelasi Pemicu Harian (N-of-1)</th>
+                <td data-label="Daylio"><span class="status-badge status-partial">Sebagian</span></td>
+                <td data-label="How We Feel"><span class="status-badge status-partial">Sebagian</span></td>
+                <td data-label="Finch"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Stoic."><span class="status-badge status-partial">Sebagian</span></td>
+                <td data-label="Rosebud"><span class="status-badge status-yes">Ada (AI)</span></td>
+                <td data-label="Riliv"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Produk Royhan (MVP)" class="col-target"><span class="status-badge status-yes">Ada (Lokal)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Bahasa &amp; Konteks Lokal Indonesia</th>
+                <td data-label="Daylio"><span class="status-badge status-partial">Sebagian</span></td>
+                <td data-label="How We Feel"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Finch"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Stoic."><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Rosebud"><span class="status-badge status-partial">Sebagian</span></td>
+                <td data-label="Riliv"><span class="status-badge status-yes">Ada</span></td>
+                <td data-label="Produk Royhan (MVP)" class="col-target"><span class="status-badge status-yes">Ada (Native)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Privasi Local-First Tanpa Akun Wajib</th>
+                <td data-label="Daylio"><span class="status-badge status-yes">Ada</span></td>
+                <td data-label="How We Feel"><span class="status-badge status-yes">Ada</span></td>
+                <td data-label="Finch"><span class="status-badge status-partial">Sebagian</span></td>
+                <td data-label="Stoic."><span class="status-badge status-partial">Sebagian</span></td>
+                <td data-label="Rosebud"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Riliv"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Produk Royhan (MVP)" class="col-target"><span class="status-badge status-yes">Ada (100%)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Ekspor Ringkasan 1 Halaman Psikolog</th>
+                <td data-label="Daylio"><span class="status-badge status-partial">Sebagian</span></td>
+                <td data-label="How We Feel"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Finch"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Stoic."><span class="status-badge status-yes">Ada</span></td>
+                <td data-label="Rosebud"><span class="status-badge status-partial">Sebagian</span></td>
+                <td data-label="Riliv"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Produk Royhan (MVP)" class="col-target"><span class="status-badge status-yes">Ada (Siap PDF)</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Harga Terjangkau &lt;Rp30.000/bulan</th>
+                <td data-label="Daylio"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="How We Feel"><span class="status-badge status-yes">Ada (Gratis)</span></td>
+                <td data-label="Finch"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Stoic."><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Rosebud"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Riliv"><span class="status-badge status-no">Tidak</span></td>
+                <td data-label="Produk Royhan (MVP)" class="col-target"><span class="status-badge status-yes">Ada (Freemium)</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="peta-posisi" aria-labelledby="h-posisi">
+        <h2 id="h-posisi">5. Peta Posisi Kompetitif (Positioning Quadrant)</h2>
+        <p>Pemetaan dua sumbu di bawah menimbang faktor penentu keberhasilan bagi pengguna cemas malam hari: <strong>Beban Interaksi</strong> pada sumbu horizontal dan <strong>Kedalaman Regulasi Aktif serta Konteks Indonesia</strong> pada sumbu vertikal.</p>
+
+        <figure class="quadrant-figure">
+          <div class="quadrant-stage" role="img" aria-label="Peta kuadran posisi kompetitif yang menempatkan Produk Royhan (MVP) pada kuadran kanan atas dengan beban interaksi di bawah 60 detik serta regulasi aktif berkonteks Indonesia.">
+            <div class="quadrant-target-zone" aria-hidden="true"></div>
+            <div class="quadrant-axis-x" aria-hidden="true"></div>
+            <div class="quadrant-axis-y" aria-hidden="true"></div>
+
+            <span class="axis-label axis-top">Regulasi Aktif &amp; Konteks Indonesia Tinggi</span>
+            <span class="axis-label axis-bottom">Pencatatan Pasif / Konteks Global Generik</span>
+            <span class="axis-label axis-left">Beban Tinggi (Menulis Panjang / Klinis)</span>
+            <span class="axis-label axis-right">Beban Sangat Rendah (&lt;60 Detik)</span>
+
+            <span class="q-node is-hero pt-royhan">Produk Royhan (MVP Target)</span>
+            <span class="q-node pt-howwefeel">How We Feel</span>
+            <span class="q-node pt-finch">Finch</span>
+            <span class="q-node pt-stoic">Stoic.</span>
+            <span class="q-node is-direct pt-daylio">Daylio</span>
+            <span class="q-node pt-reflectly">Reflectly</span>
+            <span class="q-node pt-riliv">Riliv</span>
+            <span class="q-node pt-bicarakan">Bicarakan.id</span>
+            <span class="q-node pt-kalm">KALM</span>
+            <span class="q-node pt-rosebud">Rosebud</span>
+            <span class="q-node pt-dayone">Day One</span>
+          </div>
+          <figcaption>
+            <strong>Gambar 1: Peta Posisi Kompetitif 10 Aplikasi vs Produk Target.</strong> Kuadran kanan atas menjadi area kosong strategis: Riliv, Bicarakan.id, dan KALM mendominasi kuadran kiri atas lewat sesi terapi berbayar; Daylio dan Reflectly kuat pada kecepatan input di kuadran kanan bawah namun pasif dalam regulasi emosi malam; sedangkan Day One serta Rosebud meminta beban teks panjang dan biaya tinggi di sisi kiri.
+          </figcaption>
+        </figure>
+      </section>
+
+      <section id="swot-mvp" aria-labelledby="h-swot">
+        <h2 id="h-swot">6. Analisis SWOT, Strategi Diferensiasi, &amp; Cetak Biru MVP</h2>
+        <p>Evaluasi kekuatan dan risiko berikut disusun realistis agar tim tetap objektif menghadapi raksasa global gratis seperti How We Feel serta pemain berbiaya besar seperti Daylio dan Finch.</p>
+
+        <div class="swot-grid">
+          <div class="swot-card swot-strength">
+            <h3>Kekuatan (Strengths)</h3>
+            <ul>
+              <li>Beban interaksi sangat rendah (&lt;60 detik) berdasar arsitektur ikon Daylio, ramah dipakai saat lelah tengah malam.</li>
+              <li>Berjalan penuh di peramban (<em>local-first</em>) dengan biaya infrastruktur mendekati nol dan privasi tinggi tanpa wajib login.</li>
+              <li>Bahasa serta tag pemicu asli Indonesia (kafein sore, tugas menumpuk, macet, kurang tidur, gulir layar malam).</li>
+            </ul>
+          </div>
+
+          <div class="swot-card swot-weakness">
+            <h3>Kelemahan (Weaknesses)</h3>
+            <ul>
+              <li>Kesediaan membayar aplikasi jurnal di kalangan mahasiswa Indonesia masih perlu dibuktikan langsung melalui survei lapangan.</li>
+              <li>Aplikasi web belum dapat memblokir aplikasi media sosial lain secara paksa di level sistem operasi.</li>
+              <li>Fitur Web Speech API (curhat suara) memiliki variasi dukungan antar-peramban seluler tertentu sehingga butuh cadangan ketik 3 kalimat.</li>
+            </ul>
+          </div>
+
+          <div class="swot-card swot-opportunity">
+            <h3>Peluang (Opportunities)</h3>
+            <ul>
+              <li>Kesenjangan layanan kesehatan mental &gt;87% pada SKI 2023 membuka kebutuhan besar atas regulasi emosi mandiri berbiaya rendah.</li>
+              <li>Integrasi mulus empat masalah harian Fase 2 (#4, #3, #6, #10) dalam satu ritual penutupan malam 1 menit.</li>
+              <li>Posisi jembatan ke psikolog lokal lewat fitur ekspor ringkasan 1 halaman untuk dibawa ke Riliv, Bicarakan.id, atau konselor kampus.</li>
+            </ul>
+          </div>
+
+          <div class="swot-card swot-threat">
+            <h3>Ancaman (Threats)</h3>
+            <ul>
+              <li>How We Feel menyediakan antarmuka sangat matang secara gratis penuh berkat dana hibah nirlaba.</li>
+              <li>Daylio dapat meluncurkan modul panduan refleksi malam kapan saja dengan basis pengguna jutaan orang.</li>
+              <li>Risiko pengabaian pasca-minggu pertama bila grafik wawasan awal belum muncul dalam 7 hari pemakaian pertama.</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3>Empat Pilar Diferensiasi Produk &amp; Cetak Biru MVP</h3>
+        <div class="card-grid-2">
+          <div class="editorial-card">
+            <h3>Pilar 1 &amp; 2: Alur Check-in 60 Detik &amp; Protokol Malam</h3>
+            <ul class="mvp-list">
+              <li><strong>Langkah 1 (15 detik):</strong> Pilih 1 dari 5 ikon kondisi emosi utama + intensitas + tanda pemicu cepat (kopi sore, kurang tidur, keluhan maag/pusing, tenggat, gulir media sosial).</li>
+              <li><strong>Langkah 2 (30 detik, opsional):</strong> Mode <em>Brain-Dump</em> malam suara/teks memisahkan kekhawatiran menjadi dua keranjang: <em>Bisa Diurus Besok Pagi</em> (otomatis diparkir jadi 1 langkah kecil esok) dan <em>Di Luar Kendali Malam Ini</em>.</li>
+              <li><strong>Langkah 3 (15 detik):</strong> Pilihan satu baris apresiasi diri mikro (#10) lalu tombol tutup layar.</li>
+            </ul>
+          </div>
+
+          <div class="editorial-card">
+            <h3>Pilar 3 &amp; 4: Wawasan N-of-1 &amp; Monetisasi Transparan</h3>
+            <ul class="mvp-list">
+              <li><strong>Korelasi Hari ke-7:</strong> Menampilkan hubungan nyata antar-pemicu (misalnya skor cemas malam saat minum kopi di atas pukul 16.00 atau tidur lewat pukul 00.00).</li>
+              <li><strong>Privasi Lokal + Cadangan Terenkripsi:</strong> Semua entri tersimpan di IndexedDB perangkat; opsi ekspor JSON/PDF 1 halaman siap dibawa berkonsultasi.</li>
+              <li><strong>Model Harga Tanpa Kejutan:</strong> Pencatatan dasar dan mode cemas malam gratis selamanya. Paket Supporter Rp19.000/bulan atau beli putus sekali bayar Rp99.000 untuk analitik N-of-1 lanjutan, pustaka pemantik CBT ringan, dan ekspor PDF klinis.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="guardrail-box">
+          <h3>Pagar Etis dan Batasan Produk Non-Klinis</h3>
+          <p>Setiap halaman aplikasi dan ringkasan ekspor wajib mencantumkan keterangan eksplisit bahwa alat ini berfungsi sebagai catatan observasi mandiri serta regulasi stres ringan sehari-hari, terpisah dari layanan diagnosis medis maupun psikoterapi klinis. Apabila pengguna mencatat gejala distres berat berkepanjangan secara berturut-turut, sistem wajib menampilkan pintasan tenang menuju layanan konseling kampus, psikolog berlisensi, serta layanan dukungan psikologis resmi di Indonesia.</p>
+        </div>
+      </section>
+
+      <section id="referensi" aria-labelledby="h-referensi">
+        <h2 id="h-referensi">7. Sumber Riset &amp; Referensi Tervalidasi</h2>
+        <p>Seluruh landasan ilmiah pada dokumen ini merujuk artikel jurnal dengan metadata DOI yang terverifikasi Crossref dari riset Fase 2 serta data resmi harga dan fitur produk kompetitor per 2024 hingga 2026.</p>
+
+        <div class="accordion-group">
+          <details open>
+            <summary><span class="summary-title">Rujukan Jurnal Ilmiah Tervalidasi Crossref &amp; SKI 2023 (11 Artikel DOI + SKI 2023)</span></summary>
+            <div class="details-body">
+              <ol class="ref-list">
+                <li>Sohal, M., Singh, P., Dhillon, B. S., &amp; Gill, H. S. (2022). Efficacy of journaling in the management of mental illness: a systematic review and meta-analysis. <em>Family Medicine and Community Health</em>, 10(1), e001154. <a href="https://doi.org/10.1136/fmch-2021-001154" target="_blank" rel="noopener noreferrer">https://doi.org/10.1136/fmch-2021-001154</a></li>
+                <li>O'Driscoll, C., O'Reilly, S., Jaremba, A. J., Nolte, T., &amp; Shaikh, M. (2025). Smartphone-Based Mindfulness and Mentalization Ecological Momentary Interventions for Common Mental Health Problems: Pilot Randomized Controlled Trial. <em>JMIR Mental Health</em>, 12, e79296. <a href="https://doi.org/10.2196/79296" target="_blank" rel="noopener noreferrer">https://doi.org/10.2196/79296</a></li>
+                <li>Casanova, A., Vives-Mestres, M., Donoghue, S., Mian, A., &amp; Martin, P. R. (2022). An observational study of self-reported migraine triggers and prospective evaluation of the relationships with occurrence of attacks enabled by a smartphone application (App). <em>Headache</em>, 62(10), 1406-1415. <a href="https://doi.org/10.1111/head.14328" target="_blank" rel="noopener noreferrer">https://doi.org/10.1111/head.14328</a></li>
+                <li>Peris, F., Donoghue, S., Torres, F., Mian, A., &amp; Wober, C. (2016). Towards improved migraine management: Determining potential trigger factors in individual patients. <em>Cephalalgia</em>, 37(5), 452-463. <a href="https://doi.org/10.1177/0333102416649761" target="_blank" rel="noopener noreferrer">https://doi.org/10.1177/0333102416649761</a></li>
+                <li>Hill, V. M., Rebar, A. L., Ferguson, S. A., Shriane, A. E., &amp; Vincent, G. E. (2022). Go to bed! A systematic review and meta-analysis of bedtime procrastination correlates and sleep outcomes. <em>Sleep Medicine Reviews</em>, 66, 101697. <a href="https://doi.org/10.1016/j.smrv.2022.101697" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.smrv.2022.101697</a></li>
+                <li>Hill, V. M., Ferguson, S. A., Rebar, A. L., Meaklim, H., &amp; Vincent, G. E. (2025). A randomised pilot trial for bedtime procrastination: Examining the efficacy and feasibility of REST-O. <em>Sleep Medicine</em>, 129, 306-315. <a href="https://doi.org/10.1016/j.sleep.2025.02.043" target="_blank" rel="noopener noreferrer">https://doi.org/10.1016/j.sleep.2025.02.043</a></li>
+                <li>Khou, M. A., Sahrani, R., &amp; Marella, B. (2024). Gambaran revenge bedtime procrastination pada mahasiswa. <em>Provitae: Jurnal Psikologi Pendidikan</em>, 17(1), 39-51. <a href="https://doi.org/10.24912/provitae.v17i1.29995" target="_blank" rel="noopener noreferrer">https://doi.org/10.24912/provitae.v17i1.29995</a></li>
+                <li>Diniz, G., Korkes, L., Tristao, L. S., Pelegrini, R., Bellodi, P. L., &amp; Bernardo, W. M. (2023). The effects of gratitude interventions: a systematic review and meta-analysis. <em>einstein (Sao Paulo)</em>, 21, eRW0371. <a href="https://doi.org/10.31744/einstein_journal/2023RW0371" target="_blank" rel="noopener noreferrer">https://doi.org/10.31744/einstein_journal/2023RW0371</a></li>
+                <li>Fuller, C., Marin-Dragu, S., Iyer, R. S., &amp; Meier, S. M. (2025). A Mobile App-Based Gratitude Intervention's Effect on Mental Well-Being in University Students: Randomized Controlled Trial. <em>JMIR mHealth and uHealth</em>, 13, e53850. <a href="https://doi.org/10.2196/53850" target="_blank" rel="noopener noreferrer">https://doi.org/10.2196/53850</a></li>
+                <li>Royani, I., Syafitri, K., Hamzah, P. N., Kanang, I. L. D., &amp; Mokhtar, S. (2024). Hubungan GERD dengan Konsentrasi Belajar Mahasiswa Angkatan 2021. <em>Fakumi Medical Journal</em>. <a href="https://doi.org/10.33096/fmj.v4i3.410" target="_blank" rel="noopener noreferrer">https://doi.org/10.33096/fmj.v4i3.410</a></li>
+                <li>Ashari, A. N., Yuniati, Y., &amp; Murti, I. S. (2021). Hubungan tingkat stres dengan kejadian dispepsia fungsional pada mahasiswa FK Unmul. <em>Jurnal Kesehatan Tambusai</em>. <a href="https://doi.org/10.31004/jkt.v2i2.1826" target="_blank" rel="noopener noreferrer">https://doi.org/10.31004/jkt.v2i2.1826</a></li>
+                <li>Kementerian Kesehatan Republik Indonesia (2024). Laporan Survei Kesehatan Indonesia (SKI) 2023 (prevalensi depresi usia 15-24 tahun sebesar 2% vs nasional 1,4% dan <em>treatment gap</em> di atas 87%).</li>
+              </ol>
+            </div>
+          </details>
+
+          <details>
+            <summary><span class="summary-title">Dokumentasi Produk &amp; Tarif Resmi 10 Kompetitor (2024-2026)</span></summary>
+            <div class="details-body">
+              <ol class="ref-list">
+                <li><strong>Daylio:</strong> Situs resmi &amp; daftar paket App Store / Play Store (<a href="https://daylio.net/" target="_blank" rel="noopener noreferrer">daylio.net</a>) - model freemium, ~USD 4,99/bln, ~USD 35,99/thn, serta ulasan transisi harga lifetime.</li>
+                <li><strong>Finch:</strong> Situs resmi Finch Care (<a href="https://finchcare.com/" target="_blank" rel="noopener noreferrer">finchcare.com</a>) - paket Plus USD 9,99/bln &amp; USD 69,99/thn.</li>
+                <li><strong>Stoic.:</strong> Situs resmi (<a href="https://www.getstoic.com/" target="_blank" rel="noopener noreferrer">getstoic.com</a>) - tingkat Premium USD 6,99/bln (USD 39,99/thn) dan Premium + AI USD 12,99/bln (USD 99,99/thn).</li>
+                <li><strong>How We Feel:</strong> Organisasi nirlaba How We Feel Project (<a href="https://howwefeel.org/" target="_blank" rel="noopener noreferrer">howwefeel.org</a>) - 100% gratis bersama Yale Center for Emotional Intelligence.</li>
+                <li><strong>Reflectly:</strong> Situs resmi &amp; daftar in-app purchase (<a href="https://reflectly.app/" target="_blank" rel="noopener noreferrer">reflectly.app</a>) - paket tahunan USD 47,99-59,99/thn.</li>
+                <li><strong>Rosebud:</strong> Situs resmi Rosebud Journal (<a href="https://www.rosebud.app/" target="_blank" rel="noopener noreferrer">rosebud.app</a>) - paket Bloom USD 12,99/bln atau USD 107,99/thn.</li>
+                <li><strong>Day One:</strong> Situs resmi Day One App (<a href="https://dayoneapp.com/" target="_blank" rel="noopener noreferrer">dayoneapp.com</a>) - tingkat Silver USD 49,99/thn dan Gold USD 74,99/thn.</li>
+                <li><strong>Riliv:</strong> Platform meditasi &amp; konseling Indonesia (<a href="https://riliv.co/" target="_blank" rel="noopener noreferrer">riliv.co</a>) - Riliv Hening freemium dan sesi konseling mulai Rp50.000.</li>
+                <li><strong>Bicarakan.id:</strong> Layanan psikologi klinis Indonesia (<a href="https://bicarakan.id/" target="_blank" rel="noopener noreferrer">bicarakan.id</a>) - tarif konseling daring Rp249.000-Rp349.000/jam dan tatap muka Rp399.000-Rp549.000/sesi.</li>
+                <li><strong>KALM:</strong> Layanan konseling chat &amp; video (<a href="https://www.getkalm.com/" target="_blank" rel="noopener noreferrer">getkalm.com</a>) - paket konseling berdurasi mulai ~Rp99.000 hingga Rp500.000+.</li>
+              </ol>
+            </div>
+          </details>
+        </div>
+      </section>
+    </article>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Dokumen Fase 3 &middot; Muhammad Royhan AFN (NIM 12010224130039) &middot; Kelompok 3 Bisnis Digital 2024</span>
+      <span>Terkait: <a href="../phase-2-seleksi/riset-dan-seleksi-royhan.html">Fase 2 HTML</a> &middot; <a href="../phase-2-seleksi/hasil-riset-royhan.md">Instrumen Survei</a> &middot; <a href="../../projects/royhan/README.md">Workspace Royhan</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const btn = document.getElementById("theme-toggle");
+      if (!btn) return;
+      const mq = window.matchMedia("(prefers-color-scheme: dark)");
+      let mode = "system";
+
+      const render = () => {
+        root.classList.remove("theme-light", "theme-dark");
+        if (mode === "light") {
+          root.classList.add("theme-light");
+          btn.textContent = "Mode Tampilan: Terang";
+          btn.setAttribute("aria-pressed", "true");
+        } else if (mode === "dark") {
+          root.classList.add("theme-dark");
+          btn.textContent = "Mode Tampilan: Gelap";
+          btn.setAttribute("aria-pressed", "true");
+        } else {
+          const current = mq.matches ? "Gelap" : "Terang";
+          btn.textContent = `Mode Tampilan: Sistem (${current})`;
+          btn.setAttribute("aria-pressed", "false");
+        }
+      };
+
+      btn.addEventListener("click", () => {
+        if (mode === "system") {
+          mode = mq.matches ? "light" : "dark";
+        } else if (mode === "dark") {
+          mode = "light";
+        } else {
+          mode = "system";
+        }
+        render();
+      });
+
+      mq.addEventListener("change", () => {
+        if (mode === "system") render();
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>

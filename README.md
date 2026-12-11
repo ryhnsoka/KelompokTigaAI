@@ -1,85 +1,143 @@
-# Kelompok 3 — Proyek Bisnis Berbasis Vibe Coding
-> Mata Kuliah: Bisnis Digital (2024)
+# RAPiKAN — Full-Stack Website (Kelompok Tiga AI)
 
-Repositori kolaboratif untuk eksplorasi ide bisnis, seleksi model bisnis *sustainable*, dan pengembangan prototipe berbasis *vibe coding* menggunakan *harness agent* (AI coding assistant).
+> **Satu aplikasi untuk semua urusan administrasi pribadimu.** Bayar sekali Rp25.000, milik selamanya — tanpa langganan, tanpa iklan.
 
----
+Website **full-stack** RAPiKAN — *winning product* pilihan Kelompok Tiga AI (mata kuliah Bisnis Digital, dibangun
+dengan *vibe coding*). Dibangun dengan **Next.js 14 (App Router) + Prisma/PostgreSQL**, **siap deploy ke Vercel**,
+dan tetap bisa berjalan tanpa database (*mode memori*). **Produk yang dikirim adalah website responsif
+mobile-friendly — bukan APK / aplikasi Android.**
 
-## 👥 Anggota Kelompok & Ruang Kerja
-
-| No | Nama | NIM | Ruang Kerja Proyek | Fokus Ide Bisnis |
-|:--:|:---|:---:|:---|:---|
-| 1 | **Muhammad Royhan AFN** | 12010224130039 | [`projects/royhan/`](projects/royhan/) | Habit & Health Tracking |
-| 2 | **Malvin Manuel Wibowo** | 12010224120008 | [`projects/malvin/`](projects/malvin/) | Campus Life & Student Budgeting |
-| 3 | **Muhammad Zaky Iqbal Habibi** | 12010224140064 | [`projects/iqbal/`](projects/iqbal/) | RapiKan (Personal Administration) |
-| 4 | **Adiyatma Pratama** | 12010224140059 | [`projects/tama/`](projects/tama/) | Smart Grocery & Household Management |
-| 5 | **Aufa Nur Falah** | 12010224130027 | [`projects/aufa/`](projects/aufa/) | BagiRata (AI Split-Bill & Receipt Scanner) |
+Arsip riset kelas (`research/`, `projects/`) tetap dipertahankan sebagai dokumentasi.
 
 ---
+
+## 🗺️ Peta Website
+
+| Halaman | URL | Fungsi |
+|:--|:--|:--|
+| 🏠 **Beranda** | `/` | Landing page penjualan: 6 modul, privasi, harga sekali bayar, FAQ, SEO (JSON-LD). |
+| 💳 **Pembelian** | `/beli` | Alur beli berbasis database: buat pesanan → bayar (QRIS/transfer) → kirim bukti → cek status → terima kode lisensi. |
+| 🔐 **Admin** | `/admin` | Dashboard verifikasi pembelian (login token) → terbitkan kode lisensi `RK-XXXX-XXXX`. |
+| ✨ **Akses** | `/akses?kode=...` | Validasi kode lisensi via API → buka aplikasi web responsif (`/app/index.html`). |
+| 📱 **Aplikasi Web** | `/app/index.html` | Aplikasi RAPiKAN (coba gratis): 6 modul, kalender, kunci PIN, enkripsi AES-GCM, ekspor CSV/ICS/PDF, cadangan JSON. Data di `localStorage` perangkat. |
+
+> 📌 **STATUS LENGKAP (sudah / belum / instruksi AI):** lihat [`docs/STATUS.md`](docs/STATUS.md). Baca dulu sebelum mengubah proyek agar tidak mengulang pekerjaan.
+
+## 🏗️ Arsitektur & API
+
+```text
+src/
+├── app/
+│   ├── page.jsx              # Landing (/)
+│   ├── beli/page.jsx         # Pembelian (/beli) — client component, panggil API
+│   ├── admin/page.jsx        # Dashboard admin (/admin) — login token
+│   ├── akses/page.jsx        # Akses web app (/akses) — validasi kode lisensi
+│   ├── layout.jsx            # Root layout (font, manifest, metadata)
+│   ├── globals.css           # Seluruh style (neo-brutalism Y2K)
+│   └── api/
+│       ├── health/route.js            # GET  — status app + mode penyimpanan
+│       ├── config/route.js            # GET  — harga, rekening, WhatsApp
+│       ├── purchases/route.js         # POST — buat pesanan
+│       ├── purchases/[id]/route.js    # GET  — cek status pesanan
+│       ├── purchases/[id]/proof/route.js # POST — kirim bukti (gambar/catatan)
+│       ├── admin/purchases/route.js   # GET  — daftar pesanan (token admin)
+│       ├── admin/verify/route.js      # POST — verifikasi/tolak (token admin)
+│       └── licenses/check/route.js    # POST — cek kode lisensi
+├── lib/
+│   ├── prisma.js             # Singleton PrismaClient (null tanpa DATABASE_URL)
+│   ├── store.js              # Abstraksi penyimpanan: Prisma ↔ fallback memori
+│   ├── config.js             # Konfigurasi pembelian dari env (placeholder default)
+│   └── api.js                # Helper respons & auth token admin
+prisma/schema.prisma          # Skema: model Purchase (pesanan, bukti, lisensi)
+public/                       # Aset statis: aplikasi RapiKan (public/app/), manifest, sw, icons
+│   └── app/index.html        #   Aplikasi web responsif (PWA) — produk utama
+scripts/smoke-test.mjs        # Uji otomatis alur API + akses web (npm run smoke)
+docs/STATUS.md                # 📌 Catatan status: sudah/belum + panduan AI (baca dulu!)
+```
+
+Status pesanan: `menunggu_pembayaran` → `menunggu_verifikasi` → `terverifikasi` (kode lisensi diterbitkan) / `ditolak`.
+
+## 🗄️ Database (Opsional — Tetap Bisa Jalan Tanpanya)
+
+Aplikasi memakai **Prisma + PostgreSQL**. Tanpa `DATABASE_URL`, pesanan tersimpan di **memori** (hilang saat
+restart) — cukup untuk demo. Untuk data permanen:
+
+1. Buat database Postgres gratis: **Vercel Postgres / Neon / Supabase**.
+2. Salin `.env.example` → `.env.local`, isi `DATABASE_URL=postgresql://...`.
+3. Terapkan skema: `npm run db:push` (atau `npx prisma db push`).
+4. Selesai — `/api/health` akan menampilkan `database: "postgres (prisma)"` dan badge "Database aktif" muncul di `/beli` dan `/admin`.
+
+## 🚀 Menjalankan Secara Lokal
+
+```bash
+npm install          # otomatis menjalankan prisma generate
+npm run dev          # http://localhost:3000
+```
+
+- Tanpa database: langsung jalan (mode memori).
+- Kredensial pembelian diatur lewat env (lihat `.env.example`): `WHATSAPP_ADMIN`, `REKENING_*`, `HARGA_IDR`, `ADMIN_TOKEN`.
+- Uji alur penuh: `npm run build && npm start`, lalu di terminal lain `npm run smoke`.
+
+## ▲ Deploy ke Vercel
+
+1. Push repo ini ke GitHub (sudah), lalu buka [vercel.com/new](https://vercel.com/new) → import repo `KelompokTigaAI`.
+2. Vercel **otomatis mendeteksi Next.js** — tidak perlu konfigurasi build.
+3. (Opsional tapi disarankan) Tambahkan Environment Variables di Project Settings:
+   - `DATABASE_URL` — koneksi Postgres (bisa lewat tab Storage → Vercel Postgres)
+   - `ADMIN_TOKEN` — token dashboard admin (jangan pakai `admin-demo` di produksi!)
+   - `WHATSAPP_ADMIN`, `REKENING_*` — kredensial pembayaran sungguhan
+4. Jika memakai database: jalankan `npx prisma db push` sekali ke DATABASE_URL produksi (dari mesin lokal).
+5. Deploy — selesai. Setiap push ke `main` otomatis deploy ulang.
+
+> Versi statis lama untuk GitHub Pages sudah digantikan oleh versi full-stack ini (satu sumber kebenaran).
 
 ## 📁 Struktur Repositori
 
 ```text
 KelompokTigaAI/
-├── .gitignore              # Proteksi dependencies (node_modules), cache, & file rahasia (.env)
-├── README.md               # Dokumentasi utama kelompok
-├── AGENTS.md               # Panduan harness agent global
+├── package.json            # Next.js 14 + Prisma (build: prisma generate && next build)
+├── next.config.mjs         # Konfigurasi Next.js
+├── jsconfig.json           # Alias path @/*
+├── .env.example            # Contoh environment variables
+├── prisma/schema.prisma    # Skema database (model Purchase)
+├── src/                    # Source code full-stack (lihat "Arsitektur & API")
+├── public/                 # Aset statis yang dilayani Vercel
+│   ├── app/index.html      #   Aplikasi RapiKan (PWA)
+│   ├── manifest.json sw.js icons/
+├── README.md · AGENTS.md   # Dokumentasi manusia + panduan AI agent
 │
-├── research/               # Dokumentasi & arsip riset ide bisnis
-│   ├── phase-1-50-ide/     # 50 ide awal (10 ide per anggota)
-│   └── phase-2-seleksi/    # Pendalaman & seleksi 1 ide paling sustain per anggota
-│
-└── projects/               # Workspace coding masing-masing anggota (Folder Isolation)
-    ├── royhan/             # Workspace & prototipe Royhan
-    ├── malvin/             # Workspace & prototipe Malvin
-    ├── iqbal/              # Workspace & prototipe Iqbal
-    ├── tama/               # Workspace & prototipe Tama
-    └── aufa/               # Workspace & prototipe Aufa
+├── projects/               # 📦 ARSIP — prototipe per anggota + analisis winning product
+└── research/               # 📦 ARSIP — riset bisnis (50 ide → seleksi → kompetitor)
 ```
+
+## 💼 Model Bisnis: One-Time Purchase
+
+- **Harga:** Rp25.000, dibayar satu kali di awal — tidak ada langganan/paket FREE vs PLUS.
+- **Semua 6 modul** terbuka penuh; pembaruan versi tidak perlu bayar ulang selama dipelihara.
+- **Pesanan & lisensi dikelola database**: buat pesanan → kirim bukti → admin verifikasi → kode lisensi `RK-XXXX-XXXX` diterbitkan.
+- **Data pengguna aplikasi** tetap tersimpan di perangkat pembeli (privacy by design).
+
+## 👥 Anggota Kelompok
+
+| No | Nama | NIM | Peran | Arsip Ide |
+|:--:|:---|:---:|:---|:---|
+| 1 | **Muhammad Royhan AFN** | 12010224130039 | — | Habit & Health Tracking |
+| 2 | **Malvin Manuel Wibowo** | 12010224120008 | — | Fokus (Perencana Tugas) |
+| 3 | **Muhammad Zaky Iqbal Habibi** | 12010224140064 | **RapiKan** — produk terpilih | RapiKan (Administrasi Pribadi) |
+| 4 | **Adiyatma Pratama** | 12010224140059 | — | Smart Grocery & Household |
+| 5 | **Aufa Nur Falah** | 12010224130027 | — | BagiRata (AI Split-Bill) |
+
+Dasar pemilihan produk: [`projects/penentuan-winning-product/README.md`](projects/penentuan-winning-product/README.md) (RapiKan skor 4.43/5.00 — peringkat #1).
+
+## 🔀 Alur Kerja Git
+
+1. **Clone:** `git clone https://github.com/ryhnsoka/KelompokTigaAI.git` → `npm install`
+2. **Branch:** kerja di `work/<nama>` — jangan commit langsung ke `main` tanpa review.
+3. **Commit:** format `feat(nama): deskripsi singkat` → buka Pull Request ke `main`.
+4. Dilarang keras meng-commit `.env`, API key, token, atau kredensial apa pun.
 
 ---
 
-## 🚀 Panduan Alur Kerja Git (Untuk Anggota Tim)
-
-Untuk menjaga repositori tetap rapi dan **mencegah terjadinya merge conflict**, seluruh anggota wajib mengikuti aturan:
-
-### 1. Pertama Kali Mengambil Repositori (Clone)
-```bash
-git clone https://github.com/ryhnsoka/KelompokTigaAI.git
-cd KelompokTigaAI
-```
-
-### 2. Mulai Bekerja (Tarik Update Terbaru & Pindah ke Branch Sendiri)
-Sebelum mulai ngoding setiap hari, pastikan branch lokalmu up-to-date:
-```bash
-# Pastikan berada di branch kerja masing-masing (misal: work/malvin)
-git checkout work/nama-kamu   # atau git checkout -b work/nama-kamu jika belum ada
-
-# Ambil update terbaru dari main
-git pull origin main
-```
-
-### 3. Vibe Coding dengan Harness Agent
-- Kerjakan prototipe kamu **hanya di dalam folder `projects/<nama-kamu>/`**.
-- Pastikan agent AI membaca file `projects/<nama-kamu>/AGENTS.md`.
-
-### 4. Menyimpan & Mengunggah Perubahan (Commit & Push)
-Setelah selesai mengerjakan fitur:
-```bash
-# Cek perubahan file
-git status
-
-# Simpan perubahan
-git add projects/nama-kamu/
-git commit -m "feat(nama-kamu): deskripsi singkat fitur yang dibuat"
-
-# Push ke branch sendiri
-git push origin work/nama-kamu
-```
-
-### 5. Buat Pull Request (PR)
-1. Buka repositori di browser: [GitHub KelompokTigaAI](https://github.com/ryhnsoka/KelompokTigaAI).
-2. Klik tombol **"Compare & pull request"**.
-3. Pastikan arah merge adalah dari `work/<nama-kamu>` menuju `main`.
-4. Beri judul PR dan jelaskan apa saja yang dibuat, lalu klik **"Create pull request"**.
-5. Admin akan mereview dan melakukan merge ke branch `main`.
+<div align="center">
+<sub>Dibangun dengan vibe coding oleh Kelompok Tiga AI · Bisnis Digital 2024 · Next.js + Prisma · Deploy-ready Vercel</sub>
+</div>
