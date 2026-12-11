@@ -1,0 +1,14 @@
+{
+  "name": "bagirata",
+  "version": "2.0.0",
+  "private": true,
+  "description": "BagiRata — web app patungan adil dengan OCR struk, klaim item, QRIS, dan lisensi lifetime sekali bayar.",
+  "scripts": {
+    "dev": "node scripts/serve.cjs",
+    "test": "node --test tests",
+    "license": "node scripts/generate-license.cjs"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  }
+}

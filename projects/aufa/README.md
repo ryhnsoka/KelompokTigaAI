@@ -1,69 +1,188 @@
-# Workspace Proyek: Aufa Nur Falah
-> Mata Kuliah: Bisnis Digital (2024) — Kelompok 3
+# BagiRata — Patungan Adil, Tanpa Drama
 
-## 👤 Informasi Mahasiswa
-- **Nama:** Aufa Nur Falah
-- **NIM:** 12010224130027
-- **Kategori Bidang:** Sosialisasi, Acara, & Komunitas
-- **Winning Product:** **BagiRata (FairSplit AI)** — *Zero-Friction AI Receipt Scanner & Collaborative Split-Bill Web App*
-- **Dokumen Riset Terkait:**
-  - 10 Ide Awal (Tahap 1): [research/phase-1-50-ide/ide-41-50-aufa.txt](../../research/phase-1-50-ide/ide-41-50-aufa.txt)
-  - Seleksi Ide (Tahap 2): [research/phase-2-seleksi/seleksi-aufa.md](../../research/phase-2-seleksi/seleksi-aufa.md)
-  - Analisis Kompetitor Lengkap (Tahap 3): [research/phase-3-competitor-analysis/kompetitor-produk-aufa.md](../../research/phase-3-competitor-analysis/kompetitor-produk-aufa.md)
+> Tugas Proyek Vibe Coding — Bisnis Digital 2024, Kelompok 3
+> **Aufa Nur Falah** · NIM 12010224130027
+
+BagiRata adalah web app untuk membagi tagihan makan bersama secara adil. Satu orang memotret struk, teman-teman cukup membuka link untuk mengklaim menu mereka, lalu pembagian — termasuk PB1, service charge, dan diskon — dihitung proporsional dan presisi.
+
+Aplikasi berupa **static SPA + satu Vercel Function** untuk verifikasi lisensi. Tidak butuh database dan tidak butuh login.
 
 ---
 
-## 🏆 Penentuan 1 Winning SaaS: BagiRata (FairSplit AI)
+## Model Bisnis: Satu Kali Bayar (Lifetime)
 
-Dari 10 ide yang dieksplorasi di kategori komunitas dan sosialisasi, **BagiRata** terpilih sebagai *winning application* dengan alasan:
-1. **Masalah Nyata & Frekuensi Tinggi:** Terjadi berulang kali setiap minggu pada mahasiswa dan anak muda ketika nongkrong, makan bersama, atau acara kelompok.
-2. **Viral Loop Alami (CAC Rendah):** 1 orang yang menalangi tagihan membagikan link ke 5–10 orang teman di meja; semua teman langsung menjadi pengguna tanpa friksi download/registrasi.
-3. **Momen Disrupsi Pasar:** Petahana terbesar (*Splitwise*) menuai kritik tajam pengguna akibat pembatasan 3 transaksi/hari di versi gratis, iklan masif, dan keharusan mengunduh aplikasi bagi seluruh anggota.
+BagiRata **tidak memakai langganan, micro-pass, iklan, atau paket B2B**. Model finalnya satu pembayaran:
 
----
+| Item | Keterangan |
+|---|---|
+| Harga | **Rp49.000 sekali bayar** |
+| Akses | Selamanya, termasuk pembaruan versi berikutnya |
+| Pembayaran | Transfer/QRIS manual, diverifikasi admin |
+| Aktivasi | Kode lisensi HMAC-SHA256 yang divalidasi `/api/license` |
+| Mode demo | Fitur inti bisa dicoba; QRIS, ekspor CSV, dan penghapusan banner demo memerlukan lisensi |
 
-## 🔍 Ringkasan Riset Kompetitor & Celah Pasar (*The Gaps*)
-
-Berikut ringkasan kelemahan kompetitor utama dan celah pasar yang diambil oleh **BagiRata**:
-
-| Nama Kompetitor | Kategori | Kelemahan Utama / Pain Point Pengguna | Celah Pasar yang Diambil BagiRata |
-|---|---|---|---|
-| **Splitwise** | Global Incumbent | Batasan ekstrem versi gratis (maks 3 expense/hari), paywall mahal untuk scan struk, wajib install app & wajib bikin akun bagi seluruh anggota. | **100% Web-based tanpa install & tanpa wajib login akun untuk anggota.** AI scan struk dapat diakses dengan mudah dan terjangkau. |
-| **BCA & GoPay Split Bill** | In-App Fintech | *Walled-garden* (hanya bisa sesama nasabah BCA atau sesama GoPay), input menu manual satu per satu tanpa scan struk, tidak bisa split item porsi bersama. | **Agnostik platform:** Bisa dibagikan ke pengguna bank/e-wallet mana pun, scan struk otomatis, dan terintegrasi QRIS universal. |
-| **Line SplitBill** | Chat App Legacy | Terikat pada aplikasi LINE yang tren penggunaannya di kalangan anak muda Indonesia sudah menurun drastis; OCR sering gagal di struk thermal pudar. | Berjalan di web modern dan rekap penagihan langsung terkoneksi ke **WhatsApp** dengan pesan sopan 1-klik. |
-| **Tab / Plates (US Apps)** | Receipt Scanner Global | Dibuat untuk budaya restoran AS (model *tips* persen), gagal mengenali formula pajak restoran Indonesia (**PB1 10%** + **Service Charge 5–7.5%**). | **Lokalisasi penuh:** Perhitungan presisi PB1, service charge, diskon voucher, dan pembulatan nominal Rupiah. |
-| **Kalkulator & Excel Manual** | Konvensional | Memakan waktu lama (10–15 menit), rawan salah hitung, dan membebani satu orang penanggung jawab sendirian. | Memangkas proses hitung menjadi **di bawah 30 detik** dengan *snap & interactive tap claim*. |
+Harga dan detail pembayaran diatur di [`assets/config.js`](assets/config.js). Jangan menaruh secret di file itu — secret hanya lewat environment variable `LICENSE_SECRET`.
 
 ---
 
-## 🚀 Fitur Utama (*Core Features*) BagiRata
+## Fitur
 
-1. 📸 **AI OCR Receipt Scanner:** Foto struk kasir, AI secara otomatis mengekstrak daftar menu, harga satuan, diskon, *service charge*, dan pajak PB1.
-2. 🔗 **Interactive Web Claim Link:** Cukup buat room dan bagikan link/QR ke grup WA. Teman cukup tap menu yang dimakannya (mendukung bagi item porsi bersama seperti pizza/platter).
-3. 💳 **Smart Multi-Payment & QRIS:** Menampilkan nominal tagihan presisi per orang lengkap dengan nomor rekening penanggung tagihan atau tombol scan QRIS.
-4. 💬 **WhatsApp 1-Click Reminder:** Menghasilkan pesan rekapitulasi ramah dan detail per orang yang siap dikirim ke WhatsApp tanpa rasa canggung/sungkan.
+- **Bagi rata otomatis** — sisa rupiah dibagikan dengan metode sisa terbesar agar total selalu pas.
+- **Bagi per item** — setiap peserta hanya membayar item yang diklaim; menu bersama otomatis dibagi.
+- **Pajak & service charge proporsional** — service dihitung dari subtotal, pajak dari subtotal + service, diskon mengurangi total.
+- **OCR struk** — foto struk dibaca di browser dengan Tesseract.js (butuh internet untuk memuat mesin OCR). Hasil selalu bisa dikoreksi manual.
+- **Link & QR klaim** — data sesi dibawa di URL (`#s=...`), jadi teman bisa klaim tanpa akun dan tanpa server.
+- **Klaim balik** — teman mengirim link klaim (`#c=...`) yang bisa diterapkan ke sesi pemilik.
+- **Pembayaran** — QRIS dirender lokal, info rekening/e-wallet, dan rekap WhatsApp 1-klik.
+- **Ekspor CSV, cetak, reset** — ekspor dan QRIS khusus lisensi lifetime.
+- **Data lokal** — sesi disimpan di `localStorage`; tidak ada pelacakan.
 
 ---
 
-## 📂 Struktur Isi Folder `projects/aufa/`
+## Struktur Folder
 
 ```text
 projects/aufa/
-├── README.md               # Dokumentasi workspace, winning SaaS, dan riset kompetitor
-├── AGENTS.md               # Aturan isolasi pengerjaan AI harness agent
-├── index.html              # Dashboard interaktif web (Tabel Penilaian, Riset Pasar, Demo Split Bill)
-├── Laporan_Seleksi_MVP_BagiRata_Aufa.pdf  # Dokumen laporan resmi PDF siap cetak / presentasi
-└── (prototipe aplikasi)    # Pengembangan lanjutan prototipe web BagiRata
+├── index.html                    # Landing page + aplikasi (satu halaman)
+├── bagirata.html                 # Redirect untuk link lama
+├── assets/
+│   ├── app.css                   # Desain responsif + gaya cetak
+│   ├── app.js                    # UI, share/klaim, OCR, lisensi, ekspor
+│   ├── logic.js                  # Logika murni: hitung, parse struk, encode/decode
+│   ├── config.js                 # Harga, kontak admin, rekening, endpoint lisensi
+│   ├── qrcode.min.js             # Generator QR (MIT, di-vendor lokal)
+│   └── favicon.svg
+├── api/
+│   └── license.js                # Vercel Function verifikasi lisensi
+├── scripts/
+│   ├── serve.cjs                 # Server lokal (statis + /api/license)
+│   └── generate-license.cjs      # Generator kode lisensi
+├── tests/
+│   └── logic.test.cjs            # 16 tes logika (node:test)
+├── vercel.json                   # Header keamanan + clean URLs
+├── package.json
+├── README.md
+├── AGENTS.md
+├── laporan-seleksi-bagirata.html # Laporan seleksi MVP (versi web)
+└── Laporan_Seleksi_MVP_BagiRata_Aufa.pdf
 ```
 
 ---
 
-## 📄 Berkas Laporan Resmi & Interaktif
+## Menjalankan Lokal
 
-1. 📑 **Laporan PDF Siap Cetak/Kumpul**: [Laporan_Seleksi_MVP_BagiRata_Aufa.pdf](file:///D:/CODING/KelompokTigaAI/projects/aufa/Laporan_Seleksi_MVP_BagiRata_Aufa.pdf)
-2. 🌐 **Dashboard Interaktif Web & Simulator**: [index.html](file:///D:/CODING/KelompokTigaAI/projects/aufa/index.html) (Buka langsung di browser Chrome/Edge untuk melihat simulasi bagi tagihan dan generator pesan WhatsApp).
+Prasyarat: **Node.js ≥ 18.17**. Tidak ada dependensi npm yang perlu di-install (tanpa `node_modules`).
+
+```bash
+cd projects/aufa
+npm run dev
+# Buka http://localhost:4173
+```
+
+`npm run dev` menjalankan `scripts/serve.cjs`: menyajikan file statis sekaligus endpoint `/api/license` seperti di Vercel.
+
+### Mengaktifkan lisensi lokal
+
+1. Salin `.env.example` menjadi `.env.local`, lalu isi secret:
+
+   ```env
+   LICENSE_SECRET=ganti-dengan-secret-panjang-minimal-16-karakter
+   ```
+
+2. Jalankan ulang `npm run dev`.
+3. Buat kode lisensi:
+
+   ```bash
+   npm run license -- "Nama Pembeli" "INV-001"
+   ```
+
+4. Buka **Aktivasi lisensi** di aplikasi, tempel kode, klik **Aktifkan**.
+
+Tanpa `LICENSE_SECRET`, endpoint mengembalikan status `503` dengan `configured: false` dan aplikasi menampilkan pesan bahwa server lisensi belum dikonfigurasi.
 
 ---
 
-## 🛠️ Panduan Menjalankan & Memulai
-*(Akan dilengkapi dengan tautan demo interaktif prototipe web BagiRata)*
+## Menjalankan Tes
+
+```bash
+cd projects/aufa
+npm test
+# atau: node --test tests
+```
+
+Tes mencakup pembagian rata, proporsional per item, service/pajak/diskon, pembulatan, item tanpa pemesan, parser struk (format titik & koma), roundtrip encode/decode state, serta merge klaim. Semua berjalan tanpa browser.
+
+---
+
+## Konfigurasi
+
+Edit [`assets/config.js`](assets/config.js):
+
+```js
+window.BAGIRATA_CONFIG = {
+  price: 49000,
+  priceLabel: 'Rp49.000',
+  waAdmin: '62xxxxxxxxxx',      // kosong = tombol checkout nonaktif
+  payment: {
+    bank: 'BCA',
+    account: '1234567890',
+    holder: 'Nama Pemilik'
+  },
+  licenseEndpoint: '/api/license'
+};
+```
+
+- `waAdmin` memakai format internasional tanpa `+`/spasi.
+- Detail rekening hanya tampil di modal pembelian; jangan isi data sensitif yang tidak boleh publik.
+- `LICENSE_SECRET` **tidak** boleh dimasukkan ke file ini atau di-commit.
+
+---
+
+## Deploy ke Vercel
+
+1. Import repositori `ryhnsoka/KelompokTigaAI` di Vercel.
+2. Pada **Root Directory**, pilih `projects/aufa`.
+3. **Framework Preset:** `Other`.
+4. **Build Command:** kosongkan. **Output Directory:** `.` (titik).
+5. Tambahkan environment variable:
+   - `LICENSE_SECRET` = secret acak panjang (minimal 16 karakter).
+6. Deploy.
+7. Buat kode lisensi untuk pembeli dari mesin lokal:
+
+   ```bash
+   LICENSE_SECRET="secret-yang-sama-dengan-vercel" node scripts/generate-license.cjs "Nama Pembeli" "INV-001"
+   ```
+
+Secret harus **sama persis** antara generator dan environment Vercel, karena verifikasi memakai HMAC.
+
+Fungsi `api/license.js` otomatis menjadi serverless function di Vercel. Tidak ada konfigurasi routing tambahan yang diperlukan.
+
+---
+
+## Keamanan & Privasi
+
+- Tidak ada database. Data sesi tersimpan di browser pengguna.
+- Link klaim membawa data sesi di URL. Siapa pun yang memiliki link dapat melihat rincian tagihan — bagikan hanya ke orang yang terlibat.
+- Kode lisensi ditandatangani HMAC-SHA256; tanpa `LICENSE_SECRET` kode tidak bisa dipalsukan.
+- Jangan commit `.env`, `.env.local`, atau secret apa pun. `.gitignore` root sudah mengecualikannya.
+- Ekspor CSV dan QRIS adalah fitur lisensi; fitur inti tetap dapat dipakai dalam mode demo.
+
+---
+
+## Keterbatasan yang Diketahui
+
+- **OCR bersifat best-effort.** Akurasi bergantung pada kualitas foto, pencahayaan, dan jenis struk. Mesin OCR diambil dari CDN sehingga memerlukan internet. Selalu periksa harga sebelum menagih.
+- **Pembayaran manual.** Tidak ada payment gateway otomatis; verifikasi dan pengiriman kode lisensi dilakukan admin.
+- **Data tidak tersinkron antar perangkat.** Sesi hidup di `localStorage`; gunakan link klaim untuk berbagi.
+- **Lisensi tersimpan per browser.** Jika berganti perangkat/browser, aktivasi ulang dengan kode yang sama.
+
+---
+
+## Dokumen & Tautan
+
+- Laporan seleksi MVP (web): [`laporan-seleksi-bagirata.html`](laporan-seleksi-bagirata.html)
+- Laporan PDF: [`Laporan_Seleksi_MVP_BagiRata_Aufa.pdf`](Laporan_Seleksi_MVP_BagiRata_Aufa.pdf)
+- Repositori: <https://github.com/ryhnsoka/KelompokTigaAI>
+- Riset kelas (arsip): [`../../research/`](../../research/)
+
+> Catatan: dokumen riset di `research/` masih memakai asumsi model freemium dari tahap awal. Model bisnis **final** yang diimplementasikan adalah lifetime payment seperti dijelaskan di README ini dan di laporan.

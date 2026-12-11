@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BagiRata — Patungan Adil, Tanpa Drama</title>
+  <meta name="description" content="Bagi tagihan makan bareng secara adil: scan struk, klaim menu, hitung pajak PB1 & service charge otomatis, lalu kirim rekap ke WhatsApp. Web app tanpa install, sekali bayar untuk akses lifetime.">
+  <meta name="theme-color" content="#047857">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BagiRata — Patungan Adil, Tanpa Drama">
+  <meta property="og:description" content="Scan struk, klaim menu, dan bagi tagihan secara proporsional. Tanpa install, tanpa langganan.">
+  <meta property="og:locale" content="id_ID">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+<a class="skip" href="#aplikasi">Lewati ke aplikasi</a>
+
+<header class="nav" id="top">
+  <div class="container nav__inner">
+    <a class="logo" href="#beranda" aria-label="BagiRata, ke beranda">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#047857"/><circle cx="11.5" cy="16" r="4.6" fill="#ECFDF5"/><circle cx="20.5" cy="16" r="4.6" fill="#10B981"/></svg>
+      BagiRata
+    </a>
+    <nav aria-label="Menu utama">
+      <ul class="nav__links" id="menu">
+        <li><a href="#aplikasi">Aplikasi</a></li>
+        <li><a href="#fitur">Fitur</a></li>
+        <li><a href="#cara-kerja">Cara Kerja</a></li>
+        <li><a href="#harga">Harga</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </nav>
+    <div class="nav__actions">
+      <span class="badge badge--demo" id="license-badge">Mode demo</span>
+      <a class="btn btn--primary btn--sm nav__cta" href="#aplikasi">Buka Aplikasi</a>
+      <button class="nav__burger" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="beranda">
+    <div class="container hero__grid">
+      <div class="hero__copy">
+        <span class="eyebrow">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/></svg>
+          Sekali bayar, pakai selamanya
+        </span>
+        <h1>Patungan adil. <em>Tanpa drama.</em></h1>
+        <p class="lead">Foto struk, teman-teman klaim menunya, pajak &amp; service charge dibagi proporsional. Rekap siap dikirim ke WhatsApp dalam hitungan detik.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#aplikasi">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            Mulai bagi tagihan
+          </a>
+          <a class="btn btn--ghost" href="#cara-kerja">Lihat cara kerjanya</a>
+        </div>
+        <div class="hero__meta">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Tanpa install aplikasi</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Tanpa langganan</span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Data di perangkatmu</span>
+        </div>
+      </div>
+
+      <article class="receipt" aria-label="Contoh pembagian tagihan">
+        <div class="receipt__top">
+          <div>
+            <div class="receipt__label">Total tagihan</div>
+            <div class="receipt__total">Rp250.000</div>
+          </div>
+          <div style="text-align:right">
+            <div class="receipt__label">4 peserta</div>
+            <span class="badge badge--pending" style="margin-top:.35rem">2 dari 4 lunas</span>
+          </div>
+        </div>
+        <ul class="receipt__rows">
+          <li class="receipt__row"><span class="avatar">A</span><span class="name">Aufa</span><span class="amount">Rp75.000</span><span class="badge badge--paid">Lunas</span></li>
+          <li class="receipt__row"><span class="avatar">A</span><span class="name">Andi</span><span class="amount">Rp65.000</span><span class="badge badge--paid">Lunas</span></li>
+          <li class="receipt__row"><span class="avatar">B</span><span class="name">Budi</span><span class="amount">Rp60.000</span><span class="badge badge--pending">Belum</span></li>
+          <li class="receipt__row"><span class="avatar">S</span><span class="name">Sinta</span><span class="amount">Rp50.000</span><span class="badge badge--pending">Belum</span></li>
+        </ul>
+        <div class="receipt__foot"><span>PB1 10% · Service 5%</span><strong>Adil &amp; transparan</strong></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ APLIKASI ============ -->
+  <section class="section section--white" id="aplikasi">
+    <div class="container">
+      <div class="section__head">
+        <span class="kicker">Ruang kerja</span>
+        <h2>Buat sesi patungan</h2>
+        <p>Masukkan total lalu bagi rata, atau foto struk dan pilih siapa memesan apa. Semua tersimpan di browser ini — bagikan link agar teman bisa klaim sendiri.</p>
+      </div>
+
+      <div class="banner banner--demo" id="demo-banner">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01"/><path d="M10.3 3.9L2.5 18a2 2 0 001.7 3h15.6a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>
+        <div>
+          <strong>Mode demo.</strong> Semua fitur inti bisa dicoba. <a href="#harga" style="text-decoration:underline">Lisensi lifetime</a> membuka QRIS, ekspor, dan menghapus penanda demo.
+        </div>
+        <div class="banner__actions">
+          <button class="btn btn--soft btn--sm" type="button" id="btn-license">Aktivasi lisensi</button>
+        </div>
+      </div>
+
+      <div class="banner banner--info" id="claims-banner" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        <div id="claims-text">Ada klaim dari teman.</div>
+        <div class="banner__actions">
+          <button class="btn btn--primary btn--sm" type="button" id="btn-apply-claims">Terapkan klaim</button>
+          <button class="btn btn--ghost btn--sm" type="button" id="btn-dismiss-claims">Abaikan</button>
+        </div>
+      </div>
+
+      <div class="workspace">
+        <div class="workspace__main">
+          <div class="card">
+            <div class="card__head">
+              <h3>Sesi &amp; peserta</h3>
+              <span class="hint" id="peserta-count">0 peserta</span>
+            </div>
+            <div class="field">
+              <label for="sesi-nama">Nama sesi</label>
+              <input id="sesi-nama" maxlength="40" autocomplete="off" placeholder="Contoh: Makan Malam Jumat">
+            </div>
+            <ul class="rows" id="peserta" aria-label="Daftar peserta"></ul>
+            <form class="field field--inline" id="form-peserta" style="margin-top:.8rem">
+              <div>
+                <label for="p-nama">Nama teman</label>
+                <input id="p-nama" maxlength="30" required autocomplete="off" placeholder="Tambah peserta...">
+              </div>
+              <button class="btn btn--primary" type="submit">Tambah</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card__head">
+              <h3>Tagihan</h3>
+              <span class="hint" id="mode-hint">Dibagi rata</span>
+            </div>
+            <fieldset class="seg">
+              <legend class="sr">Cara membagi</legend>
+              <label><input type="radio" name="mode" value="rata"><span>Bagi rata</span></label>
+              <label><input type="radio" name="mode" value="item"><span>Per item</span></label>
+            </fieldset>
+
+            <div id="panel-rata">
+              <div class="field">
+                <label for="total">Total tagihan (Rp)</label>
+                <input id="total" type="number" min="0" step="1" inputmode="numeric" placeholder="250000">
+                <span class="help">Sisa rupiah dibagikan satu per satu supaya jumlahnya pas.</span>
+              </div>
+            </div>
+
+            <div id="panel-item" hidden>
+              <div class="ocr">
+                <input class="sr" id="ocr-file" type="file" accept="image/*">
+                <label class="ocr__drop" for="ocr-file">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+                  <span><strong>Scan struk (OCR)</strong><span>Foto struk kasir — dibaca otomatis di browser. Butuh internet.</span></span>
+                </label>
+                <p class="status" id="ocr-status" role="status">Format didukung: struk Indonesia (PB1, service, diskon).</p>
+              </div>
+
+              <h4 style="font-size:.8rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:18px 0 4px">Daftar item</h4>
+              <ul class="rows" id="items" aria-label="Daftar item"></ul>
+
+              <form class="field" id="form-item" style="margin-top:.8rem">
+                <div class="fields3">
+                  <div class="field" style="margin:0">
+                    <label for="i-nama">Item</label>
+                    <input id="i-nama" maxlength="40" required autocomplete="off" placeholder="Nasi goreng">
+                  </div>
+                  <div class="field" style="margin:0">
+                    <label for="i-harga">Harga satuan</label>
+                    <input id="i-harga" type="number" min="1" inputmode="numeric" required placeholder="25000">
+                  </div>
+                  <div class="field" style="margin:0">
+                    <label for="i-qty">Jumlah</label>
+                    <input id="i-qty" type="number" min="1" value="1" max="99" inputmode="numeric" required>
+                  </div>
+                </div>
+                <button class="btn btn--ghost" type="submit" style="margin-top:.6rem">Tambah item</button>
+              </form>
+
+              <div class="fields3" style="margin-top:.9rem">
+                <div class="field" style="margin:0">
+                  <label for="service">Service (%)</label>
+                  <input id="service" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="5">
+                </div>
+                <div class="field" style="margin:0">
+                  <label for="pajak">Pajak / PB1 (%)</label>
+                  <input id="pajak" type="number" min="0" max="100" step="0.1" inputmode="decimal" placeholder="10">
+                </div>
+                <div class="field" style="margin:0">
+                  <label for="diskon">Diskon (Rp)</label>
+                  <input id="diskon" type="number" min="0" inputmode="numeric" placeholder="0">
+                </div>
+              </div>
+              <div class="actions">
+                <button class="btn btn--ghost btn--sm" type="button" id="btn-kosong">Kosongkan item</button>
+                <button class="btn btn--ghost btn--sm" type="button" id="btn-claim-all">Tandai semua peserta</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card" id="card-pay">
+            <div class="card__head">
+              <h3>Pembayaran</h3>
+              <span class="badge badge--pro" id="pay-lock-badge">Lifetime</span>
+            </div>
+            <div id="pay-fields">
+              <div class="field">
+                <label for="pay-rekening">Nomor rekening / e-wallet</label>
+                <input id="pay-rekening" maxlength="80" autocomplete="off" placeholder="0812xxxx / 1234567890">
+              </div>
+              <div class="field">
+                <label for="pay-nama">Atas nama</label>
+                <input id="pay-nama" maxlength="60" autocomplete="off" placeholder="Nama penanggung tagihan">
+              </div>
+              <div class="field">
+                <label for="pay-qris">String QRIS (opsional)</label>
+                <textarea id="pay-qris" maxlength="2000" placeholder="Tempel payload QRIS dari aplikasi e-wallet / mobile banking"></textarea>
+                <span class="help">Payload QRIS akan dibuatkan kode QR di halaman klaim teman. Jangan bagikan kode ini ke orang asing.</span>
+              </div>
+              <div class="field">
+                <label for="pay-catatan">Catatan (opsional)</label>
+                <input id="pay-catatan" maxlength="120" placeholder="Contoh: transfer sebelum pulang">
+              </div>
+            </div>
+            <div class="lock" id="pay-lock" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+              <p>QRIS &amp; info pembayaran adalah fitur lisensi lifetime.</p>
+              <button class="btn btn--primary btn--sm" type="button" data-buy>Aktifkan lifetime</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="workspace__side">
+          <div class="card card--accent card--sticky">
+            <div class="card__head">
+              <h3>Yang harus dibayar</h3>
+              <span class="badge badge--pending" id="s-status">0 dari 0 lunas</span>
+            </div>
+            <ul class="rows" id="hasil" aria-label="Nominal per peserta"></ul>
+            <p class="warn" id="warn" hidden></p>
+            <dl class="summary">
+              <div><dt>Total tagihan</dt><dd id="s-total">Rp0</dd></div>
+              <div><dt>Sudah dibayar</dt><dd id="s-paid">Rp0</dd></div>
+              <div><dt>Sisa</dt><dd class="total" id="s-sisa">Rp0</dd></div>
+            </dl>
+            <div class="actions">
+              <button class="btn btn--primary btn--block" type="button" id="btn-share">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg>
+                Bagikan link klaim
+              </button>
+              <button class="btn btn--ghost" type="button" id="btn-qr">Tampilkan QR</button>
+              <button class="btn btn--ghost" type="button" id="btn-copy">Salin rincian</button>
+            </div>
+            <div class="actions">
+              <button class="btn btn--ghost btn--sm" type="button" id="btn-csv">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>
+                Ekspor CSV
+              </button>
+              <button class="btn btn--ghost btn--sm" type="button" id="btn-print">Cetak</button>
+              <button class="btn btn--danger btn--sm" type="button" id="btn-reset">Reset</button>
+            </div>
+            <p class="status" id="aksi-status" role="status"></p>
+            <div id="paybox" hidden></div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FITUR ============ -->
+  <section class="section" id="fitur">
+    <div class="container">
+      <div class="section__head">
+        <span class="kicker">Kenapa BagiRata</span>
+        <h2>Semua yang dibutuhkan untuk patungan</h2>
+        <p>Sederhana untuk dipakai, jelas untuk dipahami, dan adil untuk semua orang di meja.</p>
+      </div>
+      <div class="grid grid--3">
+        <article class="feature">
+          <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v18M3 12h18"/></svg></div>
+          <h3>Bagi rata otomatis</h3>
+          <p>Total dibagi ke semua peserta, sisa rupiah dibagikan agar jumlahnya selalu pas.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg></div>
+          <h3>Klaim per item</h3>
+          <p>Setiap orang hanya membayar yang ia pesan. Menu bersama otomatis dibagi rata.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 12h.01M12 12h.01M15 12h.01M9 16h.01M12 16h.01"/></svg></div>
+          <h3>PB1 &amp; service charge</h3>
+          <p>Pajak dan biaya layanan dihitung proporsional, bukan ditanggung satu orang.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+          <h3>Scan struk lokal</h3>
+          <p>OCR membaca format struk Indonesia: harga, qty, service, PB1, dan diskon.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M10 14a4 4 0 005.7 0l3-3a4 4 0 00-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 00-5.7 0l-3 3a4 4 0 005.7 5.7l1-1"/></svg></div>
+          <h3>Link &amp; QR klaim</h3>
+          <p>Bagikan satu link atau QR. Teman membuka di browser, tanpa install dan tanpa akun.</p>
+        </article>
+        <article class="feature">
+          <div class="feature__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.7 1.8L21.5 17.5l-1.8.7L19 20l-.7-1.8-1.8-.7 1.8-.7z"/></svg></div>
+          <h3>Rekap WhatsApp</h3>
+          <p>Pesan penagihan yang sopan dan transparan, siap dikirim satu klik.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CARA KERJA ============ -->
+  <section class="section section--white" id="cara-kerja">
+    <div class="container">
+      <div class="section__head">
+        <span class="kicker">Alur</span>
+        <h2>Tiga langkah, selesai sebelum es teh habis</h2>
+      </div>
+      <ol class="steps">
+        <li class="step">
+          <span class="step__num" aria-hidden="true">01</span>
+          <div><h3>Buat sesi</h3><p>Isi total atau scan struk, lalu tambahkan teman di meja.</p></div>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">02</span>
+          <div><h3>Bagikan &amp; klaim</h3><p>Kirim link/QR. Teman memilih menu mereka, lalu kirim klaim balik.</p></div>
+        </li>
+        <li class="step">
+          <span class="step__num" aria-hidden="true">03</span>
+          <div><h3>Tagih tanpa canggung</h3><p>Nominal presisi per orang, QRIS, dan rekap WhatsApp siap kirim.</p></div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ HARGA ============ -->
+  <section class="section" id="harga">
+    <div class="container">
+      <div class="section__head">
+        <span class="kicker">Harga</span>
+        <h2>Satu harga. Sekali bayar. Selamanya.</h2>
+        <p>Tidak ada langganan, tidak ada biaya per scan, tidak ada iklan. Bayar sekali untuk mendukung pengembangan dan membuka seluruh fitur.</p>
+      </div>
+      <div class="pricing">
+        <article class="price-card">
+          <span class="badge badge--soft" style="background:rgba(16,185,129,.15);color:#A7F3D0">BagiRata Lifetime</span>
+          <h3 style="margin-top:1rem">Akses penuh, tanpa batas</h3>
+          <p class="price"><span data-price-label>Rp49.000</span> <small>sekali</small></p>
+          <p class="price-note">Bukan per bulan. Bukan per scan. Tanpa perpanjangan.</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Semua fitur pembagian tagihan</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> OCR struk tanpa batas scan</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> QRIS, ekspor CSV, dan cetak</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Pembaruan versi berikutnya</li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg> Tanpa iklan &amp; tanpa langganan</li>
+          </ul>
+          <button class="btn btn--primary btn--block" type="button" data-buy>Beli lifetime — <span data-price-label>Rp49.000</span></button>
+          <p class="fine">Pembayaran manual (QRIS/transfer). Lisensi dikirim setelah pembayaran diverifikasi admin.</p>
+        </article>
+        <div class="pricing__side">
+          <div class="card">
+            <h3>Kenapa sekali bayar?</h3>
+            <p>Patungan itu kebutuhan sesaat. Kami tidak mau menambah tagihan bulanan hanya untuk membagi tagihan. Satu pembayaran, dipakai kapan pun dibutuhkan.</p>
+            <table class="compare">
+              <thead><tr><th>Aspek</th><th>BagiRata</th></tr></thead>
+              <tbody>
+                <tr><td>Biaya</td><td>sekali</td></tr>
+                <tr><td>Langganan</td><td>tidak ada</td></tr>
+                <tr><td>Batas scan</td><td>tanpa batas</td></tr>
+                <tr><td>Iklan</td><td>tidak ada</td></tr>
+                <tr><td>Akses</td><td>selamanya</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="card">
+            <h3>Sudah punya kode?</h3>
+            <p>Aktifkan lisensi yang kamu terima dari admin. Kode disimpan di browser ini.</p>
+            <button class="btn btn--ghost btn--block" type="button" id="btn-license-2" style="margin-top:.8rem">Aktivasi lisensi</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section class="section section--white" id="faq">
+    <div class="container">
+      <div class="section__head">
+        <span class="kicker">FAQ</span>
+        <h2>Pertanyaan yang sering ditanyakan</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>Apakah BagiRata gratis?</summary>
+          <p>Ada mode demo untuk mencoba fitur inti. Untuk membuka QRIS, ekspor, cetak, dan menghapus penanda demo, cukup beli lisensi lifetime satu kali — tanpa langganan.</p>
+        </details>
+        <details>
+          <summary>Apakah teman harus mengunduh aplikasi atau membuat akun?</summary>
+          <p>Tidak. Teman cukup membuka link yang kamu bagikan di browser HP. Tidak ada instalasi dan tidak ada pendaftaran akun.</p>
+        </details>
+        <details>
+          <summary>Bagaimana teman mengklaim menunya?</summary>
+          <p>Mereka membuka link, memilih namanya, lalu mengetuk item yang dipesan. Setelah selesai, mereka mengirim link klaim balik ke kamu (atau via WhatsApp). Kamu menekan “Terapkan klaim” dan nominal otomatis diperbarui.</p>
+        </details>
+        <details>
+          <summary>Apakah data saya disimpan di server?</summary>
+          <p>Tidak. Data sesi tersimpan di localStorage browser kamu. Link klaim membawa data sesi di dalam URL, jadi siapa pun yang punya link bisa melihat rincian tagihan. Jangan bagikan link ke orang yang tidak terlibat.</p>
+        </details>
+        <details>
+          <summary>Apakah pajak PB1 dan service charge dihitung?</summary>
+          <p>Ya. Pada mode per item, service charge dihitung dari subtotal, lalu pajak dihitung dari subtotal + service. Diskon mengurangi total. Pembagian dilakukan proporsional terhadap item yang diklaim.</p>
+        </details>
+        <details>
+          <summary>Bagaimana cara membayar lisensi lifetime?</summary>
+          <p>Klik “Beli lifetime”, lalu kirim bukti pembayaran ke admin melalui WhatsApp. Admin akan mengirim kode lisensi. Setelah diaktifkan, status lifetime tersimpan di browser ini.</p>
+        </details>
+        <details>
+          <summary>Apakah bisa dipakai untuk acara komunitas atau UMKM?</summary>
+          <p>Bisa. Sesi bisa berisi banyak peserta dan item, cocok untuk makan bersama, iuran kegiatan, atau rombongan pelanggan di kafe.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div>
+        <a class="logo" href="#beranda" aria-label="BagiRata">
+          <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#10B981"/><circle cx="11.5" cy="16" r="4.6" fill="#ECFDF5"/><circle cx="20.5" cy="16" r="4.6" fill="#0B1F17"/></svg>
+          BagiRata
+        </a>
+        <p>Patungan adil, transparan, dan praktis untuk semua aktivitas bersama. Dibuat untuk tugas Bisnis Digital 2024 — Kelompok 3.</p>
+      </div>
+      <div>
+        <h3>Produk</h3>
+        <ul>
+          <li><a href="#aplikasi">Aplikasi</a></li>
+          <li><a href="#fitur">Fitur</a></li>
+          <li><a href="#harga">Harga lifetime</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Informasi</h3>
+        <ul>
+          <li><a href="laporan-seleksi-bagirata.html">Laporan seleksi MVP</a></li>
+          <li><a href="https://github.com/ryhnsoka/KelompokTigaAI" target="_blank" rel="noopener">Repositori GitHub</a></li>
+          <li><a href="#aplikasi">Kebijakan data</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__copy">
+      <span>&copy; 2026 BagiRata · Aufa Nur Falah (12010224130027)</span>
+      <span>Dibuat dengan HTML, CSS, dan JavaScript. Tanpa pelacakan.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL: SHARE ============ -->
+<div class="modal" id="modal-share" hidden>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="share-title">
+    <div class="modal__head">
+      <div>
+        <h2 id="share-title">Bagikan sesi</h2>
+        <p>Kirim link ini ke grup WhatsApp. Teman bisa langsung klaim menu.</p>
+      </div>
+      <button class="modal__close" type="button" data-close="modal-share" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="modal__body">
+      <div class="linkbox">
+        <label class="sr" for="share-link">Link klaim</label>
+        <textarea id="share-link" readonly></textarea>
+      </div>
+      <div class="qr" id="share-qr"></div>
+      <p class="note">Link berisi data sesi (nama, item, nominal). Siapa pun yang memilikinya bisa melihat rincian — bagikan hanya ke orang di meja.</p>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--primary" type="button" id="btn-copy-link">Salin link</button>
+      <button class="btn btn--ghost" type="button" id="btn-wa-link">Kirim ke WhatsApp</button>
+      <button class="btn btn--ghost" type="button" id="btn-open-link">Buka sebagai teman</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: LISENSI ============ -->
+<div class="modal" id="modal-license" hidden>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="license-title">
+    <div class="modal__head">
+      <div>
+        <h2 id="license-title">Aktivasi lisensi lifetime</h2>
+        <p>Masukkan kode yang kamu terima setelah pembayaran.</p>
+      </div>
+      <button class="modal__close" type="button" data-close="modal-license" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="modal__body">
+      <div class="field">
+        <label for="license-key">Kode lisensi</label>
+        <input id="license-key" autocomplete="off" spellcheck="false" placeholder="BR1.xxxxx.xxxxx">
+      </div>
+      <p class="status" id="license-status" role="status"></p>
+      <div class="note">Lisensi berlaku selamanya dan tersimpan di browser ini. Jika kamu mengganti browser/perangkat, aktivasi ulang dengan kode yang sama.</div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--primary" type="button" id="btn-activate">Aktifkan</button>
+      <button class="btn btn--ghost" type="button" id="btn-open-buy">Belum punya kode? Beli</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: BELI ============ -->
+<div class="modal" id="modal-buy" hidden>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="buy-title">
+    <div class="modal__head">
+      <div>
+        <h2 id="buy-title">Beli BagiRata Lifetime</h2>
+        <p>Sekali bayar, akses selamanya. Tanpa langganan.</p>
+      </div>
+      <button class="modal__close" type="button" data-close="modal-buy" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="modal__body">
+      <div class="price-line">
+        <strong data-price-label>Rp49.000</strong>
+        <span>satu kali · lifetime</span>
+      </div>
+      <ol class="steps-mini">
+        <li><span class="n">1</span><span>Transfer / QRIS ke rekening admin (lihat detail di bawah).</span></li>
+        <li><span class="n">2</span><span>Kirim bukti pembayaran via WhatsApp. Sertakan nama dan email/nomor yang bisa dihubungi.</span></li>
+        <li><span class="n">3</span><span>Admin mengirim kode lisensi. Masukkan kode di menu “Aktivasi lisensi”.</span></li>
+      </ol>
+      <div class="note" id="buy-bank">Detail pembayaran belum diatur. Hubungi admin melalui tombol di bawah.</div>
+      <div class="note note--warn">Jangan pernah mengirim kode lisensi ke orang lain. Satu lisensi untuk satu pengguna.</div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--primary" type="button" id="buy-wa">Hubungi admin via WhatsApp</button>
+      <button class="btn btn--ghost" type="button" id="btn-license-from-buy">Sudah punya kode</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ MODAL: KLAIM (TEMAN) ============ -->
+<div class="modal modal--full" id="modal-claim" hidden>
+  <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="claim-title">
+    <div class="claim-head">
+      <div>
+        <h2 id="claim-title">Klaim pesananmu</h2>
+        <p id="claim-sesi">Sesi patungan</p>
+      </div>
+      <button class="modal__close" type="button" data-close="modal-claim" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="claim-body">
+      <div class="field">
+        <label for="claim-identity">Saya adalah</label>
+        <select id="claim-identity"></select>
+        <span class="help">Pilih namamu dari daftar peserta. Hubungi penanggung tagihan jika namamu belum ada.</span>
+      </div>
+      <div>
+        <h3 style="font-size:.85rem;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:.5rem">Ketuk menu yang kamu pesan</h3>
+        <ul class="claim-list" id="claim-items"></ul>
+      </div>
+      <p class="note" id="claim-note">Menu yang dimakan bersama bisa diklaim oleh beberapa orang; nominalnya otomatis dibagi.</p>
+    </div>
+    <div class="claim-summary">
+      <div class="claim-summary__inner">
+        <div class="claim-summary__row">
+          <span><strong id="claim-count">0</strong> item dipilih · estimasi bagianmu</span>
+          <strong id="claim-total">Rp0</strong>
+        </div>
+        <div class="actions">
+          <button class="btn btn--primary" type="button" id="btn-send-claim">Kirim klaim via WhatsApp</button>
+          <button class="btn btn--ghost" type="button" id="btn-copy-claim">Salin link klaim</button>
+        </div>
+        <p class="status" id="claim-status" role="status"></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript>
+  <div style="padding:24px;text-align:center;background:#FEF3C7">Aplikasi BagiRata membutuhkan JavaScript. Aktifkan JavaScript di browser untuk memakai kalkulator patungan.</div>
+</noscript>
+
+<script src="assets/qrcode.min.js"></script>
+<script src="assets/logic.js"></script>
+<script src="assets/config.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
