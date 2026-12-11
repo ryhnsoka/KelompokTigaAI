@@ -1,6 +1,52 @@
-# Fokus — Prototipe Perencana Tugas
+# Fokus — Perencana Tugas Mahasiswa
 
-> Proof of concept untuk validasi konsep aplikasi manajemen tugas mahasiswa.
+> Prototipe (proof of concept) aplikasi yang mengubah tumpukan deadline menjadi rencana kerja harian yang konkret.
+
+---
+
+## Tentang Aplikasi
+
+**Fokus** adalah kalender mobile untuk mahasiswa yang tidak berhenti pada menampilkan jadwal, tetapi **memutuskan apa yang harus dikerjakan hari ini**.
+
+Mahasiswa menerima tugas dan pengumuman dari banyak tempat — dijelaskan lisan oleh dosen, mencuat di chat grup, tertempel di papan informasi. Catatan tersebar, atau tidak ada sama sekali. Akibatnya tenggat menumpuk tanpa disadari sampai tinggal beberapa hari, lalu semuanya dikerjakan dengan sistem kebut semalam. Kalender biasa tidak menolong di titik ini: ia menunjukkan bahwa tanggal 5 ada tugas, tetapi tidak memberi tahu **kapan harus mulai** dan **apa yang dikerjakan lebih dulu**.
+
+Fokus menjawab masalah itu dengan tiga gagasan sederhana:
+
+1. **Event dan task diperlakukan berbeda.**
+   Event adalah kegiatan pada waktu tetap (kuliah, rapat, seminar) — ia *mengisi* waktu. Task adalah pekerjaan dengan tenggat — ia *memakan* waktu dan butuh durasi, bukan sekadar tanggal.
+
+2. **Tenggat diubah menjadi komitmen waktu.**
+   Setiap task punya estimasi durasi. Dari deadline, estimasi, dan waktu kosong di antara jadwal kuliah, sistem menyusun **blok kerja** ("Rabu 20.00–22.00") secara otomatis. Pengguna tidak lagi bertanya "kapan saya sempat?", karena jawabannya sudah tersedia.
+
+3. **Penangkapan tugas dibuat semurah mungkin.**
+   Saat dosen menjelaskan tugas, pengguna cukup membuka aplikasi, menekan tombol rekam, dan berbicara. Ucapan diubah menjadi teks lewat fitur pengenalan suara bawaan browser, lalu deadline dipilih lewat chip cepat. Tidak ada formulir panjang, tidak ada biaya AI.
+
+Layar utama aplikasi — **"Hari Ini"** — hanya menampilkan maksimal **tiga** hal yang paling layak dikerjakan. Tujuannya bukan memberi daftar panjang, tetapi menghilangkan rasa kewalahan dan menggantinya dengan satu keputusan yang jelas.
+
+### Masalah yang diselesaikan
+
+| Yang dialami mahasiswa | Yang dilakukan Fokus |
+|---|---|
+| Tugas dari banyak kanal, mudah terlupa | Tangkap cepat lewat suara atau teks, langsung tersimpan |
+| Tenggat terasa jauh, mulai dikerjakan mepet | Tenggat dipecah menjadi blok kerja bertanggal |
+| Bingung harus mengerjakan yang mana | "Hari Ini" memilihkan maksimal tiga prioritas |
+| Estimasi waktu selalu meleset | Estimasi durasi + buffer 20% + penjadwalan ulang |
+| Jadwal kuliah dan tugas bercampur | Event dan blok kerja dipisahkan secara visual |
+| Perencanaan manual butuh disiplin tinggi | Sistem menyusun rencana; pengguna cukup mengeksekusi |
+
+### Untuk siapa
+
+Mahasiswa aktif yang mengambil 5–7 mata kuliah dan terlibat 1–2 organisasi, mencatat tugas secara sporadis, dan sering mengerjakan di menit terakhir.
+
+### Apa yang bukan
+
+Fokus bukan aplikasi to-do serba bisa, bukan pengganti Google Calendar, dan bukan asisten AI. Prototipe ini sengaja dibatasi pada satu hal: **membantu memutuskan dan menjadwalkan pekerjaan akademik**. Fitur di luar itu (sinkronisasi, kolaborasi, statistik) sengaja ditunda sampai konsep intinya terbukti.
+
+### Dasar riset
+
+Desain ini diturunkan dari literatur prokrastinasi akademik, *implementation intentions*, *planning fallacy*, *spacing effect*, dan manajemen waktu. Rincian rujukan ada di bagian **Catatan akademik** di bawah.
+
+---
 
 ## Cara menjalankan
 
