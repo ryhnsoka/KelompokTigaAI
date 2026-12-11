@@ -1,11 +1,11 @@
 # Dari Layar Laptop hingga Meja Makan: Riset Sepuluh Masalah Kesehatan Harian dan Lima Peluang Produk Digital di Indonesia
 
 *Oleh Muhammad Royhan AFN (NIM 12010224130039) · Bisnis Digital (2024), Kelompok 3 · 23 November 2026*  
-*Acuan Tahap 1: [masalah-kesehatan-royhan.md](../phase-1-50-ide/masalah-kesehatan-royhan.md) · Instrumen Lapangan: [hasil-riset-royhan.md](./hasil-riset-royhan.md)*
+*Acuan Tahap 1: [ide-royhan-kesehatan.md](../phase-1-50-ide/ide-royhan-kesehatan.md) · Lanjutan Tahap 3: [riset-kompetitor-royhan.html](../phase-3-competitor-analysis/riset-kompetitor-royhan.html) · Prototipe Web: [Reda (projects/royhan/)](../../projects/royhan/README.md)*
 
 Sebagian besar keluhan kesehatan mahasiswa dan pekerja muda di perkotaan Indonesia jarang muncul sebagai penyakit berat yang langsung membawa seseorang ke ruang gawat darurat. Keluhan itu hadir pelan dalam pola harian yang berulang: tengkuk menegang setelah berjam-jam menatap layar, kebingungan menakar isi piring warteg saat mencoba menjaga berat badan, asam lambung yang tiba-tiba naik menjelang tenggat tugas, hingga kebiasaan menggulir ponsel melewati tengah malam meski kelopak mata sudah berat.
 
-Pada [tahap perumusan awal](../phase-1-50-ide/masalah-kesehatan-royhan.md), saya menghimpun sepuluh persoalan kesehatan, kebugaran, dan kesejahteraan mental yang paling kerap ditemui di kalangan usia 18 hingga 30 tahun. Supaya pilihan produk digital tidak bertumpu pada asumsi pribadi semata, kesepuluh masalah tersebut perlu diuji lebih dulu terhadap dua hal: apakah bukti ilmiahnya memang kokoh, dan apakah celah pasarnya di Indonesia benar-benar masih terbuka ketika dihadapkan pada aplikasi yang sudah beredar saat ini.
+Pada [tahap perumusan awal](../phase-1-50-ide/ide-royhan-kesehatan.md), saya menghimpun sepuluh persoalan kesehatan, kebugaran, dan kesejahteraan mental yang paling kerap ditemui di kalangan usia 18 hingga 30 tahun. Supaya pilihan produk digital tidak bertumpu pada asumsi pribadi semata, kesepuluh masalah tersebut perlu diuji lebih dulu terhadap dua hal: apakah bukti ilmiahnya memang kokoh, dan apakah celah pasarnya di Indonesia benar-benar masih terbuka ketika dihadapkan pada aplikasi yang sudah beredar saat ini.
 
 Untuk menjawabnya, saya menelaah 28 artikel jurnal terverifikasi Crossref (23 studi global terbitan 2016 hingga 2026 dan 5 studi empiris Indonesia), data nasional Survei Kesehatan Indonesia (SKI) 2023 dari Kementerian Kesehatan RI, serta perbandingan fitur dan tarif kompetitor nyata. Dari pembacaan menyeluruh atas sepuluh masalah itulah tampak jelas lima persoalan yang paling relevan untuk diwujudkan menjadi prototipe.
 
@@ -100,11 +100,17 @@ Secara teknis, ini adalah MVP yang paling ringan dibangun karena dapat berjalan 
 
 ---
 
-## Penutup: Menentukan Langkah Berikutnya
+## Keputusan Akhir Seleksi: Menetapkan Masalah #4 (Reda) Menuju Fase 3
 
-Menyatukan hasil telaah 28 artikel tervalidasi dan realitas persaingan lokal menghasilkan simpulan yang jernih. Secara teknis dan kekuatan bukti klinis, **Pengingat Peregangan Layar (#5)** merupakan jalur tercepat menuju prototipe fungsional selama diarahkan ke skema B2B2C agar tidak terjebak perang harga melawan perangkat lunak gratis *open-source*. Apabila fokus bisnis diarahkan ke pasar konsumen langsung (B2C) di Indonesia dengan frekuensi pakai harian dan celah harga yang paling lebar, **Estimasi Kalori Makanan Lokal (#7)** menjadi kandidat terkuat untuk diprioritaskan, disusul **Pelacak Pemicu Keluhan Fisik (#3)** sebagai opsi *niche* dengan kemauan membayar paling konkret.
+Menyatukan hasil telaah 28 artikel tervalidasi dengan realitas persaingan lokal memperlihatkan posisi masing-masing kandidat teratas secara jujur. **Pengingat Peregangan Layar (#5, skor 4.70)** unggul pada bukti klinis, tetapi berhadapan langsung dengan tiga perangkat lunak gratis *open-source* (Stretchly, Workrave, dan BreakTimer) sehingga lebih cocok untuk skema penjualan organisasi (B2B2C). **Estimasi Kalori Makanan Lokal (#7, skor 4.55)** memiliki celah harga B2C paling lebar, namun menuntut kurasi basis data gizi ratusan masakan rumahan agar estimasinya dapat dipercaya.
 
-Seluruh analisis dalam artikel ini masih bertumpu pada riset sekunder dan audit pasar terbuka. Untuk menguji apakah pengguna muda Indonesia benar-benar merasakan keluhan tersebut minimal tiga hari per minggu serta bersedia mencoba prototipe selama tujuh hari, langkah validasi lapangan disiapkan lewat kuesioner 15 pertanyaan (target minimal 50 responden) dan panduan wawancara 8 pertanyaan pada [hasil-riset-royhan.md](./hasil-riset-royhan.md).
+Mempertimbangkan kecepatan eksekusi prototipe web mandiri dan keterpaduan kebiasaan harian pengguna muda Indonesia, pilihan final yang dibawa ke Tahap 3 adalah **Masalah #4: *Micro-Journaling* dan Pelacak Emosi Malam ala Daylio**, yang diwujudkan menjadi prototipe web **Reda**. Ada tiga alasan konkret yang mendasari keputusan ini:
+
+1. **Kelayakan Teknis MVP Tertinggi (Skor 5/5):** Berjalan utuh di peramban perangkat pengguna secara *local-first* memanfaatkan penyimpanan lokal (`localStorage`) dan rekam suara bawaan, bebas biaya server bulanan, dan langsung menjaga privasi isi catatan.
+2. **Merangkum Empat Masalah Harian dalam Satu Ritual Malam:** Satu layar check-in ringkas berdurasi di bawah 60 detik menampung **#4** (ketuk ikon suasana hati dan curhat pengurai cemas), **#3** (tanda pemicu fisik seperti kopi sore, telat makan/maag, sakit kepala, dan kurang tidur untuk melacak korelasi N-of-1), **#6** (memarkir satu langkah kecil untuk besok pagi guna memutus kebiasaan menunda tidur), serta **#10** (satu baris apresiasi diri mikro).
+3. **Kesenjangan Layanan yang Mendesak:** Data SKI 2023 mencatat lebih dari 87% penderita gangguan depresi di Indonesia belum mendapat layanan memadai, dengan prevalensi tertinggi di kelompok usia 15 hingga 24 tahun (2%).
+
+Pemetaan lengkap terhadap 10 kompetitor global dan lokal untuk produk terpilih **Reda** dilanjutkan pada dokumen Fase 3 [riset-kompetitor-royhan.html](../phase-3-competitor-analysis/riset-kompetitor-royhan.html), sedangkan implementasi prototipe webnya berada di [projects/royhan/README.md](../../projects/royhan/README.md).
 
 ---
 

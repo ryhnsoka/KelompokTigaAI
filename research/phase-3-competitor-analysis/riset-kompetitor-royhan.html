@@ -15,6 +15,7 @@
       --ink-light: #1e1d1a;
       --muted-light: #5c574f;
       --accent-light: #1a5c53;
+      --on-accent-light: #ffffff;
       --accent-soft-light: #e5f2ef;
       --accent-ink-light: #113e38;
       --warm-light: #9e5325;
@@ -31,6 +32,7 @@
       --ink-dark: #ede9e0;
       --muted-dark: #aba498;
       --accent-dark: #5ec4b5;
+      --on-accent-dark: #0a1413;
       --accent-soft-dark: #193330;
       --accent-ink-dark: #c5efe8;
       --warm-dark: #e69d6d;
@@ -47,6 +49,7 @@
       --ink: var(--ink-light);
       --muted: var(--muted-light);
       --accent: var(--accent-light);
+      --on-accent: var(--on-accent-light);
       --accent-soft: var(--accent-soft-light);
       --accent-ink: var(--accent-ink-light);
       --warm: var(--warm-light);
@@ -72,6 +75,7 @@
         --ink: var(--ink-dark);
         --muted: var(--muted-dark);
         --accent: var(--accent-dark);
+        --on-accent: var(--on-accent-dark);
         --accent-soft: var(--accent-soft-dark);
         --accent-ink: var(--accent-ink-dark);
         --warm: var(--warm-dark);
@@ -96,6 +100,7 @@
       --ink: var(--ink-dark);
       --muted: var(--muted-dark);
       --accent: var(--accent-dark);
+      --on-accent: var(--on-accent-dark);
       --accent-soft: var(--accent-soft-dark);
       --accent-ink: var(--accent-ink-dark);
       --warm: var(--warm-dark);
@@ -115,6 +120,7 @@
         --ink: light-dark(var(--ink-light), var(--ink-dark));
         --muted: light-dark(var(--muted-light), var(--muted-dark));
         --accent: light-dark(var(--accent-light), var(--accent-dark));
+        --on-accent: light-dark(var(--on-accent-light), var(--on-accent-dark));
         --accent-soft: light-dark(var(--accent-soft-light), var(--accent-soft-dark));
         --accent-ink: light-dark(var(--accent-ink-light), var(--accent-ink-dark));
         --warm: light-dark(var(--warm-light), var(--warm-dark));
@@ -178,16 +184,18 @@
       inset-inline-start: 1rem;
       inset-block-start: -3rem;
       z-index: 50;
-      padding: 0.55rem 0.9rem;
+      padding: 0.6rem 1rem;
       border-radius: var(--radius-sm);
       background: var(--accent);
-      color: var(--surface);
-      font-weight: 600;
+      color: var(--on-accent);
+      font-weight: 700;
       text-decoration: none;
     }
 
+    .skip-link:hover,
     .skip-link:focus {
       inset-block-start: 0.75rem;
+      color: var(--on-accent);
     }
 
     .container {
@@ -428,8 +436,8 @@
     .void-callout {
       margin-block: 1.35rem;
       padding: 1.35rem 1.55rem;
-      border-inline-start: 4px solid var(--warm);
-      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      border: 1.5px solid var(--warm);
+      border-radius: var(--radius-md);
       background: var(--warm-soft);
     }
 
@@ -448,6 +456,7 @@
       max-inline-size: 100%;
       container-type: inline-size;
       margin-block: 1.45rem;
+      padding: 0.75rem;
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
       background: var(--surface);
@@ -943,8 +952,9 @@
     <div class="container top-bar">
       <span class="brand-eyebrow">Kelompok Tiga AI | Fase 3: Riset Kompetitor Komprehensif</span>
       <div class="top-actions">
-        <a class="pill-link" href="../phase-1-50-ide/masalah-kesehatan-royhan.md">Tahap 1: 10 Masalah</a>
-        <a class="pill-link pill-link-accent" href="../phase-2-seleksi/riset-dan-seleksi-royhan.html">Kembali ke Fase 2: Riset Masalah</a>
+        <a class="pill-link" href="../phase-1-50-ide/ide-royhan-kesehatan.md">Tahap 1: 10 Masalah</a>
+        <a class="pill-link" href="../phase-2-seleksi/seleksi-royhan.md">Tahap 2: Seleksi Masalah</a>
+        <a class="pill-link pill-link-accent" href="../../projects/royhan/index.html">Buka Prototipe Reda</a>
         <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Mode Tampilan: Sistem</button>
       </div>
     </div>
@@ -1417,7 +1427,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <span>Dokumen Fase 3 &middot; Muhammad Royhan AFN (NIM 12010224130039) &middot; Kelompok 3 Bisnis Digital 2024</span>
-      <span>Terkait: <a href="../phase-2-seleksi/riset-dan-seleksi-royhan.html">Fase 2 HTML</a> &middot; <a href="../phase-2-seleksi/hasil-riset-royhan.md">Instrumen Survei</a> &middot; <a href="../../projects/royhan/README.md">Workspace Royhan</a></span>
+      <span>Terkait: <a href="../phase-1-50-ide/ide-royhan-kesehatan.md">Fase 1 (10 Masalah)</a> &middot; <a href="../phase-2-seleksi/seleksi-royhan.md">Fase 2 (Seleksi)</a> &middot; <a href="../../projects/royhan/index.html">Prototipe Reda</a> &middot; <a href="../../projects/royhan/README.md">Workspace Royhan</a></span>
     </div>
   </footer>
 

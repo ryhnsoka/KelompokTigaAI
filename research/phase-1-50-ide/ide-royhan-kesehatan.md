@@ -5,7 +5,7 @@
 | Penulis | Muhammad Royhan AFN (NIM 12010224130039) |
 | Mata Kuliah | Bisnis Digital (2024), Kelompok 3 |
 | Kategori | Kesehatan, Kebugaran, dan Kesejahteraan Mental (Tahap 1) |
-| Tindak Lanjut Tahap 2 | [seleksi-royhan.md](../phase-2-seleksi/seleksi-royhan.md) dan [hasil-riset-royhan.md](../phase-2-seleksi/hasil-riset-royhan.md) |
+| Tindak Lanjut | [seleksi-royhan.md](../phase-2-seleksi/seleksi-royhan.md) (Fase 2) &rarr; [riset-kompetitor-royhan.html](../phase-3-competitor-analysis/riset-kompetitor-royhan.html) (Fase 3) &rarr; [Prototipe Reda](../../projects/royhan/README.md) |
 
 ## Daftar 10 Masalah Harian
 
