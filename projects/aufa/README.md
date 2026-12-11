@@ -83,7 +83,7 @@ npm run dev
 
 ### Mengaktifkan lisensi lokal
 
-1. Buat file `.env.local` di `projects/aufa/`:
+1. Salin `.env.example` menjadi `.env.local`, lalu isi secret:
 
    ```env
    LICENSE_SECRET=ganti-dengan-secret-panjang-minimal-16-karakter
