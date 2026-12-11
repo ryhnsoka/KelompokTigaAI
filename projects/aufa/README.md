@@ -7,6 +7,14 @@ BagiRata adalah web app untuk membagi tagihan makan bersama secara adil. Satu or
 
 Aplikasi berupa **static SPA + satu Vercel Function** untuk verifikasi lisensi. Tidak butuh database dan tidak butuh login.
 
+| | |
+|---|---|
+| **Situs produksi** | <https://bagiratadong.vercel.app> |
+| **Project Vercel** | `bagirata/bagiratadong` (team `bagirata`) |
+| **Nama situs / brand** | `bagiratadong` (domain Vercel), brand produk: **BagiRata** |
+| **Model bisnis** | Satu kali bayar **Rp49.000** (lifetime, tanpa langganan) |
+| **Stack** | HTML + CSS + JavaScript vanilla, 1 Vercel Function (Node.js) |
+
 ---
 
 ## Model Bisnis: Satu Kali Bayar (Lifetime)
@@ -21,7 +29,7 @@ BagiRata **tidak memakai langganan, micro-pass, iklan, atau paket B2B**. Model f
 | Aktivasi | Kode lisensi HMAC-SHA256 yang divalidasi `/api/license` |
 | Mode demo | Fitur inti bisa dicoba; QRIS, ekspor CSV, dan penghapusan banner demo memerlukan lisensi |
 
-Harga dan detail pembayaran diatur di [`assets/config.js`](assets/config.js). Jangan menaruh secret di file itu — secret hanya lewat environment variable `LICENSE_SECRET`.
+Harga dan detail pembayaran diatur di [`public/assets/config.js`](public/assets/config.js). Jangan menaruh secret di file itu — secret hanya lewat environment variable `LICENSE_SECRET`.
 
 ---
 
@@ -43,29 +51,37 @@ Harga dan detail pembayaran diatur di [`assets/config.js`](assets/config.js). Ja
 
 ```text
 projects/aufa/
-├── index.html                    # Landing page + aplikasi (satu halaman)
-├── bagirata.html                 # Redirect untuk link lama
-├── assets/
-│   ├── app.css                   # Desain responsif + gaya cetak
-│   ├── app.js                    # UI, share/klaim, OCR, lisensi, ekspor
-│   ├── logic.js                  # Logika murni: hitung, parse struk, encode/decode
-│   ├── config.js                 # Harga, kontak admin, rekening, endpoint lisensi
-│   ├── qrcode.min.js             # Generator QR (MIT, di-vendor lokal)
-│   └── favicon.svg
+├── public/                          # HANYA folder ini yang disajikan ke pengunjung
+│   ├── index.html                   # Landing page + aplikasi (satu halaman)
+│   ├── bagirata.html                # Redirect untuk link lama
+│   ├── assets/
+│   │   ├── app.css                  # Desain responsif + gaya cetak
+│   │   ├── app.js                   # UI, share/klaim, OCR, lisensi, ekspor
+│   │   ├── logic.js                 # Logika murni: hitung, parse struk, encode/decode
+│   │   ├── config.js                # Harga, kontak admin, rekening, endpoint lisensi
+│   │   ├── qrcode.min.js            # Generator QR (MIT, di-vendor lokal)
+│   │   └── favicon.svg
+│   ├── laporan-seleksi-bagirata.html # Laporan seleksi MVP (versi web, live)
+│   └── laporan-seleksi-bagirata.pdf  # Laporan seleksi MVP (PDF)
 ├── api/
-│   └── license.js                # Vercel Function verifikasi lisensi
+│   └── license.js                   # Vercel Function: verifikasi kode lisensi
 ├── scripts/
-│   ├── serve.cjs                 # Server lokal (statis + /api/license)
-│   └── generate-license.cjs      # Generator kode lisensi
+│   ├── serve.cjs                    # Server lokal (public/ + /api/license)
+│   └── generate-license.cjs         # Generator kode lisensi (admin)
 ├── tests/
-│   └── logic.test.cjs            # 16 tes logika (node:test)
-├── vercel.json                   # Header keamanan + clean URLs
-├── package.json
-├── README.md
-├── AGENTS.md
-├── laporan-seleksi-bagirata.html # Laporan seleksi MVP (versi web)
-└── Laporan_Seleksi_MVP_BagiRata_Aufa.pdf
+│   └── logic.test.cjs               # 16 tes logika (node:test regex)
+├── docs/
+│   ├── DEPLOY.md                    # Panduan deploy, env, rotasi secret, lisensi
+│   └── ARSITEKTUR.md                # Alur data, format URL, model lisensi
+├── vercel.json                      # outputDirectory, header keamanan, clean URLs
+├── package.json                     # Skrip dev/test/license/deploy
+├── .env.example                     # Template LICENSE_SECRET
+├── .gitignore
+├── AGENTS.md                        # Panduan singkat untuk agen AI
+└── README.md                        # File ini
 ```
+
+**Aturan penting:** semua yang boleh diakses publik ada di `public/`. Jangan menaruh secret, script admin, atau file kerja di folder itu.
 
 ---
 
@@ -79,7 +95,7 @@ npm run dev
 # Buka http://localhost:4173
 ```
 
-`npm run dev` menjalankan `scripts/serve.cjs`: menyajikan file statis sekaligus endpoint `/api/license` seperti di Vercel.
+`npm run dev` menjalankan `scripts/serve.cjs`: menyajikan isi `public/` sekaligus endpoint `/api/license` seperti di Vercel.
 
 ### Mengaktifkan lisensi lokal
 
@@ -116,7 +132,7 @@ Tes mencakup pembagian rata, proporsional per item, service/pajak/diskon, pembul
 
 ## Konfigurasi
 
-Edit [`assets/config.js`](assets/config.js):
+Edit [`public/assets/config.js`](public/assets/config.js):
 
 ```js
 window.BAGIRATA_CONFIG = {
@@ -128,7 +144,8 @@ window.BAGIRATA_CONFIG = {
     account: '1234567890',
     holder: 'Nama Pemilik'
   },
-  licenseEndpoint: '/api/license'
+  licenseEndpoint: '/api/license',
+  siteUrl: 'https://bagiratadong.vercel.app'
 };
 ```
 
@@ -140,22 +157,35 @@ window.BAGIRATA_CONFIG = {
 
 ## Deploy ke Vercel
 
+Panduan lengkap: [`docs/DEPLOY.md`](docs/DEPLOY.md).
+
+### Cara cepat (CLI, sudah terpasang)
+
+```bash
+cd projects/aufa
+vercel link --yes --project bagiratadong --scope bagirata   # sekali saja
+vercel env add LICENSE_SECRET --environment production      # sekali saja
+npm run deploy                                              # deploy production
+```
+
+### Lewat dashboard
+
 1. Import repositori `ryhnsoka/KelompokTigaAI` di Vercel.
-2. Pada **Root Directory**, pilih `projects/aufa`.
+2. **Root Directory:** `projects/aufa`.
 3. **Framework Preset:** `Other`.
-4. **Build Command:** kosongkan. **Output Directory:** `.` (titik).
-5. Tambahkan environment variable:
-   - `LICENSE_SECRET` = secret acak panjang (minimal 16 karakter).
+4. **Build Command:** kosongkan. **Output Directory:** `public`.
+5. Tambahkan environment variable `LICENSE_SECRET` (secret acak, minimal 16 karakter).
 6. Deploy.
-7. Buat kode lisensi untuk pembeli dari mesin lokal:
 
-   ```bash
-   LICENSE_SECRET="secret-yang-sama-dengan-vercel" node scripts/generate-license.cjs "Nama Pembeli" "INV-001"
-   ```
+Fungsi `api/license.js` otomatis menjadi serverless function; `public/` disajikan sebagai situs statis.
 
-Secret harus **sama persis** antara generator dan environment Vercel, karena verifikasi memakai HMAC.
+### Membuat kode lisensi untuk pembeli
 
-Fungsi `api/license.js` otomatis menjadi serverless function di Vercel. Tidak ada konfigurasi routing tambahan yang diperlukan.
+```bash
+LICENSE_SECRET="secret-yang-sama-dengan-vercel" node scripts/generate-license.cjs "Nama Pembeli" "INV-001"
+```
+
+Secret harus **sama persis** antara generator dan environment Vercel, karena verifikasi memakai HMAC. Ganti secret = semua kode lama tidak berlaku.
 
 ---
 
@@ -164,7 +194,7 @@ Fungsi `api/license.js` otomatis menjadi serverless function di Vercel. Tidak ad
 - Tidak ada database. Data sesi tersimpan di browser pengguna.
 - Link klaim membawa data sesi di URL. Siapa pun yang memiliki link dapat melihat rincian tagihan — bagikan hanya ke orang yang terlibat.
 - Kode lisensi ditandatangani HMAC-SHA256; tanpa `LICENSE_SECRET` kode tidak bisa dipalsukan.
-- Jangan commit `.env`, `.env.local`, atau secret apa pun. `.gitignore` root sudah mengecualikannya.
+- Jangan commit `.env`, `.env.local`, atau secret apa pun. `.gitignore` sudah mengecualikannya.
 - Ekspor CSV dan QRIS adalah fitur lisensi; fitur inti tetap dapat dipakai dalam mode demo.
 
 ---
@@ -180,8 +210,11 @@ Fungsi `api/license.js` otomatis menjadi serverless function di Vercel. Tidak ad
 
 ## Dokumen & Tautan
 
-- Laporan seleksi MVP (web): [`laporan-seleksi-bagirata.html`](laporan-seleksi-bagirata.html)
-- Laporan PDF: [`Laporan_Seleksi_MVP_BagiRata_Aufa.pdf`](Laporan_Seleksi_MVP_BagiRata_Aufa.pdf)
+- Situs live: <https://bagiratadong.vercel.app>
+- Laporan seleksi MVP (web): [`public/laporan-seleksi-bagirata.html`](public/laporan-seleksi-bagirata.html) — live di <https://bagiratadong.vercel.app/laporan-seleksi-bagirata>
+- Laporan PDF: [`public/laporan-seleksi-bagirata.pdf`](public/laporan-seleksi-bagirata.pdf)
+- Panduan deploy: [`docs/DEPLOY.md`](docs/DEPLOY.md)
+- Arsitektur & alur data: [`docs/ARSITEKTUR.md`](docs/ARSITEKTUR.md)
 - Repositori: <https://github.com/ryhnsoka/KelompokTigaAI>
 - Riset kelas (arsip): [`../../research/`](../../research/)
 

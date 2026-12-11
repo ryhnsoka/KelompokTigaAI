@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "node scripts/serve.cjs",
     "test": "node --test tests",
-    "license": "node scripts/generate-license.cjs"
+    "license": "node scripts/generate-license.cjs",
+    "deploy": "vercel deploy --prod --yes --scope bagirata"
   },
   "engines": {
     "node": ">=18.17.0"

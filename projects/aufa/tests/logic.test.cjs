@@ -2,7 +2,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const L = require('../assets/logic.js');
+const L = require('../public/assets/logic.js');
 
 function baseState() {
   return L.normalizeState({

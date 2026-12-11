@@ -3,8 +3,8 @@
 
 /**
  * Server lokal tanpa dependensi:
- * - menyajikan file statis di folder projects/aufa
- * - menjalankan /api/license seperti Vercel Function
+ * - menyajikan file statis dari folder projects/aufa/public
+ * - menjalankan api/license.js seperti Vercel Function
  *
  * Jalankan: npm run dev  (atau node scripts/serve.cjs)
  * Lisensi lokal: buat .env.local berisi LICENSE_SECRET=... lalu restart.
@@ -15,6 +15,7 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
+const PUBLIC_DIR = path.join(ROOT, 'public');
 const PORT = Number(process.env.PORT) || 4173;
 
 function loadEnvFile() {
@@ -95,8 +96,8 @@ const server = http.createServer(function (req, res) {
   }
 
   if (pathname === '/') pathname = '/index.html';
-  const target = path.normalize(path.join(ROOT, pathname));
-  if (!target.startsWith(ROOT)) { send(res, 403, 'Forbidden'); return; }
+  const target = path.normalize(path.join(PUBLIC_DIR, pathname));
+  if (!target.startsWith(PUBLIC_DIR)) { send(res, 403, 'Forbidden'); return; }
 
   let file = target;
   if (!fs.existsSync(file) || fs.statSync(file).isDirectory()) {

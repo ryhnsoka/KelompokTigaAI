@@ -20,5 +20,6 @@ window.BAGIRATA_CONFIG = {
   // Endpoint verifikasi lisensi (Vercel Function di /api/license).
   licenseEndpoint: '/api/license',
   repoUrl: 'https://github.com/ryhnsoka/KelompokTigaAI',
+  siteUrl: 'https://bagiratadong.vercel.app',
   deployRoot: 'projects/aufa'
 };
