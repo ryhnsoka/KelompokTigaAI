@@ -310,7 +310,7 @@
         <h3>🏆 Winning Product: BagiRata (FairSplit AI)</h3>
         <p>
           <strong>Zero-Friction AI Receipt Scanner & Collaborative Split-Bill Web App</strong><br>
-          Solusi pembagian tagihan makan bersama instan tanpa download aplikasi dan tanpa wajib login akun. Dilengkapi ekstraksi OCR struk otomatis berbasis multimodal AI, perhitungan proporsional pajak PB1 10% dan service fee, serta integrasi QRIS dan pengingat sopan 1-klik ke WhatsApp.
+          Solusi pembagian tagihan makan bersama instan tanpa download aplikasi dan tanpa wajib login akun. Dilengkapi ekstraksi OCR struk otomatis di browser, perhitungan proporsional pajak PB1 10% dan service fee, serta integrasi QRIS dan pengingat sopan 1-klik ke WhatsApp.
         </p>
       </div>
     </div>
@@ -636,47 +636,52 @@
       </div>
     </div>
 
-    <h2 class="sub-title" style="margin-top:16px;">Model Monetisasi: Cara Menghasilkan Uang dari Mahasiswa</h2>
+    <h2 class="sub-title" style="margin-top:16px;">Model Monetisasi Final: Satu Kali Bayar, Akses Selamanya</h2>
     <p>
-      Mahasiswa sangat sensitif terhadap harga (<em>price-sensitive</em>) dan enggan membayar langganan wajib mahal. Karena itu, BagiRata menggunakan 4 pilar pendapatan mikro yang fleksibel:
+      Setelah evaluasi ulang, model freemium berlangganan dihapus. Patungan adalah kebutuhan sesaat, sehingga menagih biaya bulanan justru menambah beban pengguna. Model final BagiRata adalah <strong>one lifetime payment</strong>: satu pembayaran untuk membuka seluruh fitur, tanpa langganan, tanpa biaya per scan, dan tanpa iklan.
     </p>
 
     <table class="data-table">
       <thead>
         <tr>
-          <th>Pilar Pendapatan</th>
-          <th>Skema Harga</th>
-          <th>Target Pembayar</th>
-          <th>Alasan Layak Berjalan</th>
+          <th>Aspek</th>
+          <th>Keputusan Final</th>
+          <th>Alasan</th>
         </tr>
       </thead>
       <tbody>
         <tr>
-          <td><strong>Freemium + Micro-Pass</strong></td>
-          <td><strong style="color:#059669;">Rp 2.000 / 10 Scan AI</strong></td>
-          <td>Mahasiswa aktif / individual</td>
-          <td>Dibayar menggunakan sisa saldo receh e-wallet tanpa ikatan langganan bulanan.</td>
+          <td><strong>Harga</strong></td>
+          <td><strong style="color:#059669;">Rp 49.000 sekali bayar</strong></td>
+          <td>Terjangkau untuk mahasiswa, cukup untuk menutup biaya pengembangan dan operasional awal.</td>
         </tr>
         <tr>
-          <td><strong>BagiRata Pro Pass</strong></td>
-          <td>Rp 9.900 / bulan</td>
-          <td>Bendahara kelas & organisasi</td>
-          <td>Scan struk resolusi tinggi unlimited, export rekap PDF/Excel, branding rekening tetap.</td>
+          <td><strong>Yang dibuka</strong></td>
+          <td>Semua fitur: OCR struk, klaim per item, QRIS, ekspor CSV, cetak, dan pembaruan versi berikutnya.</td>
+          <td>Tidak ada paywall bertingkat yang membingungkan atau memicu rasa tertipu.</td>
         </tr>
         <tr>
-          <td><strong>Merchant Voucher Kafe</strong></td>
-          <td>Komisi per klik / redeem</td>
-          <td>Pemilik Kafe & Restoran Lokal</td>
-          <td>Banner promo diskon kafe mitra muncul di struk digital saat mahasiswa selesai makan.</td>
+          <td><strong>Mekanisme bayar</strong></td>
+          <td>Transfer/QRIS manual, verifikasi admin, lalu kode lisensi HMAC dikirim ke pembeli.</td>
+          <td>Tidak memerlukan gateway berlangganan; cocok untuk MVP dan tetap aman karena secret hanya ada di server.</td>
         </tr>
         <tr>
-          <td><strong>B2B Table QR Split</strong></td>
-          <td>Rp 50.000 / bulan per kafe</td>
-          <td>Coffee Shop & Restoran Kampus</td>
-          <td>Stiker akrilik QR di meja kafe agar kasir terbebas dari antrean panjang pisah bon.</td>
+          <td><strong>Mode demo</strong></td>
+          <td>Fitur inti pembagian tagihan tetap bisa dicoba sebelum membeli.</td>
+          <td>Menurunkan keraguan tanpa memberi akses penuh gratis secara permanen.</td>
+        </tr>
+        <tr>
+          <td><strong>Yang tidak dipakai</strong></td>
+          <td>Tidak ada langganan bulanan, micro-pass, iklan, komisi kafe, atau paket B2B.</td>
+          <td>Model sederhana lebih mudah dipahami, dijual, dan dirawat oleh tim kecil.</td>
         </tr>
       </tbody>
     </table>
+
+    <div class="stat-pill" style="margin-top:12px;">
+      <div class="num">Rp 49.000</div>
+      <div class="lbl">Harga final lisensi lifetime — bukan per bulan, bukan per scan, tanpa perpanjangan</div>
+    </div>
   </div>
 
   <!-- ==================== HALAMAN 5: ANALISIS KOMPETITOR & THE GAPS ==================== -->
@@ -716,7 +721,7 @@
           <td>🔒 Paywall Pro (\$39.99/thn)</td>
           <td>❌ Manual ketik satu per satu</td>
           <td>⚠️ OCR sering pudar</td>
-          <td style="background:#f5f3ff;">✅ <strong>Multimodal AI Vision</strong></td>
+          <td style="background:#f5f3ff;">✅ <strong>OCR struk di browser</strong></td>
         </tr>
         <tr>
           <td><strong>Hitung Pajak PB1 & Service</strong></td>
