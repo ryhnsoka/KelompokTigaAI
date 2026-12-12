@@ -1,0 +1,594 @@
+=== PAGE 1 ===
+1
+M A R K E T  R E S E A R C H  R E P O R T  —  2 0 2 6
+Riwayat Harga
+Sembako
+Analisis mendalam mengenai kesulitan konsumen
+Indonesia dalam melacak dan membandingkan riwayat
+harga barang kebutuhan sehari-hari antar swalayan,
+minimarket, dan warung tradisional.
+Tanggal  23 November 2026 Bahasa  Indonesia Klasifikasi  Rahasia
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 2 ===
+2
+00
+Temuan Utama
+$101 M
+PASAR GROCERY INDONESIA
+6,21%
+INFLASI VOLATILE FOOD '25
+3,9 jt
+WARUNG KELONTONG AKTIF
+71%
+KONSUMEN VALUE SHOPPER
+58%
+GUNAKAN APP PEMBANDING
+0
+APP PERBANDINGAN
+TERPADU
+⚡ KESIMPULAN INTI
+Belum ada satu pun aplikasi komersial berskala besar di Indonesia yang membandingkan harga
+sembako secara real-time lintas warung kelontong, pasar tradisional, dan swalayan modern dalam
+satu platform terpadu — meskipun 58% konsumen sudah aktif mencarinya.
+Daftar Isi
+01 Definisi Masalah & Konteks 3
+02 Ukuran Pasar & Lanskap Industri 3
+03 Pain Points Konsumen 4
+04 Data Inflasi & Volatilitas Harga Pangan 5
+05 Riwayat Harga Komoditas 2024–2025 6
+06 Analisis Kompetitor & Solusi yang Ada 7
+07 Benchmark Global 8
+08 Perilaku Konsumen & Tren Digital 9
+09 Inisiatif Pemerintah 10
+10 Analisis Gap & Peluang Pasar 11
+11 Rekomendasi Strategis & Go-to-Market 12
+Riset Pasar — Riwayat Harga Sembako Halaman 2
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 3 ===
+3
+12 Risiko, Tantangan & Kesimpulan 13
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 4 ===
+4
+01
+Definisi Masalah & Konteks
+Masyarakat Indonesia menghadapi kesulitan sistematis dalam melacak dan membandingkan riwayat
+harga sembako (sembilan bahan pokok) antar-toko. Informasi harga tersebar secara terfragmentasi di
+berbagai platform yang saling terpisah, menyebabkan keputusan belanja yang sub-optimal dan
+pengeluaran lebih tinggi dari yang seharusnya.
+Konsumen
+ingin belanja hemat →
+Butuh Data
+harga di banyak toko →
+Tidak Ada
+alat terpadu →
+Cek Manual
+satu per satu →
+Keputusan
+tidak optimal
+Dalam konteks modern, cakupan "kebutuhan pokok" telah meluas di luar 9 bahan tradisional —
+mencakup bawang merah/putih, cabai, tepung terigu, dan kacang kedelai yang justru paling volatil
+harganya.
+02
+Ukuran Pasar & Lanskap Industri
+Distribusi Pasar Grocery Indonesia 2025
+Traditional Trade
+(Warung &
+Pasar)
+$77 M
+Modern Trade
+(Mini/Supermarket)
+$24 M
+E-Grocery &
+Quick
+Commerce
+$5 M
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 5 ===
+5
+SEGMEN NILAI PANGSA TREN
+Traditional Trade
+Warung, pasar basah, pedagang independen
+~$77 miliar 55–67% MENURUN PERLAHAN
+Modern Trade
+Minimarket, supermarket, hypermarket
+~$24 miliar 25–30% TUMBUH AGRESIF
+E-Grocery / Q-Commerce
+Online delivery & quick commerce
+~$5 miliar ~5% DOUBLE-DIGIT GROWTH
+Total ~$101–102 miliar 100% ~5% YOY
+Ritel Tradisional
+~3,9 juta warung kelontong (turun dari 6,1 juta di
+2007). Pasar tradisional tersebar di 514
+kabupaten/kota. Sektor eceran UMKM mencakup
+~14,44 juta unit usaha.
+Ritel Modern
+Alfamart + Indomaret: gabungan 44.000–
+50.000+ gerai. Hypermarket mengalami
+penyusutan. Format minimarket mendominasi
+karena faktor proximity.
+Riset Pasar — Riwayat Harga Sembako Halaman 3
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 6 ===
+6
+03
+Pain Points Konsumen
+Enam pain point utama yang menghambat konsumen Indonesia dalam melacak dan membandingkan
+harga sembako secara efektif:
+🔍
+Asimetri Informasi
+Harga riil di pasar tradisional sering berbeda jauh
+dari data rata-rata resmi. Portal pemerintah (PIHPS,
+SP2KP) menyajikan data makro/agregat, bukan
+harga per-toko spesifik. Update berkala — bukan
+real-time.
+📱
+Fragmentasi Sumber
+Untuk membandingkan harga, konsumen harus cek:
+grup WhatsApp, medsos pasar, app e-grocery
+masing-masing retailer, portal berita lokal, dan
+katalog promo. Proses yang melelahkan.
+🗺
+Disparitas Geografis
+Indonesia = negara kepulauan. Harga cabai di
+Jakarta vs Papua bisa beda 2–5x lipat. Pasar lokal
+bersifat tradisional, tidak terdigitalisasi, terutama di
+luar Jawa.
+📦
+Shrinkflation Tersembunyi
+Ukuran kemasan diam-diam dikurangi. Harga
+nominal terlihat stabil, padahal harga per unit naik.
+Konsumen sulit melakukan kalkulasi price-per-kg
+secara manual.
+👵
+Kesenjangan Digital
+Kelompok paling rentan (berpenghasilan rendah,
+lansia) justru paling sulit mengakses tools digital.
+Hambatan perangkat, paket data, dan kemampuan
+teknis.
+⛓
+Rantai Pasok Kompleks
+Petani → Tengkulak → Distributor → Agen →
+Pengecer → Konsumen. Setiap lapisan menambah
+margin. Volatilitas sulit diprediksi, tracking historis
+sering misleading.
+💡 IMPLIKASI STRATEGIS
+Setiap pain point di atas mewakili fitur produk potensial: (1) Real-time data → scanner struk AI, (2)
+Fragmentasi → aggregator terpadu, (3) Disparitas → geo-localized pricing, (4) Shrinkflation → price-
+per-unit auto-calc, (5) Digital gap → antarmuka sederhana, (6) Supply chain → crowd-sourced data
+dari komunitas.
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 7 ===
+7
+Infrastruktur Digital Indonesia
+80,7%
+PENETRASI
+INTERNET
+84,5%
+PENETRASI
+URBAN
+77%
+PENETRASI
+RURAL
+89%
+MILLENNIAL +
+GEN Z
+229,4 juta pengguna internet  ·  356 juta koneksi mobile aktif  ·  7 jam 22 menit rata-rata online harian  ·  Mobile-first
+culture
+Riset Pasar — Riwayat Harga Sembako Halaman 4
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 8 ===
+8
+04
+Data Inflasi & Volatilitas Harga Pangan
+Inflasi IHK vs. Volatile Food (2024–2025)
+PERIODE
+INFLASI IHK
+(YOY)
+INFLASI VOLATILE
+FOOD
+CATATAN
+2024 — Q1
+(Puncak)
+— 8–10% Lonjakan akibat El-Nino & Lebaran
+2024 — Akhir
+Tahun
+1,57% ~0,12% Terendah historis setelah
+stabilisasi
+2025 — Akhir
+Tahun
+2,92% 6,21% Kembali meningkat signifikan
+⚠ PARADOKS INFLASI
+Meskipun inflasi IHK umum terlihat terkendali (2,92%), inflasi volatile food sebesar 6,21%
+menunjukkan tekanan riil yang dirasakan konsumen jauh lebih besar dari angka headline. Inilah yang
+mendorong perilaku value shopping masif di seluruh lapisan masyarakat.
+Faktor Pemicu Volatilitas
+🌊 Cuaca Ekstrem
+El-Nino, La-Nina, banjir, dan pergeseran musim
+panen. Dampak langsung pada produksi beras,
+cabai, dan bawang merah di sentra-sentra utama
+Jawa.
+🕌 Hari Besar Keagamaan
+Ramadan, Idulfitri, Natal & Tahun Baru menyebabkan
+lonjakan permintaan 20–40% pada komoditas
+tertentu, mendorong harga naik tajam.
+🌍 Komoditas Global
+Harga CPO, kedelai, dan gandum internasional
+mempengaruhi minyak goreng, tempe/tahu, dan
+tepung terigu secara langsung.
+🚚 Gangguan Distribusi
+Rantai pasok panjang (5–6 lapis perantara),
+infrastruktur logistik antarwilayah, biaya transportasi
+laut untuk pulau-pulau terpencil.
+05
+Riwayat Harga Komoditas Utama
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 9 ===
+9
+KOMODITAS 2024 2025 VOLATILITAS
+Beras (Medium &
+Premium)
+Lonjakan tajam Q1-Q2; GKP
+Rp6.800–7.000/kg (di atas HPP)
+Stabil-tinggi; level lebih
+tinggi; HET baru
+TINGGI
+Bawang Merah Spike April mendekati Rp70.000/kg
+(banjir Jawa)
+Kenaikan kumulatif ~16%+
+sepanjang tahun
+SANGAT
+TINGGI
+Cabai (Merah &
+Rawit)
+Penyumbang utama inflasi volatile food; kisaran Rp60.000–
+80.000+/kg saat puncak
+EKSTREM
+Minyak Goreng Stabil; Minyakita sesuai HET Stabil; penyesuaian tipis
+kemasan premium
+RENDAH
+Telur Ayam Ras Rp26.000–28.000/kg; fluktuasi musiman SEDANG
+Daging Ayam Ras Rp35.000–41.000/kg; naik saat HBKN SEDANG
+📌 INSIGHT HARGA
+Komoditas dengan volatilitas paling tinggi (cabai, bawang merah) adalah yang paling membutuhkan
+tools tracking real-time. Sementara komoditas yang diatur HET (beras, minyak goreng) memberikan
+baseline perbandingan yang lebih stabil — cocok sebagai anchor untuk membangun kepercayaan
+user terhadap akurasi platform.
+Riset Pasar — Riwayat Harga Sembako Halaman 5
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 10 ===
+10
+06
+Analisis Kompetitor & Solusi yang Ada
+A. Platform Pemerintah
+PLATFORM PENGELOLA FUNGSI KETERBATASAN
+PIHPS Nasional
+hargapangan.id
+Bank Indonesia
++ Kemendag
+Pantau harga harian
+komoditas pangan
+strategis; perbandingan
+antar-provinsi/kota
+Data rata-rata (bukan per-
+toko), terbatas pada pasar
+pantauan, UI kurang intuitif
+SP2KP
+sp2kp.kemendag.go.id
+Kementerian
+Perdagangan
+Pemantauan harga & stok
+bahan pokok; peta
+disparitas harga
+Tidak real-time, data
+makro, buletin bulanan
+Panel Harga
+panelharga.badanpangan.go.id
+Badan Pangan
+Nasional
+Data harga dari produsen
+ke konsumen; fluktuasi
+harian
+Kurang praktis untuk
+penggunaan harian
+B. Aplikasi Retailer (Walled Gardens)
+🟢 KlikIndomaret
+Cek harga, promo, belanja online — hanya harga
+Indomaret
+🔴 Alfagift
+Promo, harga lokasi, loyalty points — hanya harga
+Alfamart
+🔵 Hypermart Online
+Katalog promo mingguan — hanya untuk Hypermart
+🟡 Super Indo App
+Promo dan belanja online — hanya untuk Super
+Indo
+🔒 MASALAH FUNDAMENTAL: WALLED GARDENS
+Setiap retailer memiliki aplikasi sendiri yang berfungsi sebagai ekosistem tertutup. Konsumen harus
+membuka 4–5 aplikasi berbeda untuk membandingkan harga satu jenis barang — proses yang
+sangat tidak efisien.
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 11 ===
+11
+C. E-Grocery & Quick Commerce
+PLATFORM MODEL TARGET HARGA VS OFFLINE
+Sayurbox Farm-to-table Urban middle-up KOMPETITIF (PRODUK SEGAR)
+TaniHub Farmer-to-consumer B2C + B2B TRANSPARAN DARI PETANI
+Astro Quick commerce 15 min Urban PREMIUM (MARKUP KENYAMANAN)
+Pasarnow B2C + supply chain Jabodetabek, Bandung, Sby STABIL
+D. Platform Warung/Grosir (B2B)
+PLATFORM TARGET FUNGSI UTAMA
+AYO Toko (SRC) Pemilik warung Pesan stok grosir, manajemen warung digital
+Mitra Bukalapak Pemilik warung Cek harga grosir digital, kulakan online
+Mitra Tokopedia Pemilik warung Harga grosir + produk harian
+SuperApp / Mitra Warga UMKM pedesaan Social commerce, group buying rural
+Riset Pasar — Riwayat Harga Sembako Halaman 6
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 12 ===
+12
+Analisis Gap: Kebutuhan vs. Ketersediaan
+Perbandingan harga satu item di banyak toko ❌ TIDAK ADA
+Riwayat harga per item per toko ❌ TIDAK ADA
+Rekomendasi toko termurah untuk basket ❌ TIDAK ADA
+Alert harga turun di toko terdekat ❌ TIDAK ADA
+Perbandingan warung vs. swalayan ❌ TIDAK ADA
+Cek promo tiap retailer ⚠ PARSIAL
+Data harga rata-rata nasional/regional ✅ TERSEDIA
+07
+Benchmark Global
+MODEL CONTOH STATUS PELAJARAN UNTUK INDONESIA
+Whole-Basket
+Comparator
+mySupermarket (UK,
+2006–2020)
+TUTUP Retailer tarik data feed; jangan
+bergantung pada goodwill retailer
+Whole-Basket
+Live
+Basket (US),
+Trolley.co.uk
+AKTIF, SULIT
+SCALE
+Data scraping mahal; retailer blokir
+bot
+Flyer Aggregator Flipp (Amerika Utara) SUKSES BESAR Kerja dengan retailer, bukan
+melawan mereka
+Receipt Scanner /
+AI
+Groceries Tracker,
+CartLens
+TREN NAIK Data dari konsumen sendiri (tidak
+perlu API retailer)
+Q-Commerce
+Comparator
+Quick Compare,
+Comparify (India)
+BERKEMBANG Cocok untuk urban Indonesia yang
+pakai app delivery
+✅ MODEL PALING REALISTIS UNTUK INDONESIA
+Kombinasi receipt scanning (struk belanja) + crowd-sourcing dari komunitas, karena: (1) tidak
+membutuhkan kerja sama langsung dari retailer, (2) bisa mencakup harga warung tradisional yang
+tidak terdigitalisasi, dan (3) data berasal dari transaksi nyata konsumen — akurasi tinggi.
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 13 ===
+13
+Matriks Resistensi Retailer vs. Sumber Data
+ASPEK FLIPP (FLYER) BASKET (LIVE) CARTLENS (RECEIPT) QUICK COMPARE
+Resistensi Retailer 🟢 Rendah 🔴 Tinggi 🟢 Rendah 🟡 Sedang
+Sumber Data Brosur retailer Scraper + crowd Struk belanja user API app delivery
+Akurasi Hanya promo Fluktuatif Sangat tinggi Tinggi
+Cocok utk RI? ✅ Adaptasi ⚠ Sulit ✅ Optimal ✅ Urban
+Riset Pasar — Riwayat Harga Sembako Halaman 7
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 14 ===
+14
+08
+Perilaku Konsumen & Tren Digital
+Profil "Value Shopper" Indonesia (2025)
+Berdasarkan riset YouGov APAC Grocery Retail 2025:
+Strategi Penghematan
+Saat harga naik, konsumen Indonesia:
+1. Kurangi makanan instan & snack
+2. Kurangi frekuensi beli protein
+3. Downgrade merek ke yang lebih murah
+4. Berburu promo via kanal digital
+5. Belanja di banyak channel (hybrid)
+Fenomena "Berhemat Selektif"
+Anomali perilaku teridentifikasi: konsumen
+sangat ketat untuk sembako harian, namun rela
+memangkas anggaran rutin demi produk lifestyle
+atau viral premium. Ini menunjukkan tools
+penghematan sembako akan disambut karena
+membantu alokasi budget yang lebih cerdas.
+💡 PELUANG UTAMA
+Loyalitas merek untuk sembako sangat tipis — konsumen mudah berpindah ke merek yang lebih
+murah. Ini berarti platform perbandingan harga akan memiliki engagement tinggi karena setiap
+keputusan pembelian adalah peluang konversi.
+09
+Inisiatif Pemerintah
+Bank Indonesia
+PIHPS Nasional +
+Kemendag
+SP2KP +
+Bapanas
+Panel Harga →
+GNPIP
+Pengendalian Inflasi
+Hanya beli yang
+perlu
+71%
+Pakai app
+supermarket
+63%
+Buat daftar
+belanja
+59%
+Gunakan app
+pembanding
+58%
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 15 ===
+15
+KEBIJAKAN DAMPAK PADA PELUANG BISNIS
+PP No. 29/2021 (Zonasi ritel) Mendorong koeksistensi warung & minimarket → pasar heterogen bertahan
+Program Digitalisasi Warung Peluang integrasi data harga warung ke platform digital
+QRIS untuk micro-merchant Warung mulai terdigitalisasi → data transaksi bisa dimanfaatkan
+SPHP & Minyakita Menciptakan benchmark harga resmi yang bisa jadi referensi perbandingan
+Peta Jalan Inflasi 2025–2027 Fokus pemerintah pada transparansi harga = dukungan ekosistem
+Riset Pasar — Riwayat Harga Sembako Halaman 8
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 16 ===
+16
+10
+Analisis Gap & Peluang Pasar
+Total Addressable Market
+282 jt
+TAM — SELURUH KONSUMEN
+GROCERY
+160–180 jt
+SAM — INTERNET USERS ×
+BUYER
+25–40 jt
+SOM — EARLY ADOPTER
+DIGITAL
+Analisis SWOT
+💪 STRENGTHS ⚡ WEAKNESSES
+🌟 OPPORTUNITIES ⚠ THREATS
+Penilaian Kelayakan Model Bisnis
+MODEL FEASIBILITY REVENUE BARRIER TOTAL
+Receipt Scanner + Price History ★★★★★ ★★★ ★★★★ (rendah) 16/20
+Promo Aggregator (Flipp model) ★★★★ ★★★★ ★★★ 14/20
+Crowd-sourced Price Database ★★★★ ★★★ ★★★ 13/20
+Quick Commerce Comparator ★★★★ ★★★ ★★★ 13/20
+B2B SaaS for Warung ★★★ ★★★★ ★★ 12/20
+Full API-based Comparator ★★ ★★★★★ ★ (sangat tinggi) 8/20
+Belum ada kompetitor langsung→
+Konsumen sudah demand-ready (58%)→
+Receipt-scanner menghindari resistensi retailer→
+Indonesia mobile-first culture→
+Data warung/pasar tradisional sulit diperoleh→
+Biaya akuisisi data tinggi→
+Fragmentasi regional yang ekstrem→
+Perlu database besar untuk akurasi→
+Inflasi volatile food tinggi → demand naik→
+Digitalisasi warung dipercepat pemerintah→
+Gen Z/Millennial sangat digital (89%)→
+E-grocery booming; QRIS expanding→
+Retailer bisa menolak transparansi→
+Precedent mySupermarket (tutup)→
+Monetisasi sulit (konsumen expect free)→
+Super-app besar bisa masuk kapan saja→
+Riset Pasar — Riwayat Harga Sembako Halaman 9
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 17 ===
+17
+11
+Rekomendasi Strategis & Go-to-Market
+Produk Optimal: "Smart Sembako Tracker"
+🎯 PROPOSISI NILAI
+Aplikasi mobile yang menggabungkan 5 fitur inti: (1) AI Receipt Scanner — scan struk dari toko mana
+pun, (2) Personal Price History — lacak harga setiap item dari waktu ke waktu, (3) Community
+Crowd-sourcing — pengguna kontribusi data harga dari warung/pasar, (4) Smart Alerts — notifikasi
+saat harga turun di toko sekitar, (5) Basket Comparison — rekomendasi toko mana paling murah.
+Strategi Go-to-Market: 3 Fase
+Target Pengguna
+🥇
+Ibu Rumah Tangga Urban
+25–45 tahun, smartphone aktif,
+price-sensitive, belanja rutin 2–
+3x/minggu. Primary target.
+🥈
+Mahasiswa & Pekerja
+Muda
+Budget terbatas, digital native,
+suka fitur social & gamifikasi.
+Secondary target.
+🥉
+Pemilik Warung / UMKM
+Perlu cek harga kompetitor,
+margin tipis, butuh insight
+pasar. B2B tertiary.
+FASE 1 — FOUNDATION (0–6 BULAN)
+MVP dengan Receipt Scanner AI
+Luncurkan di 3 kota besar (Jakarta, Surabaya, Bandung). Target 10.000 early adopters — ibu rumah tangga digital-
+savvy. Seed data awal dari PIHPS. Fitur inti: scan struk → track harga → lihat riwayat.
+FASE 2 — GROWTH (6–18 BULAN)
+Expand Community & Smart Features
+Aktifkan crowd-sourcing community. Integrasikan data PIHPS dan katalog promo retailer. Tambah smart alerts &
+basket comparison. Mulai monetisasi via affiliate & brand partnerships.
+FASE 3 — SCALE (18–36 BULAN)
+Ekspansi Nasional & B2B Pivot
+Ekspansi ke kota tier-2 & tier-3. Luncurkan B2B data analytics untuk brand & retailer. Partnership dengan warung
+digital & e-grocery. White-label untuk pemerintah daerah.
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 18 ===
+18
+Model Monetisasi
+REVENUE STREAM FASE POTENSI CATATAN
+Freemium Fase 1 ★★ Fitur premium untuk power users
+Affiliate marketing Fase 2 ★★★ Redirect ke e-grocery termurah
+B2B Data & Analytics Fase 2–
+3
+★★★★★ Insight harga real-time untuk brand/retailer — revenue
+utama
+Brand partnerships Fase 2–
+3
+★★★★ Promoted products, brand visibility
+White-label
+pemerintah
+Fase 3 ★★★ Solusi pemantauan harga untuk Pemda
+Riset Pasar — Riwayat Harga Sembako Halaman 10
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 19 ===
+19
+12
+Risiko, Tantangan & Kesimpulan
+Matriks Risiko & Mitigasi
+RISIKO PROB. DAMPAK STRATEGI MITIGASI
+Retailer memblokir
+transparansi
+TINGGI TINGGI Gunakan receipt-scanning (data dari konsumen,
+bukan retailer)
+Cold-start problem
+(database kosong di awal)
+TINGGI TINGGI Seed data dari PIHPS + incentivize early
+contributors via gamifikasi
+Monetisasi sulit
+(konsumen expect free)
+SEDANG TINGGI B2B analytics pivot sejak awal; freemium +
+affiliate hybrid
+Akurasi data crowd-
+sourced
+SEDANG SEDANG AI verification + community moderation +
+reputation scoring
+Kompetitor besar masuk
+(Gojek / Grab / Shopee)
+SEDANG TINGGI First-mover advantage + community moat + data
+moat
+Regulasi data privasi RENDAH SEDANG Compliance by design; anonimisasi data transaksi
+🚫 PELAJARAN DARI MYSUPERMARKET (UK, 2006–2020)
+Jangan ulangi kesalahan mereka:
+❌ Jangan bergantung pada data feed dari retailer (mereka akan menariknya)
+❌ Jangan hanya mengandalkan affiliate commission dari grocery (margin terlalu kecil)
+✅ Bangun sumber data independen (receipt scanning, crowd-sourcing)
+✅ Diversifikasi revenue ke B2B analytics sejak awal
+✅ Kerja dengan ekosistem, bukan melawan retailer
+Kesimpulan Akhir
+1. Market gap jelas terbukti. Tidak ada solusi terpadu untuk membandingkan harga sembako antar-
+toko di Indonesia — baik warung tradisional maupun swalayan modern.
+2. Demand sudah matang. 58% konsumen aktif mencari tools pembanding harga, 71% berperilaku
+value shopper, dan inflasi pangan yang tinggi (6,21%) memperkuat urgensi.
+3. Infrastruktur mendukung. Penetrasi internet 80,66%, mobile-first culture, dan program digitalisasi
+warung dari pemerintah menciptakan fondasi yang kuat.
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia
+=== PAGE 20 ===
+20
+4. Model bisnis optimal. Kombinasi AI receipt scanner + crowd-sourced price database + B2B
+analytics — menghindari resistensi retailer sambil membangun data moat.
+Verdict: Pasar ini memiliki kombinasi langka — demand kuat, gap nyata, infrastruktur memadai,
+dukungan kebijakan. Timing masuk sangat tepat di 2026–2027.
+Riset ini disusun berdasarkan data publik dari BPS, Bank Indonesia, Kementerian Perdagangan,
+YouGov, Euromonitor, dan berbagai sumber riset pasar terpercaya. Data harga bersifat indikatif.
+— Akhir Dokumen —
+Riset Pasar — Riwayat Harga Sembako Halaman 11
+11/23/26, 4:39 PM Riset Pasar — Riwayat Harga Sembako Indonesia

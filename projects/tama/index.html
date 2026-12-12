@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sembako Tracker — Harga sembako, akhirnya transparan</title>
+<meta name="description" content="Lacak dan bandingkan riwayat harga sembako lintas warung, pasar, minimarket, dan supermarket. Pindai struk, lihat riwayat harga, dapat notifikasi saat harga turun.">
+<meta name="theme-color" content="#03110B">
+<meta property="og:title" content="Sembako Tracker — Harga sembako, akhirnya transparan">
+<meta property="og:description" content="Riwayat & perbandingan harga sembako untuk 282 juta konsumen Indonesia.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Lapisan dekoratif -->
+<div id="progress"></div>
+<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+
+<!-- NAVBAR -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="index.html" class="brand" aria-label="Sembako Tracker — beranda">
+      <img src="favicon.svg" alt="" width="40" height="40">
+      <div>Sembako Tracker<small>Harga transparan</small></div>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#fitur">Fitur</a>
+      <a href="#cara-kerja">Cara Kerja</a>
+      <a href="#harga">Harga Hari Ini</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a href="app.html" class="btn btn-primary btn-sm">Coba Demo →</a>
+      <button class="burger" id="burger" aria-label="Buka menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE MENU -->
+<nav class="mobile-menu" id="mobileMenu" aria-label="Menu seluler">
+  <a href="#fitur">Fitur</a>
+  <a href="#cara-kerja">Cara Kerja</a>
+  <a href="#harga">Harga Hari Ini</a>
+  <a href="#faq">FAQ</a>
+  <a href="app.html" class="btn btn-amber" style="margin-top:18px">Coba Demo →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="orb o1" aria-hidden="true"></span>
+  <span class="orb o2" aria-hidden="true"></span>
+  <span class="orb o3" aria-hidden="true"></span>
+  <span class="orb o4" aria-hidden="true"></span>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow">Riset pasar 2026 · Data Desember 2026</span>
+      <h1>Harga sembako,<br><span class="hl">akhirnya transparan.<svg viewBox="0 0 220 14" preserveAspectRatio="none" aria-hidden="true"><path d="M4 10 C 60 2, 140 2, 216 8" stroke="#F59E0B" stroke-width="6" fill="none" stroke-linecap="round"/></svg></span></h1>
+      <p class="lead">Lacak dan bandingkan riwayat harga sembako lintas <b>warung, pasar, minimarket, dan supermarket</b> — dari struk belanja Anda. Tahu di mana keranjang Anda paling murah, setiap hari.</p>
+      <div class="hero-actions">
+        <a href="app.html" class="btn btn-primary">🔍 Coba Demo Interaktif</a>
+        <a href="#cara-kerja" class="btn btn-ghost">Lihat Cara Kerja</a>
+      </div>
+      <div class="hero-trust">
+        <div><b data-count="282" data-suffix=" jt">0</b><span>Konsumen grocery</span></div>
+        <div><b data-count="3.9" data-suffix=" jt" data-decimals="1">0</b><span>Warung kelontong</span></div>
+        <div><b data-count="58" data-suffix="%">0</b><span>Mencari pembanding</span></div>
+      </div>
+    </div>
+    <div class="phone-wrap">
+      <div class="phone-ring" aria-hidden="true"></div>
+      <div class="float-card fc-1"><span class="emoji">🌶️</span><div>Cabai rawit merah<small>turun 6% minggu ini</small></div></div>
+      <div class="float-card fc-2"><span class="emoji">🏪</span><div>Warung Bu Tini<small>paling murah di sekitarmu</small></div></div>
+      <div class="float-card fc-3"><span class="emoji">🔔</span><div>Alert harga<small>beras di bawah Rp15.000</small></div></div>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="phone-notch"></div>
+          <div class="phone-status"><span>09.41</span><span>▮▮▮ 84%</span></div>
+          <div class="p-search"><span>🔍</span> Cari "cabe"…</div>
+          <div class="p-card">
+            <div class="p-row">
+              <div><div class="p-name">Cabai Rawit Merah</div><div class="p-sub">per kg · 5 toko</div></div>
+              <div style="text-align:right"><div class="p-price">Rp105.900</div><span class="p-badge up">▲ 3,2%</span></div>
+            </div>
+            <svg class="p-chart" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true">
+              <defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16A34A" stop-opacity=".35"/><stop offset="1" stop-color="#16A34A" stop-opacity="0"/></linearGradient></defs>
+              <path d="M0 46 C 30 40, 45 50, 70 42 S 110 24, 140 30 S 185 38, 210 26 S 265 14, 300 20 L300 64 L0 64 Z" fill="url(#pg)"/>
+              <path d="M0 46 C 30 40, 45 50, 70 42 S 110 24, 140 30 S 185 38, 210 26 S 265 14, 300 20" fill="none" stroke="#16A34A" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="p-stores">
+            <div class="p-store"><span><span class="p-dot"></span>Warung Bu Tini</span><span>Rp102.000<small>2 hari lalu · 14 laporan</small></span></div>
+            <div class="p-store"><span><span class="p-dot" style="background:#F59E0B"></span>Pasar Santa</span><span>Rp105.000<small>kemarin · 9 laporan</small></span></div>
+            <div class="p-store"><span><span class="p-dot" style="background:#94A3B8"></span>Superindo</span><span>Rp118.500<small>5 hari lalu · 6 laporan</small></span></div>
+          </div>
+          <div class="p-scan">📷 Pindai Struk</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker" aria-label="Harga hari ini (ilustrasi)">
+  <div class="ticker-track" id="tickerTrack"></div>
+</div>
+
+<!-- STATISTIK -->
+<section class="section" id="masalah">
+  <div class="container">
+    <div class="stats-band reveal">
+      <div class="stats-grid">
+        <div class="stat-item"><b data-count="6.21" data-suffix="%" data-decimals="2">0%</b><span>Inflasi pangan bergejolak 2025 — di atas IHK headline 2,92%</span></div>
+        <div class="stat-item"><b data-count="105900" data-prefix="Rp" data-format="thousand">Rp0</b><span>Harga cabai rawit merah per kg — Desember 2026</span></div>
+        <div class="stat-item"><b data-count="5" data-suffix="–6 lapis">0</b><span>Rantai perantara dari petani ke meja makan</span></div>
+        <div class="stat-item"><b data-count="4" data-suffix="–5 app">0</b><span>Aplikasi yang harus dibuka hanya untuk membandingkan satu barang</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FITUR -->
+<section class="section" id="fitur" style="padding-top:24px">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Fitur inti</span>
+      <h2>Satu aplikasi untuk <span class="hl">semua harga</span></h2>
+      <p class="lead">Lima fitur yang menjawab lima pertanyaan belanja paling mahal: di mana, berapa, kapan, kenapa, dan apakah saya bisa lebih hemat.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature reveal d1">
+        <div class="f-icon">📷</div>
+        <h3>1 · AI Receipt Scanner</h3>
+        <p>Pindai struk belanja dari toko mana pun — warung, pasar, minimarket. Ekstraksi item &amp; harga otomatis, dengan fallback manual jika struk pudar.</p>
+      </div>
+      <div class="feature reveal d2">
+        <div class="f-icon">📈</div>
+        <h3>2 · Riwayat Harga Pribadi</h3>
+        <p>Setiap item terlacak dari waktu ke waktu — grafik 7/30/90/365 hari, median, dan <b>harga per kg otomatis</b> untuk membongkar shrinkflation.</p>
+      </div>
+      <div class="feature reveal d3">
+        <div class="f-icon">🤝</div>
+        <h3>3 · Crowd-sourcing Komunitas</h3>
+        <p>Pengguna berkontribusi harga dari warung &amp; pasar yang belum terdigitalisasi — dengan moderasi, skor reputasi, dan anti-fraud.</p>
+      </div>
+      <div class="feature reveal d4">
+        <div class="f-icon">🔔</div>
+        <h3>4 · Smart Alerts</h3>
+        <p>Notifikasi saat harga turun di toko sekitar — sesuai ambang yang Anda tentukan. Default digest mingguan, tanpa spam, tanpa urgensi palsu.</p>
+      </div>
+      <div class="feature reveal d5">
+        <div class="f-icon">🧺</div>
+        <h3>5 · Basket Comparison</h3>
+        <p>Rekomendasi toko termurah untuk keranjang belanja Anda — "top-3 toko" yang jujur, diurutkan harga, bukan komisi.</p>
+      </div>
+      <div class="feature reveal d6" style="border-color:rgba(245,158,11,.5);background:linear-gradient(160deg,#FFFBEB,#FFF)">
+        <div class="f-icon" style="background:var(--amber-100)">🛡️</div>
+        <h3>Kepercayaan sebagai fitur</h3>
+        <p>Setiap harga menampilkan <b>sumber</b>, <b>usia data</b>, dan <b>jumlah observasi</b>. Metodologi terbuka. Tanpa pola gelap — komitmen yang tertulis di riset kami.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARA KERJA -->
+<section class="section" id="cara-kerja">
+  <div class="container">
+    <div class="how reveal">
+      <div class="section-head center" style="margin-bottom:0">
+        <span class="eyebrow">Cara kerja</span>
+        <h2>Dari struk menjadi <span class="hl">peta harga hidup</span></h2>
+      </div>
+      <div class="how-grid">
+        <div class="how-step">
+          <div class="num">1</div>
+          <span class="mini-emoji">📷</span>
+          <h4>Pindai</h4>
+          <p>Foto struk belanja Anda — satu ketukan. Dapatkan poin kontribusi &amp; penghematan.</p>
+        </div>
+        <div class="how-step">
+          <div class="num">2</div>
+          <span class="mini-emoji">🤖</span>
+          <h4>Normalisasi</h4>
+          <p>AI menormalkan SKU, ukuran, unit (Rp/kg), dan identitas toko — data mentah menjadi peta harga.</p>
+        </div>
+        <div class="how-step">
+          <div class="num">3</div>
+          <span class="mini-emoji">🔍</span>
+          <h4>Bandingkan</h4>
+          <p>Lihat riwayat harga, toko termurah, dan terima alert — keputusan belanja lebih cerdas.</p>
+        </div>
+        <div class="how-step">
+          <div class="num">4</div>
+          <span class="mini-emoji">🌱</span>
+          <h4>Berkembang</h4>
+          <p>Bagikan ke WhatsApp → komunitas tumbuh → data makin akurat untuk semua orang.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SHOWCASE HARGA -->
+<section class="section" id="harga">
+  <div class="container">
+    <div class="showcase">
+      <div class="chart-card reveal">
+        <div class="cc-head">
+          <div>
+            <div class="cc-title">Cabai Rawit Merah</div>
+            <div class="cc-sub">per kg · nasional · 90 hari terakhir</div>
+          </div>
+          <div class="cc-price">
+            <b>Rp105.900</b>
+            <span>▲ +13,4% sebulan</span>
+          </div>
+        </div>
+        <svg class="big-chart" id="heroChart" viewBox="0 0 560 260" preserveAspectRatio="none" aria-label="Grafik harga cabai rawit merah 90 hari (ilustrasi)">
+          <defs>
+            <linearGradient id="heroFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#F59E0B" stop-opacity=".30"/>
+              <stop offset="1" stop-color="#F59E0B" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g id="gridLines"></g>
+          <path id="heroArea" fill="url(#heroFill)"/>
+          <path id="heroLine" fill="none" stroke="#F59E0B" stroke-width="4" stroke-linecap="round"/>
+          <circle id="heroDot" r="7" fill="#fff" stroke="#F59E0B" stroke-width="4"/>
+        </svg>
+        <div class="chart-legend">
+          <span><i style="background:#F59E0B"></i>Harga rata-rata pasar</span>
+          <span><i style="background:#16A34A"></i>Observasi komunitas</span>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <span class="eyebrow">Data yang jujur</span>
+        <h2>Tahu <span class="hl">kapan</span> harga naik — sebelum belanja</h2>
+        <p class="lead" style="margin-top:14px">Riwayat harga 90 hari membuat pola musiman terlihat: lonjakan menjelang hari besar, penurunan setelah panen. Rencanakan belanja, bukan sekadar mengeluh.</p>
+        <div class="tick-list">
+          <div class="tl"><span class="emoji">🌶️</span><div><b>Cabai rawit merah</b><small>5 toko · diperbarui 2 hari lalu</small></div><span class="delta up">▲ 13,4%</span></div>
+          <div class="tl"><span class="emoji">🍚</span><div><b>Beras medium</b><small>8 toko · diperbarui kemarin</small></div><span class="delta up">▲ 2,1%</span></div>
+          <div class="tl"><span class="emoji">🥚</span><div><b>Telur ayam ras</b><small>6 toko · diperbarui hari ini</small></div><span class="delta down">▼ 1,8%</span></div>
+          <div class="tl"><span class="emoji">🫗</span><div><b>Minyak goreng kemasan</b><small>7 toko · diperbarui hari ini</small></div><span class="delta down">▼ 0,9%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH BAND -->
+<section class="section" style="padding-top:12px">
+  <div class="container">
+    <div class="research-band reveal">
+      <blockquote>“Harga sembako tersebar di warung, pasar, aplikasi minimarket, dan portal pemerintah yang hanya menerbitkan rata-rata. <em>Kami membangun lapisan riwayat &amp; perbandingan harga pertama</em> untuk pasar grocery Indonesia.”</blockquote>
+      <div class="attr">— Tesis produk, divalidasi riset pasar 24 domain: BPS · APJII · DataReportal · CNBC · YouGov · pemindaian 14 aplikasi Play Store (Des 2026)</div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow">Pertanyaan umum</span>
+      <h2>Yang perlu Anda <span class="hl">tahu</span></h2>
+    </div>
+    <div class="faq">
+      <details class="faq-item reveal">
+        <summary>Apakah ini aplikasi asli dengan data live?</summary>
+        <div class="faq-body">Versi ini adalah <b>demo interaktif</b> dari spesifikasi MVP — semua harga dan toko adalah ilustrasi (berbasis angka riset Desember 2026). Data live akan tersedia saat peluncuran pilot di Jakarta.</div>
+      </details>
+      <details class="faq-item reveal d1">
+        <summary>Dari mana data harga berasal?</summary>
+        <div class="faq-body">Tiga sumber: (1) <b>struk belanja</b> yang dipindai pengguna, (2) <b>laporan harga komunitas</b> untuk warung &amp; pasar yang belum terdigitalisasi, (3) <b>data pemerintah</b> (PIHPS/Panel Harga) sebagai baseline. Setiap harga menampilkan sumber, usia data, dan jumlah observasi.</div>
+      </details>
+      <details class="faq-item reveal d2">
+        <summary>Apakah data saya aman?</summary>
+        <div class="faq-body">Ya. Kami merancang privasi-by-default sesuai <b>UU PDP No. 27/2022 dan PP No. 33/2026</b>: consent eksplisit, gambar struk dihapus setelah ekstraksi, analitik teranonimisasi, dan hak hapus data dalam ≤30 hari.</div>
+      </details>
+      <details class="faq-item reveal d3">
+        <summary>Bagaimana dengan warung tradisional yang belum digital?</summary>
+        <div class="faq-body">Justru itu inti produk: <b>crowd-sourcing</b> memungkinkan pengguna melaporkan harga warung &amp; pasar secara manual — sesuatu yang tidak bisa dilakukan platform berbasis API peritel. Warung juga mendapat manfaat data tren.</div>
+      </details>
+      <details class="faq-item reveal d4">
+        <summary>Apakah aplikasinya gratis?</summary>
+        <div class="faq-body">Untuk konsumen: <b>gratis</b>. Model bisnis kami adalah B2B data &amp; analytics untuk merek FMCG, peritel, dan pemerintah — yang ingin memahami harga rak secara real-time. Konsumen tidak akan pernah ditagih untuk perbandingan harga.</div>
+      </details>
+      <details class="faq-item reveal d5">
+        <summary>Kapan dan di mana saya bisa memakainya?</summary>
+        <div class="faq-body">Pilot direncanakan di <b>Jakarta (2–3 kecamatan)</b> pada fase pertama (0–6 bulan), dilanjutkan Bandung &amp; Surabaya. Situs ini akan menjadi rumah indeks harga sembako mingguan yang terbuka untuk umum.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section" style="padding-top:8px">
+  <div class="container">
+    <div class="cta-final reveal">
+      <h2>Mulai bandingkan harga — <br>tanpa keliling lima toko</h2>
+      <p>Coba demo interaktifnya sekarang. Rasakan bagaimana rasanya tahu di mana keranjang Anda paling murah.</p>
+      <a href="app.html" class="btn btn-primary" style="font-size:1.05rem">🔍 Buka Demo Sekarang</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="brand" style="color:var(--cream)"><img src="favicon.svg" alt="" width="36" height="36"><div>Sembako Tracker<small>Harga transparan</small></div></div>
+        <p>Lapisan riwayat &amp; perbandingan harga sembako untuk konsumen Indonesia — dibangun dari riset pasar, spesifikasi MVP, dan standar UX yang dapat dipertanggungjawabkan.</p>
+        <p class="disclaimer">Demo ini menggunakan data ilustrasi. Dibuat sebagai bagian dari AI VC Candidate — riset pasar &amp; produk, Desember 2026.</p>
+      </div>
+      <div>
+        <h5>Produk</h5>
+        <a href="app.html">Demo interaktif</a>
+        <a href="#fitur">Fitur</a>
+        <a href="#cara-kerja">Cara kerja</a>
+        <a href="#harga">Harga hari ini</a>
+      </div>
+      <div>
+        <h5>Riset</h5>
+        <a href="ANALYSIS.md">Analisis mendalam</a>
+        <a href="ADDENDUM.md">Riset lanjutan</a>
+        <a href="UX_RESEARCH.md">Riset UX</a>
+        <a href="MVP_SPEC.md">Spesifikasi MVP</a>
+        <a href="PITCH_DECK.md">Pitch deck</a>
+      </div>
+      <div>
+        <h5>Kepatuhan</h5>
+        <a href="#faq">Privasi &amp; data</a>
+        <a href="#faq">Metodologi harga</a>
+        <a href="https://github.com/WallcroftGlisenti/AI-VC-Candidate-Riwayat-harga-sembako" target="_blank" rel="noopener">Repositori GitHub</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Sembako Tracker. Dibuat untuk AI VC Candidate.</span>
+      <span>Harga bersifat indikatif · Data demo, bukan data live</span>
+    </div>
+  </div>
+</footer>
+
+<script src="effects.js"></script>
+<script>
+/* ---------- Navbar scroll ---------- */
+const nav = document.getElementById('nav');
+addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 30), {passive:true});
+
+/* ---------- Burger menu ---------- */
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+burger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  burger.classList.toggle('open', open);
+  burger.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  mobileMenu.classList.remove('open'); burger.classList.remove('open');
+  burger.setAttribute('aria-expanded','false'); document.body.style.overflow = '';
+}));
+
+/* ---------- Reveal on scroll ---------- */
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ---------- Count-up ---------- */
+const fmt = (n, dec, format) => {
+  const v = dec ? n.toFixed(dec) : Math.round(n);
+  if (format === 'thousand') return Number(v).toLocaleString('id-ID');
+  return String(v).replace('.', ',');
+};
+const counters = document.querySelectorAll('[data-count]');
+const cio = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target; cio.unobserve(el);
+    const target = parseFloat(el.dataset.count);
+    const dec = parseInt(el.dataset.decimals || '0', 10);
+    const prefix = el.dataset.prefix || '';
+    const suffix = el.dataset.suffix || '';
+    const dur = 1400; const t0 = performance.now();
+    const tick = now => {
+      const p = Math.min((now - t0) / dur, 1);
+      const eased = 1 - Math.pow(1 - p, 3);
+      el.textContent = prefix + fmt(target * eased, dec, el.dataset.format) + suffix;
+      if (p < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
+}, {threshold:.4});
+counters.forEach(c => cio.observe(c));
+
+/* ---------- Ticker (data ilustrasi) ---------- */
+const tickerData = [
+  ['🌶️','Cabai Rawit Merah','Rp105.900','▲ 3,2%','up'],
+  ['🍚','Beras Medium','Rp14.900','▲ 0,8%','up'],
+  ['🥚','Telur Ayam Ras','Rp28.500','▼ 1,1%','down'],
+  ['🫗','Minyak Goreng','Rp17.500','▼ 0,4%','down'],
+  ['🧄','Bawang Merah','Rp42.000','▲ 2,6%','up'],
+  ['🍬','Gula Pasir','Rp17.200','▲ 0,5%','up'],
+  ['🌾','Tepung Terigu','Rp12.800','▼ 0,7%','down'],
+  ['🍗','Daging Ayam','Rp38.000','▲ 1,4%','up']
+];
+const track = document.getElementById('tickerTrack');
+if (track) {
+  const html = [...tickerData, ...tickerData].map(([e,n,p,d,c]) =>
+    `<span class="tick"><span>${e}</span> ${n} <span class="price">${p}</span><span class="${c}">${d}</span></span>`
+  ).join('');
+  track.innerHTML = html;
+}
+
+/* ---------- Hero chart: garis + area (animasi gambar) ---------- */
+(function(){
+  const line = document.getElementById('heroLine');
+  const area = document.getElementById('heroArea');
+  const dot = document.getElementById('heroDot');
+  const grid = document.getElementById('gridLines');
+  if (!line) return;
+  const W = 560, H = 260, pad = 8;
+  const pts = [200,196,204,190,186,192,178,170,175,160,166,150,158,148,156,140,132,138,126,120,128,118,112,120,110,104,116,102,96,90,98,88,92,84,90,82,86,80,78,84,74,70];
+  const n = pts.length;
+  const x = i => pad + (i / (n - 1)) * (W - pad * 2);
+  const y = v => H - pad - (v / 210) * (H - pad * 2);
+  // grid
+  let g = '';
+  for (let i = 1; i <= 4; i++) { const gy = pad + (i / 5) * (H - pad * 2); g += `<line x1="${pad}" y1="${gy}" x2="${W - pad}" y2="${gy}" stroke="rgba(148,163,184,.18)" stroke-width="1"/>`; }
+  grid.innerHTML = g;
+  // smooth path (Catmull-Rom → bezier)
+  const path = (() => {
+    let d = `M ${x(0)} ${y(pts[0])}`;
+    for (let i = 0; i < n - 1; i++) {
+      const p0 = {x: x(Math.max(i - 1, 0)), y: y(pts[Math.max(i - 1, 0)])};
+      const p1 = {x: x(i), y: y(pts[i])};
+      const p2 = {x: x(i + 1), y: y(pts[i + 1])};
+      const p3 = {x: x(Math.min(i + 2, n - 1)), y: y(pts[Math.min(i + 2, n - 1)])};
+      const c1x = p1.x + (p2.x - p0.x) / 6, c1y = p1.y + (p2.y - p0.y) / 6;
+      const c2x = p2.x - (p3.x - p1.x) / 6, c2y = p2.y - (p3.y - p1.y) / 6;
+      d += ` C ${c1x} ${c1y}, ${c2x} ${c2y}, ${p2.x} ${p2.y}`;
+    }
+    return d;
+  })();
+  line.setAttribute('d', path);
+  area.setAttribute('d', path + ` L ${x(n - 1)} ${H - pad} L ${x(0)} ${H - pad} Z`);
+  // animasi gambar
+  const len = line.getTotalLength();
+  line.style.strokeDasharray = len;
+  line.style.strokeDashoffset = len;
+  area.style.opacity = 0;
+  let drawn = false;
+  const draw = () => {
+    if (drawn) return; drawn = true;
+    line.style.transition = 'stroke-dashoffset 2s cubic-bezier(.22,.61,.36,1)';
+    area.style.transition = 'opacity 1.6s ease .4s';
+    requestAnimationFrame(() => { line.style.strokeDashoffset = 0; area.style.opacity = 1; });
+    // dot di ujung
+    dot.setAttribute('cx', x(n - 1)); dot.setAttribute('cy', y(pts[n - 1]));
+    dot.style.opacity = 0;
+    setTimeout(() => { dot.style.transition = 'opacity .4s ease'; dot.style.opacity = 1; }, 1800);
+  };
+  const c = document.getElementById('heroChart');
+  const o = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { draw(); o.disconnect(); } }), {threshold:.3});
+  o.observe(c);
+  setTimeout(draw, 1200);
+})();
+</script>
+</body>
+</html>
