@@ -2,7 +2,7 @@
 
 > **Baca file ini dulu sebelum mengubah apa pun.** Dokumen ini adalah *single source of truth* tentang
 > apa yang sudah dikerjakan, apa yang belum, dan urutan kerja yang tidak boleh diulang.
-> Diperbarui: 9 Desember 2026 · Repo: `https://github.com/ryhnsoka/KelompokTigaAI.git` · Branch: `main`.
+> Diperbarui: 12 Desember 2026 · Repo: `https://github.com/ryhnsoka/KelompokTigaAI.git` · Direktori app: `projects/rapikan/` · Branch: `main`.
 
 ---
 
@@ -65,7 +65,7 @@ Semua itu sudah selesai di commit `d031ae0` dan `803c00e` (lihat bawah).
 | 1 | **Database produksi** | Belum disediakan | Buat Postgres (Vercel Storage / Neon / Supabase), isi `DATABASE_URL` di Vercel, lalu jalankan `npx prisma db push` sekali. Tanpa ini data pesanan hilang saat restart. |
 | 2 | **Environment produksi** | Masih placeholder | Ganti `ADMIN_TOKEN` (jangan `admin-demo`), `WHATSAPP_ADMIN`, `REKENING_*`, `HARGA_IDR` di Vercel Project Settings → Environment Variables. |
 | 3 | **QRIS asli** | Placeholder | `src/app/beli/page.jsx` memakai kotak pola sebagai placeholder QRIS. Tambahkan QRIS sungguhan ke `public/` dan ganti markup-nya. |
-| 4 | **Deploy Vercel** | Belum di-trigger | Import repo di vercel.com/new → auto-detect Next.js. Setiap push ke `main` akan deploy otomatis. Tidak ada `vercel.json` karena tidak diperlukan. |
+| 4 | **Deploy Vercel** | Belum di-trigger | Import repo di vercel.com/new → set **Root Directory** ke `projects/rapikan` → auto-detect Next.js. Setiap push ke `main` akan deploy otomatis. Tidak ada `vercel.json` karena tidak diperlukan. |
 | 5 | **Notifikasi otomatis** | Belum ada | Admin harus mengecek `/admin` manual; pembeli mengecek status manual. Email/WhatsApp otomatis belum diimplementasikan. |
 | 6 | **Enforcement lisensi di web app** | Parsial | Kode divalidasi server-side di `/akses`, lalu badge disimpan di `localStorage`. Halaman `/app/index.html` statis tetap bisa dibuka langsung tanpa lisensi (mode demo). Untuk produksi: middleware/token bertanda tangan jika akses penuh harus dipagari. |
 | 7 | **Pembatasan demo vs lisensi penuh** | Belum ada | Saat ini demo dan lisensi menampilkan modul yang sama. Jika ingin praktik "coba gratis → beli penuh", tentukan batas demo dan terapkan di API/web app. |
@@ -78,6 +78,7 @@ Semua itu sudah selesai di commit `d031ae0` dan `803c00e` (lihat bawah).
 ## 5. CARA VERIFIKASI CEPAT (jangan ulangi dari nol)
 
 ```bash
+cd projects/rapikan
 npm install                 # postinstall: prisma generate
 npm run build               # WAJIB lolos sebelum push
 npm start                   # http://localhost:3000
