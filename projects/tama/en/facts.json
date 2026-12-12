@@ -1,0 +1,270 @@
+{
+  "meta": {
+    "title": "Riset Pasar — Riwayat Harga Sembako Indonesia",
+    "type": "market_research_report",
+    "language": "id",
+    "date": "2026-11-23",
+    "classification": "Rahasia (confidential)",
+    "pages": 20,
+    "source_original": "C:/Users/Irma Janu/AppData/Local/Cline/sembako_research/source_original.pdf",
+    "extracted_text": "sembako_full_text.txt",
+    "analysis": "ANALYSIS.md",
+    "analysis_date": "2026-12-12",
+    "integrity_note": "Session-attached copy was corrupted (binary streams replaced by U+FFFD). Analysis used intact original from Downloads."
+  },
+  "core_thesis": "No integrated, large-scale commercial app in Indonesia compares sembako prices in real time across warung kelontong, traditional markets and modern retail, despite ~58% of consumers actively seeking it.",
+  "market": {
+    "total_usd_bn": [101, 102],
+    "yoy_growth_pct": 5,
+    "traditional_trade": {"value_usd_bn": 77, "share_pct": [55, 67], "trend": "slowly declining"},
+    "modern_trade": {"value_usd_bn": 24, "share_pct": [25, 30], "trend": "aggressive growth"},
+    "e_grocery_qcommerce": {"value_usd_bn": 5, "share_pct": 5, "trend": "double-digit growth"},
+    "warung_count_m": 3.9,
+    "warung_count_2007_m": 6.1,
+    "umkm_retail_units_m": 14.44,
+    "kabupaten_kota_markets": 514,
+    "alfamart_indomaret_outlets": "44,000-50,000+",
+    "internal_inconsistency": "Components sum to ~$106B vs stated $101-102B; $77B implies ~76% of $101B, conflicting with 55-67% share label."
+  },
+  "inflation": {
+    "volatile_food_2025_pct": 6.21,
+    "ihk_2025_pct": 2.92,
+    "ihk_2024_end_pct": 1.57,
+    "volatile_food_2024_end_pct": 0.12,
+    "volatile_food_2024_q1_peak_pct": [8, 10],
+    "drivers": ["extreme weather (El Nino/La Nina/floods)", "religious holidays demand +20-40%", "global commodities (CPO, soy, wheat)", "distribution disruptions (5-6 intermediary layers)"]
+  },
+  "digital": {
+    "internet_penetration_pct": 80.66,
+    "internet_users_m": 229.4,
+    "urban_penetration_pct": 84.5,
+    "rural_penetration_pct": 77,
+    "genz_millennial_pct": 89,
+    "mobile_connections_m": 356,
+    "daily_online": "7h22m"
+  },
+  "consumer": {
+    "value_shopper_pct": 71,
+    "comparison_app_pct": 58,
+    "supermarket_app_pct": 63,
+    "shopping_list_pct": 59,
+    "source": "YouGov APAC Grocery Retail 2025 (single-source, intent-level)"
+  },
+  "commodities_2024_2025": [
+    {"name": "Beras (medium/premium)", "note": "Q1-Q2 2024 spike; GKP Rp6,800-7,000/kg above HPP; 2025 stable-high, new HET", "volatility": "HIGH"},
+    {"name": "Bawang merah", "note": "Apr 2024 ~Rp70,000/kg Java floods; 2025 cumulative +16%+", "volatility": "VERY_HIGH"},
+    {"name": "Cabai merah/rawit", "note": "Rp60,000-80,000+/kg at peaks; main volatile-food driver", "volatility": "EXTREME"},
+    {"name": "Minyak goreng", "note": "Stable; Minyakita at HET", "volatility": "LOW"},
+    {"name": "Telur ayam ras", "note": "Rp26,000-28,000/kg seasonal", "volatility": "MEDIUM"},
+    {"name": "Daging ayam ras", "note": "Rp35,000-41,000/kg, rises at HBKN", "volatility": "MEDIUM"}
+  ],
+  "competitors": {
+    "government": [
+      {"name": "PIHPS / hargapangan.id", "org": "Bank Indonesia + Kemendag", "limitation": "averages not per-store; limited markets; poor UX"},
+      {"name": "SP2KP", "org": "Kemendag", "limitation": "not real-time; macro; monthly bulletins"},
+      {"name": "Panel Harga", "org": "Bapanas", "limitation": "impractical for daily use"}
+    ],
+    "retailer_apps": [
+      {"name": "KlikIndomaret", "scope": "Indomaret only"},
+      {"name": "Alfagift", "scope": "Alfamart only"},
+      {"name": "Hypermart Online", "scope": "Hypermart only"},
+      {"name": "Super Indo App", "scope": "Super Indo only"}
+    ],
+    "egrocery_qcommerce": ["Sayurbox (farm-to-table, competitive fresh)", "TaniHub (B2C+B2B)", "Astro (15-min q-commerce, premium markup)", "Pasarnow (B2C + supply chain, Jabodetabek/Bandung/Surabaya)"],
+    "b2b_warung": ["AYO Toko (SRC)", "Mitra Bukalapak", "Mitra Tokopedia", "SuperApp / Mitra Warga"]
+  },
+  "gap_analysis": {
+    "multi_store_item_comparison": false,
+    "per_store_price_history": false,
+    "cheapest_basket_recommendation": false,
+    "price_drop_alerts": false,
+    "warung_vs_supermarket": false,
+    "promo_checking": "partial",
+    "national_regional_averages": true
+  },
+  "benchmarks": [
+    {"model": "Whole-basket comparator", "example": "mySupermarket UK 2006-2020", "status": "CLOSED", "lesson": "don't depend on retailer data feeds"},
+    {"model": "Whole-basket live", "example": "Basket (US), Trolley.co.uk", "status": "active, hard to scale", "lesson": "scraping expensive; retailers block bots"},
+    {"model": "Flyer aggregator", "example": "Flipp (North America)", "status": "big success", "lesson": "work WITH retailers"},
+    {"model": "Receipt scanner/AI", "example": "Groceries Tracker, CartLens", "status": "rising", "lesson": "consumer-sourced data, no API needed"},
+    {"model": "Q-commerce comparator", "example": "Quick Compare, Comparify (India)", "status": "developing", "lesson": "fits urban Indonesia"},
+    {"model": "RECOMMENDED for RI", "example": "Receipt scanning + crowd-sourcing", "status": "recommended", "lesson": "no retailer cooperation; covers warung; real transactions; high accuracy"}
+  ],
+  "tam_sam_som_m": {"tam": 282, "sam": [160, 180], "som": [25, 40]},
+  "feasibility_scores": {
+    "receipt_scanner_price_history": 16,
+    "promo_aggregator_flipp": 14,
+    "crowdsourced_price_db": 13,
+    "qcommerce_comparator": 13,
+    "b2b_saas_warung": 12,
+    "full_api_comparator": 8,
+    "scale": "out of 20"
+  },
+  "product": {
+    "name": "Smart Sembako Tracker",
+    "features": ["AI receipt scanner", "personal price history", "community crowd-sourcing", "smart price-drop alerts", "basket comparison"]
+  },
+  "gtm": {
+    "phase1": {"window": "0-6 months", "actions": "MVP receipt scanner; Jakarta/Surabaya/Bandung; 10k early adopters; PIHPS seed data"},
+    "phase2": {"window": "6-18 months", "actions": "community crowd-sourcing; PIHPS + promo catalogs; alerts + basket comparison; affiliate & brand partnerships"},
+    "phase3": {"window": "18-36 months", "actions": "tier-2/3 cities; B2B data analytics; warung/e-grocery partnerships; white-label Pemda"}
+  },
+  "personas": [
+    {"tier": 1, "persona": "Urban housewives 25-45", "traits": "price-sensitive, shop 2-3x/week"},
+    {"tier": 2, "persona": "Students & young workers", "traits": "budget-limited, digital native, gamification"},
+    {"tier": 3, "persona": "Warung owners / UMKM", "traits": "need competitor prices, thin margins (B2B)"}
+  ],
+  "monetization": [
+    {"stream": "Freemium", "phase": "1", "potential": 2},
+    {"stream": "Affiliate marketing", "phase": "2", "potential": 3},
+    {"stream": "B2B data & analytics", "phase": "2-3", "potential": 5},
+    {"stream": "Brand partnerships", "phase": "2-3", "potential": 4},
+    {"stream": "White-label pemerintah", "phase": "3", "potential": 3}
+  ],
+  "risks": [
+    {"risk": "Retailer blocks transparency", "probability": "HIGH", "impact": "HIGH", "mitigation": "receipt scanning (consumer-side data)"},
+    {"risk": "Cold start (empty DB)", "probability": "HIGH", "impact": "HIGH", "mitigation": "PIHPS seed + gamified early contributors"},
+    {"risk": "Monetization difficulty", "probability": "MEDIUM", "impact": "HIGH", "mitigation": "B2B pivot early; freemium+affiliate hybrid"},
+    {"risk": "Crowd accuracy", "probability": "MEDIUM", "impact": "MEDIUM", "mitigation": "AI verification + moderation + reputation scoring"},
+    {"risk": "Big competitor entry", "probability": "MEDIUM", "impact": "HIGH", "mitigation": "first-mover + community/data moat"},
+    {"risk": "Data-privacy regulation", "probability": "LOW", "impact": "MEDIUM", "mitigation": "compliance by design; anonymization"}
+  ],
+  "verdict": "Strong demand + real gap + adequate infrastructure + policy support; entry timing optimal 2026-2027.",
+  "verification_2026_12_12": {
+    "verified": [
+      "APJII 2025 internet penetration 80.66% (Kompas, 6 Aug 2025)",
+      "BPS Dec 2025 YoY inflation 2.92% (official BPS, 5 Jan 2026)",
+      "Alfamart+Indomaret 44,366 gerai (CNBC Indonesia, 27 Feb 2026)",
+      "mySupermarket 2006 to 1 Mar 2020 closure (Wikipedia)",
+      "DataReportal Digital 2025: 356M mobile connections, 212M internet users (alternate methodology)",
+      "No dominant integrated sembako price comparator found in Dec 2026 news scan"
+    ],
+    "corrections_for_reuse": [
+      "'$101 M' must be read as $101 billion (miliar)",
+      "Components sum ~$106B vs stated total $101-102B",
+      "Traditional $77B implies ~76% share vs stated 55-67%",
+      "58%/71% YouGov stats are single-source and intent-level",
+      "SOM 25-40M is ambitious for 3-year horizon",
+      "Missing: financial model, CAC/LTV, SKU architecture, UU PDP compliance"
+    ],
+    "new_context_2026": [
+      "Kemkomdigi drafting price-transparency rules for delivery services (Oct 2026)",
+      "Kopdes Merah Putih village cooperative rollout (~80k outlets) - channel/white-label opportunity",
+      "Warung Madura 24-hour chains emerging",
+      "Rupiah weakness pressuring imported staples (wheat/soy), Kompas Mar 2026"
+    ]
+  },
+  "addendum_2026_12": {
+    "document": "ADDENDUM.md",
+    "new_competitors": {
+      "snapcart": {
+        "what": "Indonesian receipt-scanning consumer panel + B2B shopper data; services TASC/OPTI/CART; clients Nestle, Wardah, L'Oreal",
+        "significance": "proves receipt-to-B2B-data model works; not a consumer price comparator; potential partner/acquirer; watch for consumer pivot"
+      },
+      "app_store_scan": {
+        "query": "harga sembako",
+        "apps_found": 14,
+        "integrated_comparator_exists": false,
+        "examples": ["Daftar Harga Sembako (Gedevio 4.6)", "Harga Sembako Provinsi (TRANSNITY 3.9)", "Harga Pangan Nasional (BI 3.7)", "Panel Harga Pangan (Bapanas 2.6)", "Hargapedia (Intrack MY 3.9)", "PriceSnap (4.8)", "B2B grosir apps"]
+      },
+      "legacy_comparators": {"iprice": "legacy, no current grocery presence", "priceza": "legacy, 2018-era coverage only"},
+      "astro": {"status": "Google Play Best of 2026", "note": "q-commerce strong; data source/partner"},
+      "getplus": {"status": "first AI retail media network in Indonesia (Jan 2024)"},
+      "kopdes": {"built": 31397, "revenue_idr_bn": 403.58, "note": "transactions dominated by fertilizer and sembako; target ~80k outlets"}
+    },
+    "live_snapshot_dec_2026": {
+      "chili_rawit_red_national_idr_kg": 105900,
+      "chili_mamuju_idr_kg": 120000,
+      "rice_yoy_pct": 13.01,
+      "bulog_nataru_buffer_tons": 400000,
+      "inflation_oct_2026_yoy_pct": 2.23,
+      "digital_2026": {"internet_users_m": 230, "penetration_pct": 80.5, "mobile_connections_m": 331, "social_identities_m": 180, "population_m": 286, "urban_pct": 60},
+      "qris": {"users_m": 65.77, "merchants_m": 44.86, "q3_2026_growth_pct": 75.8},
+      "startup_funding_2026_idr_tn": 7.02
+    },
+    "financial_framework": {
+      "cpi_usd": [0.15, 0.6],
+      "blended_cac_usd": [0.5, 2.0],
+      "d30_retention_pct": [2, 6],
+      "ocr_cost_per_receipt_usd": [0.000, 0.01],
+      "affiliate_rate_pct": [1, 5],
+      "b2b_acv_usd": [10000, 50000],
+      "retail_media_cpm_usd": [2, 8],
+      "seed_need_usd": [1500000, 3000000],
+      "note": "all ranges are ESTIMATES for planning"
+    },
+    "tech_stack": {
+      "ocr": ["ML Kit on-device (free)", "Document AI/Textract ~$1.5/1k pages", "LLM vision ~$0.002-0.01/scan"],
+      "sku_taxonomy_mvp": [300, 1000],
+      "sku_taxonomy_year2": [5000, 15000],
+      "data_quality_target": ">=3 observations/SKU/week/city; freshness <7d for 80% SKUs"
+    },
+    "legal": {
+      "uu_pdp": "Law 27/2022, effective 17 Oct 2024, sanctions up to 2% annual revenue",
+      "pp_33_2026": "implementing regulation in force (Hukumonline 21 Oct 2026); PDP agency formation accelerated (Sep 2026)",
+      "other": ["PSE registration via OSS", "PMSE VAT", "UU ITE", "KPPU compliance", "app-store UGC moderation"]
+    },
+    "expanded_risks": [
+      "Snapcart or similar launches consumer comparator (M x H)",
+      "AI search commoditization (M x H)",
+      "PDP enforcement after PP 33/2026 (M x M)",
+      "Kopdes pricing distortions (M x M)",
+      "Funding market selectivity (H x H)",
+      "Data poisoning / fake receipts (M x M)",
+      "Platform dependency (M x M)",
+      "Retailer pushback on promo data (L x M)"
+    ]
+  },
+  "research_completeness": {
+    "certified_date": "2026-12-12",
+    "desk_research_domains_done": 18,
+    "primary_research_required": [
+      "consumer willingness-to-pay / price elasticity",
+      "actual CAC/LTV/retention for this product",
+      "true SKU coverage & receipt-format mix by city",
+      "retailer/partner willingness (data, promos, white-label)",
+      "legal opinion on UU PDP/PP 33/2026 for receipt data"
+    ],
+    "inherently_unknowable": ["exact competitor roadmaps (Snapcart, super-apps)"],
+    "verdict": "All desk-researchable domains complete and documented as of 12 Dec 2026; only 5 primary-research unknowns remain"
+  },
+  "ux_research": {
+    "document": "UX_RESEARCH.md",
+    "research_date": "2026-12-12",
+    "effectiveness_model": {
+      "weights_pct": {"performance": 20, "clarity": 20, "trust": 20, "ease": 15, "habit": 15, "inclusion": 10},
+      "launch_target": 75,
+      "world_class": 88
+    },
+    "benchmarks": {
+      "cart_abandonment_pct": 70.22,
+      "abandonment_reasons_pct": {"extra_costs": 48, "forced_account": 26, "slow_delivery": 23, "complicated_checkout": 22, "no_total_upfront": 22, "distrust": 19, "site_errors": 13, "long_process": 12, "payment_options": 12, "card_declined": 8},
+      "first_impression_ms": 50,
+      "credibility_design_driven_pct": 75,
+      "choice_overload_jam": {"24_options_purchase_pct": 3, "6_options_purchase_pct": 30},
+      "disability_people_billion": 1.3,
+      "sus_industry_average": 68,
+      "sus_target": 75,
+      "task_success_target_pct": 90,
+      "first_click_target_pct": 60,
+      "seq_target": 5.5,
+      "d30_retention_target_pct": 8,
+      "activation_target_pct": 25,
+      "alerts_optin_target_pct": 30
+    },
+    "core_web_vitals": {"lcp_s": 2.5, "inp_ms": 200, "cls": 0.1, "ttfb_s": 0.8, "lcp_goal_s": 2.0},
+    "performance_budget": {"initial_js_css_kb": 170, "hero_image_kb": 100, "font_families": 2, "third_party_js": 0},
+    "accessibility": {"standard": "WCAG 2.2 AA (ISO/IEC 40500:2025)", "min_target_css_px": 24, "recommended_tap_dp": 48, "contrast_ratio": "4.5:1", "base_font_px": 16, "elderly_mode": true},
+    "ia": {"nav": ["Beranda", "Cari", "Pindai", "Notifikasi", "Akun"], "home": "search-first + harga hari ini + promo module", "categories": ["Beras", "Minyak & Gula", "Bumbu Dapur", "Telur & Daging", "Susu & Anak", "Lainnya"]},
+    "validation_plan": {
+      "phase0": "heuristic evaluation (3 evaluators) + competitive scorecard",
+      "phase1": "3 RITE rounds x 5 users; card sort; tree test n>=50; first-click n>=30",
+      "phase2": "unmoderated n>=100/flow; SUS; HEART; Lighthouse CI + RUM",
+      "phase3": ["search vs scan first", "Rp/kg prominence", "freshness badge", "top-3 card", "digest vs daily", "sponsorship disclosure", "savings counter", "guest-first", "sparkline", "WA share card"],
+      "stats": {"alpha": 0.05, "power": 0.8, "srm_check": true, "guardrails": ["crash-free", "p95 latency", "uninstalls", "complaints"]}
+    },
+    "dark_pattern_policy": "prohibited: comparison prevention, hidden costs, fake scarcity/urgency/social proof, preselection, confirmshaming, hard to cancel, disguised ads",
+    "completeness": {"domains_documented": 16, "primary_testing_required": 3, "monitored": 1, "verdict": "No desk-researchable UX question remains open as of 12 Dec 2026"}
+  }
+}
+

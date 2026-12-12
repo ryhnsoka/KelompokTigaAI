@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demo — Sembako Tracker</title>
+<meta name="description" content="Demo interaktif Sembako Tracker: cari harga sembako, lihat riwayat harga, bandingkan toko, set alert, dan pindai struk.">
+<meta name="theme-color" content="#03110B">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="app-body">
+
+<div id="progress"></div>
+<div class="aurora" aria-hidden="true"><span class="a1"></span><span class="a2"></span><span class="a3"></span><span class="a4"></span></div>
+<div class="grain" aria-hidden="true"></div>
+<div id="cursor" aria-hidden="true"></div>
+
+
+<header class="app-top">
+  <a href="index.html" class="back-link">← Beranda</a>
+  <a href="index.html" class="brand" style="gap:10px">
+    <img src="favicon.svg" alt="" width="34" height="34">
+    <span>Sembako Tracker</span>
+  </a>
+  <span class="demo-badge">Demo · Data ilustrasi</span>
+</header>
+
+<main class="app-shell">
+  <div class="search-hero">
+    <h1>Cari harga sembako 🛒</h1>
+    <p>Ketik nama barang — lihat riwayat harga &amp; toko termurah di sekitar Anda.</p>
+    <div class="search-box">
+      <span class="s-icon">🔍</span>
+      <input id="searchInput" type="text" placeholder="Coba: cabe, beras, telur, minyak…" autocomplete="off" aria-label="Cari barang sembako" aria-autocomplete="list" aria-controls="suggestions">
+      <button class="s-clear" id="searchClear" aria-label="Bersihkan pencarian">✕</button>
+      <div class="suggestions" id="suggestions" role="listbox"></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="chips" style="margin-top:14px">
+      <button class="chip" id="openBasket">🧺 Keranjang (<span id="basketCount">0</span>)</button>
+      <button class="chip" id="openScan">📷 Pindai struk</button>
+    </div>
+  </div>
+
+  <section class="panel" id="skuPanel" aria-live="polite">
+    <div class="panel-head">
+      <div>
+        <h2 id="skuTitle">—</h2>
+        <div class="sub" id="skuSub">—</div>
+      </div>
+      <div class="price-now">
+        <b id="skuPrice">—</b>
+        <span id="skuDelta">—</span>
+      </div>
+    </div>
+    <div class="range-tabs" role="tablist" aria-label="Rentang waktu">
+      <button data-range="7" role="tab">7 hari</button>
+      <button data-range="30" class="active" role="tab" aria-selected="true">30 hari</button>
+      <button data-range="90" role="tab">90 hari</button>
+      <button data-range="365" role="tab">365 hari</button>
+    </div>
+    <div class="chart-wrap">
+      <svg class="sku-chart" id="skuChart" viewBox="0 0 900 240" preserveAspectRatio="none" aria-label="Grafik riwayat harga">
+        <defs>
+          <linearGradient id="skuFill" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#16A34A" stop-opacity=".25"/>
+            <stop offset="1" stop-color="#16A34A" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <g id="skuGrid"></g>
+        <path id="skuArea" fill="url(#skuFill)"/>
+        <path id="skuLine" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round"/>
+        <g id="skuPoints"></g>
+      </svg>
+      <div class="chart-tip" id="chartTip"></div>
+    </div>
+    <h3 style="font-size:1rem;margin-bottom:12px">🏪 Toko di sekitar Anda <span style="color:var(--muted);font-weight:600;font-size:.8rem">(urut harga terendah)</span></h3>
+    <div class="store-list" id="storeList"></div>
+    <div class="store-actions">
+      <button class="alert-btn" id="alertBtn">🔔 Buat peringatan harga</button>
+      <button class="report-btn" id="reportBtn">📸 Laporkan harga baru</button>
+      <button class="report-btn" id="addBasketBtn">🧺 Tambah ke keranjang</button>
+    </div>
+  </section>
+
+  <section class="panel" id="basketPanel">
+    <div class="panel-head">
+      <div>
+        <h2>🧺 Keranjang saya</h2>
+        <div class="sub">Bandingkan total belanja Anda antar toko — dihitung dari harga tersedia.</div>
+      </div>
+    </div>
+    <div class="basket-layout">
+      <div class="basket-items" id="basketItems"></div>
+      <div class="basket-compare">
+        <h4>Perbandingan total</h4>
+        <div id="compareList"></div>
+        <div class="compare-note">Harga ilustrasi. Di versi live: harga real-time dari observasi komunitas &amp; struk, lengkap dengan badge kesegaran per toko.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="scanPanel">
+    <div class="panel-head">
+      <div>
+        <h2>📷 Pindai struk</h2>
+        <div class="sub">Demo simulasi — di versi live, kamera akan membuka dengan panduan bingkai.</div>
+      </div>
+    </div>
+    <div class="scan-zone" id="scanZone" role="button" tabindex="0" aria-label="Mulai simulasi pemindaian struk">
+      <span class="big-emoji">🧾</span>
+      <b>Ketuk untuk simulasi pindai struk</b>
+      <small>atau seret gambar struk ke sini</small>
+    </div>
+    <div class="scan-preview" id="scanPreview">
+      <div class="laser"></div>
+      <div class="receipt">
+        <div class="r-head">WARUNG BU TINI<br>Jl. Tebet Timur Dalam No. 12<br>12/12/2026 09:41</div>
+        <div class="r-line"><span>Cabai Rawit Merah 1 kg</span><span>Rp102.000</span></div>
+        <div class="r-line"><span>Beras Medium 5 kg</span><span>Rp72.500</span></div>
+        <div class="r-line"><span>Telur Ayam 1 kg</span><span>Rp28.000</span></div>
+        <div class="r-total"><span>TOTAL</span><span>Rp202.500</span></div>
+      </div>
+    </div>
+    <table class="extract-table" id="extractTable" style="display:none">
+      <thead><tr><th>Item</th><th>Qty</th><th>Harga (Rp)</th></tr></thead>
+      <tbody>
+        <tr><td><input value="Cabai Rawit Merah" aria-label="Item 1"></td><td><input type="number" value="1" min="0.1" step="0.1" aria-label="Qty 1"></td><td><input type="number" value="102000" aria-label="Harga 1"></td></tr>
+        <tr><td><input value="Beras Medium" aria-label="Item 2"></td><td><input type="number" value="5" min="0.1" step="0.1" aria-label="Qty 2"></td><td><input type="number" value="72500" aria-label="Harga 2"></td></tr>
+        <tr><td><input value="Telur Ayam" aria-label="Item 3"></td><td><input type="number" value="1" min="0.1" step="0.1" aria-label="Qty 3"></td><td><input type="number" value="28000" aria-label="Harga 3"></td></tr>
+      </tbody>
+    </table>
+    <div class="store-actions" id="scanActions" style="display:none">
+      <button class="btn btn-primary btn-sm" id="confirmScan">✓ Simpan 3 harga (demo)</button>
+      <button class="report-btn" id="retryScan">↻ Pindai ulang</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"><span class="t-emoji" id="toastEmoji">✅</span><span id="toastText">Berhasil!</span></div>
+
+  <div class="modal-overlay" id="alertModal" role="dialog" aria-modal="true" aria-labelledby="alertModalTitle">
+    <div class="modal">
+      <h3 id="alertModalTitle">🔔 Buat peringatan harga</h3>
+      <p class="m-sub" id="alertModalSub">—</p>
+      <label for="alertThreshold">Beri tahu saya saat harga di bawah</label>
+      <input type="number" id="alertThreshold" inputmode="numeric">
+      <label for="alertFreq">Frekuensi</label>
+      <select id="alertFreq">
+        <option>Digest mingguan (disarankan)</option>
+        <option>Instan saat turun</option>
+        <option>Harian</option>
+      </select>
+      <div class="m-actions">
+        <button class="btn btn-ghost btn-sm" id="alertCancel">Batal</button>
+        <button class="btn btn-primary btn-sm" id="alertConfirm">Simpan alert</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="reportModal" role="dialog" aria-modal="true" aria-labelledby="reportModalTitle">
+    <div class="modal">
+      <h3 id="reportModalTitle">📸 Laporkan harga</h3>
+      <p class="m-sub" id="reportModalSub">—</p>
+      <label for="reportStore">Toko</label>
+      <select id="reportStore">
+        <option>Warung Bu Tini</option>
+        <option>Pasar Santa</option>
+        <option>Indomaret Tebet</option>
+        <option>Alfamart Kebayoran</option>
+        <option>Superindo</option>
+      </select>
+      <label for="reportPrice">Harga per unit (Rp)</label>
+      <input type="number" id="reportPrice" inputmode="numeric">
+      <div class="m-actions">
+        <button class="btn btn-ghost btn-sm" id="reportCancel">Batal</button>
+        <button class="btn btn-primary btn-sm" id="reportConfirm">Kirim laporan</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<div style="text-align:center;padding:0 0 40px;font-size:.75rem;color:var(--faint)">
+  Demo interaktif — semua data ilustrasi · <a href="index.html" style="color:var(--emerald-2);font-weight:700">← Kembali ke beranda</a>
+</div>
+
+<script src="effects.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
