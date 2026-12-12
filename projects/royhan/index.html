@@ -5,10 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
   <title>Reda - Catatan Malam &amp; Pelacak Pemicu</title>
+  <meta name="description" content="Reda: catatan malam pribadi untuk melacak suasana hati, jam tidur, dan pemicu kecemasan. Data tersimpan di perangkatmu, tanpa akun.">
+  <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
+  <meta property="og:title" content="Reda - Catatan Malam &amp; Pelacak Pemicu">
+  <meta property="og:description" content="Catat suasana hati, tidur, dan pemicu kecemasan. Privat, tersimpan di perangkatmu.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2328594b'/%3E%3Cpath d='M18 13a6 6 0 1 1-7-7 4.6 4.6 0 0 0 7 7Z' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <a href="#konten-utama" class="skip-link">Langsung ke konten utama</a>
+
+  <noscript>
+    <p class="noscript-note">Reda membutuhkan JavaScript untuk menyimpan catatan di perangkat ini. Aktifkan JavaScript lalu muat ulang halaman.</p>
+  </noscript>
 
   <header class="topbar no-print">
     <div class="shell topbar-inner">
@@ -33,7 +44,7 @@
       <div class="topbar-tools">
         <button type="button" class="tool-btn" commandfor="breath-dialog" command="show-modal">Napas 4-7-8</button>
         <button type="button" class="tool-btn" commandfor="crisis-dialog" command="show-modal">Bantuan</button>
-        <button type="button" class="tool-btn" id="theme-toggle" aria-pressed="false">Sistem</button>
+        <button type="button" class="tool-btn" id="theme-toggle">Sistem</button>
       </div>
     </div>
   </header>
@@ -60,7 +71,7 @@
     </div>
 
     <!-- PANEL 1: CHECK-IN MALAM -->
-    <section id="panel-checkin" role="tabpanel" aria-labelledby="tab-checkin" class="panel panel-narrow no-print">
+    <section id="panel-checkin" tabindex="0" role="tabpanel" aria-labelledby="tab-checkin" class="panel panel-narrow no-print">
       <form id="checkin-form" aria-labelledby="checkin-heading" novalidate>
         <div class="sheet-top">
           <div class="sheet-top-title">
@@ -85,7 +96,7 @@
           </div>
         </div>
 
-        <fieldset class="form-section" id="mood-fieldset">
+        <fieldset class="form-section" id="mood-fieldset" aria-describedby="mood-error">
           <legend>Bagaimana suasana hatimu sekarang? <span class="req-mark" aria-hidden="true">*</span></legend>
           <div class="mood-strip" id="mood-options">
             <div class="mood-option">
@@ -170,19 +181,19 @@
           <div class="notes-grid">
             <div class="field">
               <label for="note-tomorrow">Bisa diurus besok pagi</label>
-              <textarea id="note-tomorrow" name="tomorrowAction" rows="3" maxlength="220" aria-describedby="hint-tomorrow" placeholder="Satu langkah kecil agar otak berhenti mengulang tugas malam ini..."></textarea>
+              <textarea id="note-tomorrow" lang="id" autocomplete="off" name="tomorrowAction" rows="3" maxlength="220" aria-describedby="hint-tomorrow" placeholder="Satu langkah kecil agar otak berhenti mengulang tugas malam ini..."></textarea>
               <span id="hint-tomorrow" class="hint-text">Tampil sebagai pengingat singkat besok.</span>
             </div>
             <div class="field">
               <label for="note-release">Di luar kendali malam ini</label>
-              <textarea id="note-release" name="releaseNote" rows="3" maxlength="280" aria-describedby="hint-release" placeholder="Tuangkan 1 sampai 3 kalimat singkat lalu lepaskan..."></textarea>
+              <textarea id="note-release" lang="id" autocomplete="off" name="releaseNote" rows="3" maxlength="280" aria-describedby="hint-release" placeholder="Tuangkan 1 sampai 3 kalimat singkat lalu lepaskan..."></textarea>
               <span id="hint-release" class="hint-text">Tersimpan privat hanya di perangkat ini.</span>
             </div>
           </div>
 
           <div class="field field-gratitude">
             <label for="note-gratitude">Satu hal kecil yang disyukuri hari ini</label>
-            <input type="text" id="note-gratitude" name="gratitude" maxlength="160" enterkeyhint="done" placeholder="Hal sederhana yang berjalan baik hari ini...">
+            <input type="text" id="note-gratitude" lang="id" autocomplete="off" name="gratitude" maxlength="160" enterkeyhint="done" placeholder="Hal sederhana yang berjalan baik hari ini...">
           </div>
         </fieldset>
 
@@ -191,12 +202,13 @@
           <button type="button" id="btn-cancel-edit" class="btn btn-ghost" hidden>Batal ubah</button>
           <button type="button" class="btn btn-ghost" commandfor="breath-dialog" command="show-modal">Tutup dengan napas 4-7-8</button>
         </div>
+        <p class="hint-text kbd-hint">Tips: tekan <kbd>Ctrl</kbd>/<kbd>&#8984;</kbd> + <kbd>Enter</kbd> di kolom catatan untuk menyimpan.</p>
         <p id="form-status" class="status-message" role="status" aria-live="polite"></p>
       </form>
     </section>
 
     <!-- PANEL 2: KALENDER & RIWAYAT -->
-    <section id="panel-riwayat" role="tabpanel" aria-labelledby="tab-riwayat" class="panel no-print" hidden>
+    <section id="panel-riwayat" tabindex="0" role="tabpanel" aria-labelledby="tab-riwayat" class="panel no-print" hidden>
       <div class="history-layout">
         <aside class="calendar-pane">
           <div class="pane-head">
@@ -254,7 +266,7 @@
     </section>
 
     <!-- PANEL 3: POLA PEMICU -->
-    <section id="panel-pola" role="tabpanel" aria-labelledby="tab-pola" class="panel no-print" hidden>
+    <section id="panel-pola" tabindex="0" role="tabpanel" aria-labelledby="tab-pola" class="panel no-print" hidden>
       <div class="stat-strip" id="analytics-kpis" aria-label="Ringkasan statistik"></div>
 
       <section class="flat-section">
@@ -280,7 +292,7 @@
     </section>
 
     <!-- PANEL 4: RINGKASAN PSIKOLOG & PRIVASI -->
-    <section id="panel-ringkasan" role="tabpanel" aria-labelledby="tab-ringkasan" class="panel" hidden>
+    <section id="panel-ringkasan" tabindex="0" role="tabpanel" aria-labelledby="tab-ringkasan" class="panel" hidden>
       <div class="summary-bar no-print">
         <div>
           <h2>Laporan ringkas 14 hari</h2>
@@ -364,6 +376,8 @@
       </div>
     </section>
   </main>
+
+  <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
 
   <footer class="app-footer no-print">
     <div class="shell footer-inner">

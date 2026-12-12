@@ -10,7 +10,7 @@
     4: { label: "Baik", cls: "mood-tone-4" },
     3: { label: "Biasa", cls: "mood-tone-3" },
     2: { label: "Gelisah", cls: "mood-tone-2" },
-    1: { label: "Penuh / Cemas", cls: "mood-tone-1" }
+    1: { label: "Cemas", cls: "mood-tone-1" }
   };
 
   const BEDTIMES = {
@@ -217,6 +217,23 @@
     return node;
   };
 
+  // Toast (status + optional undo)
+  let toastTimer = null;
+  const toast = (msg, undoFn) => {
+    const box = $("toast");
+    box.textContent = "";
+    box.append(el("span", "", msg));
+    if (undoFn) {
+      const b = el("button", "link-btn", "Urungkan");
+      b.type = "button";
+      b.addEventListener("click", () => { undoFn(); box.hidden = true; });
+      box.appendChild(b);
+    }
+    box.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { box.hidden = true; }, undoFn ? 8000 : 3500);
+  };
+
   // Storage
   const loadEntries = () => {
     try {
@@ -254,20 +271,19 @@
     if (!btn) return;
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
     let mode = "system";
+    try { mode = localStorage.getItem("reda_theme_v1") || "system"; } catch { /* ignore */ }
 
+    btn.setAttribute("aria-label", "Ganti tema tampilan");
     const apply = () => {
       root.classList.remove("theme-light", "theme-dark");
       if (mode === "light") {
         root.classList.add("theme-light");
         btn.textContent = "Terang";
-        btn.setAttribute("aria-pressed", "true");
       } else if (mode === "dark") {
         root.classList.add("theme-dark");
         btn.textContent = "Gelap";
-        btn.setAttribute("aria-pressed", "true");
       } else {
         btn.textContent = mq.matches ? "Sistem (Gelap)" : "Sistem (Terang)";
-        btn.setAttribute("aria-pressed", "false");
       }
     };
 
@@ -275,6 +291,7 @@
       if (mode === "system") mode = mq.matches ? "light" : "dark";
       else if (mode === "dark") mode = "light";
       else mode = "system";
+      try { localStorage.setItem("reda_theme_v1", mode); } catch { /* ignore */ }
       apply();
     });
 
@@ -428,6 +445,8 @@
       } else {
         btn.setAttribute("aria-label", `${day} ${monthDate.toLocaleDateString("id-ID", { month: "long" })}: belum ada catatan`);
       }
+      btn.dataset.key = key;
+      btn.setAttribute("aria-pressed", selectedCalendarDate === key ? "true" : "false");
       if (selectedCalendarDate === key) btn.classList.add("is-selected");
 
       btn.appendChild(el("span", "", String(day)));
@@ -437,6 +456,8 @@
         selectedCalendarDate = selectedCalendarDate === key ? null : key;
         renderCalendar();
         renderEntriesList();
+        const again = $("calendar-grid").querySelector(`[data-key="${key}"]`);
+        if (again) again.focus();
       });
 
       grid.appendChild(btn);
@@ -484,10 +505,18 @@
       const delBtn = el("button", "btn btn-ghost btn-sm", "Hapus");
       delBtn.type = "button";
       delBtn.addEventListener("click", () => {
+        const before = entries.slice();
+        const wasDemo = isDemoMode;
         entries = entries.filter((x) => x.id !== entry.id);
         isDemoMode = false;
         saveEntries();
         renderAll();
+        toast(`Catatan ${formatDateIndo(entry.date)} dihapus.`, () => {
+          entries = before;
+          isDemoMode = wasDemo;
+          saveEntries();
+          renderAll();
+        });
       });
 
       actions.append(editBtn, delBtn);
@@ -607,6 +636,7 @@
         const wrap = el("div", "trend-bar-wrap");
         const bar = el("div", `trend-bar ${MOODS[e.mood].cls}`);
         bar.style.setProperty("--bar-pct", `${(Number(e.mood) / 5) * 100}%`);
+        bar.setAttribute("role", "img");
         bar.setAttribute("aria-label", `${formatDateIndo(e.date)}: ${MOODS[e.mood].label} (skor ${e.mood})`);
         wrap.appendChild(bar);
 
@@ -788,10 +818,11 @@
     $("note-tomorrow").value = entry.tomorrowAction || "";
     $("note-release").value = entry.releaseNote || "";
     $("note-gratitude").value = entry.gratitude || "";
+    $("checkin-form").dispatchEvent(new Event("input", { bubbles: true }));
 
     $("editing-badge").hidden = false;
     $("btn-cancel-edit").hidden = false;
-    $("btn-submit").textContent = "Perbarui Catatan";
+    $("btn-submit").textContent = "Perbarui catatan";
     $("form-status").textContent = `Sedang mengubah catatan tanggal ${formatDateIndo(entry.date)}.`;
 
     if (tabController) tabController.activate($("tab-checkin"));
@@ -805,7 +836,7 @@
     $("entry-bedtime").value = "2230-2330";
     $("editing-badge").hidden = true;
     $("btn-cancel-edit").hidden = true;
-    $("btn-submit").textContent = "Simpan Check-in Malam";
+    $("btn-submit").textContent = "Simpan check-in";
     $("mood-error").hidden = true;
   };
 
@@ -858,6 +889,7 @@
       if (!transcript) return;
       const target = lastFocusedTextarea || $("note-release");
       target.value = target.value ? `${target.value.trim()} ${transcript}` : transcript;
+      target.dispatchEvent(new Event("input", { bubbles: true }));
       status.textContent = "Hasil suara dimasukkan ke kolom catatan.";
     });
 
@@ -906,15 +938,7 @@
     };
 
     const tick = () => {
-      const cur = steps[stepIdx];
-      circle.classList.remove("is-inhale", "is-hold", "is-exhale");
-      circle.classList.add(cur.cls);
-      phaseEl.textContent = cur.label;
-      countEl.textContent = String(remaining);
-      cycleEl.textContent = `Siklus ${cycle} dari 3`;
-
-      remaining -= 1;
-      if (remaining < 0) {
+      if (remaining < 1) {
         stepIdx += 1;
         if (stepIdx >= steps.length) {
           stepIdx = 0;
@@ -926,6 +950,13 @@
         }
         remaining = steps[stepIdx].sec;
       }
+      const cur = steps[stepIdx];
+      circle.classList.remove("is-inhale", "is-hold", "is-exhale");
+      circle.classList.add(cur.cls);
+      phaseEl.textContent = cur.label;
+      countEl.textContent = String(remaining);
+      cycleEl.textContent = `Siklus ${cycle} dari 3`;
+      remaining -= 1;
     };
 
     startBtn.addEventListener("click", () => {
@@ -962,6 +993,7 @@
     initBreathingGuide();
 
     $("entry-date").value = formatDateKey(new Date());
+    $("entry-date").max = formatDateKey(new Date());
 
     // Form submit
     $("checkin-form").addEventListener("submit", (e) => {
@@ -989,6 +1021,7 @@
       };
 
       if (editingId) {
+        entries = entries.filter((item) => item.id === editingId || item.date !== dateVal);
         entries = entries.map((item) => (item.id === editingId ? record : item));
       } else {
         // Replace existing entry for the same date if user logs again today, keeping 1 clean daily log
@@ -1033,6 +1066,7 @@
     });
 
     $("btn-load-demo").addEventListener("click", () => {
+      if (entries.length && !isDemoMode && !window.confirm("Catatanmu saat ini akan diganti data contoh. Lanjutkan? (Ekspor JSON dulu bila perlu.)")) return;
       entries = buildDemoEntries();
       isDemoMode = true;
       saveEntries();
@@ -1115,7 +1149,10 @@
         const valid = list.filter(
           (item) => item && typeof item.date === "string" && Number(item.mood) >= 1 && Number(item.mood) <= 5
         );
-        entries = valid.map((item, idx) => ({
+        if (!valid.length) throw new Error("Kosong");
+        const replace = !entries.length || isDemoMode ||
+          window.confirm(`Ganti ${entries.length} catatan saat ini dengan ${valid.length} catatan dari berkas?\n\nOK = ganti semua, Batal = gabungkan (tanggal sama ditimpa berkas).`);
+        const imported = valid.map((item, idx) => ({
           id: String(item.id || `imp-${Date.now()}-${idx}`),
           date: item.date.slice(0, 10),
           mood: Number(item.mood),
@@ -1125,14 +1162,55 @@
           releaseNote: typeof item.releaseNote === "string" ? item.releaseNote : "",
           gratitude: typeof item.gratitude === "string" ? item.gratitude : ""
         }));
+        const byDate = new Map((replace ? [] : entries).map((x) => [x.date, x]));
+        imported.forEach((x) => byDate.set(x.date, x));
+        entries = [...byDate.values()];
         isDemoMode = false;
         saveEntries();
         renderAll();
-        $("privacy-status").textContent = `${entries.length} catatan berhasil diimpor ke perangkat ini.`;
+        $("privacy-status").textContent = `${imported.length} catatan berhasil diimpor (${replace ? "mengganti" : "digabung dengan"} data lama).`;
       } catch {
         $("privacy-status").textContent = "Gagal membaca berkas JSON. Pastikan memilih berkas cadangan Reda yang valid.";
       }
       e.target.value = "";
+    });
+
+    // Tautan langsung ke tab (#riwayat, #pola, #ringkasan) + judul halaman
+    const tabEls = Array.from(document.querySelectorAll('[role="tab"]'));
+    const syncTab = () => {
+      const t = tabEls.find((x) => x.getAttribute("aria-selected") === "true");
+      if (!t) return;
+      const name = t.id.replace("tab-", "");
+      document.title = name === "checkin" ? "Reda - Catatan Malam & Pelacak Pemicu" : `${t.textContent.trim()} · Reda`;
+      history.replaceState(null, "", name === "checkin" ? location.pathname + location.search : `#${name}`);
+    };
+    tabEls.forEach((t) => {
+      t.addEventListener("click", syncTab);
+      t.addEventListener("keydown", () => setTimeout(syncTab, 0));
+    });
+    const fromHash = tabEls.find((t) => `#${t.id.replace("tab-", "")}` === location.hash);
+    if (fromHash) { tabController.activate(fromHash); syncTab(); }
+
+    // Penghitung karakter + Ctrl/Cmd+Enter
+    const counted = Array.from(document.querySelectorAll("#checkin-form [maxlength]")).map((f) => {
+      const c = el("span", "char-count");
+      c.setAttribute("aria-hidden", "true");
+      f.insertAdjacentElement("afterend", c);
+      return [f, c];
+    });
+    const refreshCounts = () => counted.forEach(([f, c]) => {
+      c.textContent = `${f.value.length}/${f.maxLength}`;
+      c.classList.toggle("is-near", f.value.length >= f.maxLength * 0.9);
+    });
+    const checkinForm = $("checkin-form");
+    checkinForm.addEventListener("input", refreshCounts);
+    checkinForm.addEventListener("reset", () => setTimeout(refreshCounts, 0));
+    refreshCounts();
+    checkinForm.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" && (e.ctrlKey || e.metaKey) && e.target.matches("textarea,input")) {
+        e.preventDefault();
+        checkinForm.requestSubmit();
+      }
     });
 
     renderAll();
