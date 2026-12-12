@@ -259,14 +259,14 @@
       root.classList.remove("theme-light", "theme-dark");
       if (mode === "light") {
         root.classList.add("theme-light");
-        btn.textContent = "Tema: Terang";
+        btn.textContent = "Terang";
         btn.setAttribute("aria-pressed", "true");
       } else if (mode === "dark") {
         root.classList.add("theme-dark");
-        btn.textContent = "Tema: Gelap";
+        btn.textContent = "Gelap";
         btn.setAttribute("aria-pressed", "true");
       } else {
-        btn.textContent = `Tema: Sistem (${mq.matches ? "Gelap" : "Terang"})`;
+        btn.textContent = mq.matches ? "Sistem (Gelap)" : "Sistem (Terang)";
         btn.setAttribute("aria-pressed", "false");
       }
     };
@@ -465,23 +465,23 @@
     }
 
     filtered.forEach((entry) => {
-      const card = el("article", "entry-card");
+      const card = el("article", "entry-row");
 
       const top = el("div", "entry-top");
       const meta = el("div", "entry-meta");
       meta.appendChild(el("span", "entry-date", formatDateIndo(entry.date)));
-      const moodBadge = el("span", `pill ${MOODS[entry.mood].cls}`, `${entry.mood} - ${MOODS[entry.mood].label}`);
+      const moodBadge = el("span", `mood-badge ${MOODS[entry.mood].cls}`, `${entry.mood} · ${MOODS[entry.mood].label}`);
       meta.appendChild(moodBadge);
       if (entry.bedtime && BEDTIMES[entry.bedtime]) {
-        meta.appendChild(el("span", "pill", `Tidur: ${BEDTIMES[entry.bedtime]}`));
+        meta.appendChild(el("span", "bedtime-meta", `Tidur ${BEDTIMES[entry.bedtime]}`));
       }
 
       const actions = el("div", "entry-actions");
-      const editBtn = el("button", "btn btn-outline btn-sm", "Ubah");
+      const editBtn = el("button", "btn btn-ghost btn-sm", "Ubah");
       editBtn.type = "button";
       editBtn.addEventListener("click", () => loadIntoForm(entry));
 
-      const delBtn = el("button", "btn btn-outline btn-sm", "Hapus");
+      const delBtn = el("button", "btn btn-ghost btn-sm", "Hapus");
       delBtn.type = "button";
       delBtn.addEventListener("click", () => {
         entries = entries.filter((x) => x.id !== entry.id);
@@ -589,8 +589,8 @@
     ];
 
     kpis.forEach((k) => {
-      const box = el("div", "kpi-box");
-      box.append(el("span", "kpi-val", k.val), el("span", "kpi-lbl", k.lbl));
+      const box = el("div", "stat-cell");
+      box.append(el("span", "stat-val", k.val), el("span", "stat-lbl", k.lbl));
       kpiGrid.appendChild(box);
     });
 
@@ -599,7 +599,7 @@
     chart.textContent = "";
     const latest14 = [...entries].slice(0, 14).reverse();
     if (latest14.length === 0) {
-      chart.appendChild(el("p", "muted-text", "Belum ada data untuk ditampilkan."));
+      chart.appendChild(el("p", "section-desc", "Belum ada data untuk ditampilkan."));
     } else {
       latest14.forEach((e) => {
         const col = el("div", "trend-col");
@@ -613,7 +613,11 @@
         const shortDate = e.date.slice(8, 10) + "/" + e.date.slice(5, 7);
         const isLate = e.bedtime === "2330-0030" || e.bedtime === "lewat-0030";
         col.append(wrap, el("span", "trend-date", shortDate));
-        if (isLate) col.appendChild(el("span", "trend-late", "Larut"));
+        if (isLate) {
+          const dot = el("span", "trend-late-dot");
+          dot.setAttribute("aria-label", "Tidur lewat 23.30");
+          col.appendChild(dot);
+        }
         chart.appendChild(col);
       });
     }
@@ -622,14 +626,14 @@
     const negBox = $("negative-correlations");
     negBox.textContent = "";
     if (stats.total < 5 || stats.negative.length === 0) {
-      negBox.appendChild(el("p", "muted-text", "Catat minimal 5 sampai 7 malam agar pola pemicu pribadi mulai terlihat jelas."));
+      negBox.appendChild(el("p", "section-desc", "Catat minimal 5 sampai 7 malam agar pola pemicu pribadi mulai terlihat jelas."));
     } else {
       stats.negative.forEach((item) => {
-        const card = el("div", "corr-item");
+        const card = el("div", "corr-row");
         const head = el("div", "corr-head");
         head.append(
           el("span", "", `${item.label} (${item.n} hari)`),
-          el("span", "", `Rata-rata ${item.avg.toFixed(1)}/5`)
+          el("span", "", `${item.avg.toFixed(1)} / 5`)
         );
         const track = el("div", "corr-track");
         const fill = el("div", "corr-fill is-warm");
@@ -645,14 +649,14 @@
     const posBox = $("positive-correlations");
     posBox.textContent = "";
     if (stats.total < 5 || stats.positive.length === 0) {
-      posBox.appendChild(el("p", "muted-text", "Belum cukup catatan kebiasaan positif untuk dibandingkan."));
+      posBox.appendChild(el("p", "section-desc", "Belum cukup catatan kebiasaan positif untuk dibandingkan."));
     } else {
       stats.positive.forEach((item) => {
-        const card = el("div", "corr-item");
+        const card = el("div", "corr-row");
         const head = el("div", "corr-head");
         head.append(
           el("span", "", `${item.label} (${item.n} hari)`),
-          el("span", "", `Rata-rata ${item.avg.toFixed(1)}/5`)
+          el("span", "", `${item.avg.toFixed(1)} / 5`)
         );
         const track = el("div", "corr-track");
         const fill = el("div", "corr-fill");
@@ -808,12 +812,13 @@
   // Voice Input (Web Speech API id-ID)
   const initVoiceInput = () => {
     const btn = $("btn-voice");
+    const btnLabel = $("voice-btn-label");
     const status = $("voice-status");
     const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
 
     if (!SpeechRec) {
       btn.disabled = true;
-      status.textContent = "Peramban ini belum mendukung rekam suara otomatis. Silakan ketik singkat langsung di kolom bawah.";
+      status.textContent = "Peramban ini belum mendukung dikte suara. Silakan ketik singkat langsung di kolom bawah.";
       return;
     }
 
@@ -838,13 +843,13 @@
       try {
         listening = true;
         btn.setAttribute("aria-pressed", "true");
-        btn.textContent = "Mendengarkan... (Ketuk untuk berhenti)";
+        if (btnLabel) btnLabel.textContent = "Mendengarkan...";
         status.textContent = "Silakan berbicara dalam bahasa Indonesia.";
         recognition.start();
       } catch {
         listening = false;
         btn.setAttribute("aria-pressed", "false");
-        btn.textContent = "Rekam Suara (Bahasa Indonesia)";
+        if (btnLabel) btnLabel.textContent = "Dikte suara";
       }
     });
 
@@ -863,7 +868,7 @@
     recognition.addEventListener("end", () => {
       listening = false;
       btn.setAttribute("aria-pressed", "false");
-      btn.textContent = "Rekam Suara (Bahasa Indonesia)";
+      if (btnLabel) btnLabel.textContent = "Dikte suara";
     });
   };
 

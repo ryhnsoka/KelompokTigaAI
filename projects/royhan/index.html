@@ -4,221 +4,206 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light dark">
-  <title>Reda - Micro-Journaling &amp; Pelacak Emosi Malam</title>
+  <title>Reda - Catatan Malam &amp; Pelacak Pemicu</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <a href="#konten-utama" class="skip-link">Langsung ke konten utama</a>
 
-  <header class="app-header no-print">
-    <div class="container header-inner">
-      <div class="brand-block">
-        <div class="brand-row">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 12.8A8.5 8.5 0 1 1 11.2 3a6.5 6.5 0 0 0 9.8 9.8Z"/>
-            </svg>
-          </span>
-          <h1>Reda</h1>
-        </div>
-        <p class="brand-tagline">Check-in malam di bawah 60 detik untuk meredakan pikiran penuh &amp; melacak pemicu harian</p>
+  <header class="topbar no-print">
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20.5 13.2A8 8 0 1 1 10.8 3.5a6.2 6.2 0 0 0 9.7 9.7Z"/>
+          </svg>
+        </span>
+        <h1 class="brand-name">Reda</h1>
       </div>
 
-      <div class="header-actions">
-        <button type="button" class="btn btn-soft" commandfor="breath-dialog" command="show-modal">Napas 4-7-8</button>
-        <button type="button" class="btn btn-soft" commandfor="crisis-dialog" command="show-modal">Bantuan &amp; Etika</button>
-        <button type="button" class="btn btn-outline" id="theme-toggle" aria-pressed="false">Tema: Sistem</button>
+      <nav class="nav-tabs" aria-label="Menu utama Reda">
+        <div class="tab-list" role="tablist" aria-label="Bagian aplikasi Reda">
+          <button type="button" role="tab" id="tab-checkin" aria-controls="panel-checkin" aria-selected="true" class="tab-btn is-active">Check-in</button>
+          <button type="button" role="tab" id="tab-riwayat" aria-controls="panel-riwayat" aria-selected="false" class="tab-btn" tabindex="-1">Riwayat</button>
+          <button type="button" role="tab" id="tab-pola" aria-controls="panel-pola" aria-selected="false" class="tab-btn" tabindex="-1">Pola</button>
+          <button type="button" role="tab" id="tab-ringkasan" aria-controls="panel-ringkasan" aria-selected="false" class="tab-btn" tabindex="-1">Ringkasan</button>
+        </div>
+      </nav>
+
+      <div class="topbar-tools">
+        <button type="button" class="tool-btn" commandfor="breath-dialog" command="show-modal">Napas 4-7-8</button>
+        <button type="button" class="tool-btn" commandfor="crisis-dialog" command="show-modal">Bantuan</button>
+        <button type="button" class="tool-btn" id="theme-toggle" aria-pressed="false">Sistem</button>
       </div>
     </div>
-
-    <nav class="tab-nav" aria-label="Menu utama Reda">
-      <div class="container tab-list" role="tablist" aria-label="Bagian aplikasi Reda">
-        <button type="button" role="tab" id="tab-checkin" aria-controls="panel-checkin" aria-selected="true" class="tab-btn is-active">Check-in Malam</button>
-        <button type="button" role="tab" id="tab-riwayat" aria-controls="panel-riwayat" aria-selected="false" class="tab-btn" tabindex="-1">Kalender &amp; Riwayat</button>
-        <button type="button" role="tab" id="tab-pola" aria-controls="panel-pola" aria-selected="false" class="tab-btn" tabindex="-1">Pola Pemicu</button>
-        <button type="button" role="tab" id="tab-ringkasan" aria-controls="panel-ringkasan" aria-selected="false" class="tab-btn" tabindex="-1">Ringkasan Psikolog &amp; Privasi</button>
-      </div>
-    </nav>
   </header>
 
-  <main id="konten-utama" class="container main-content">
-    <section id="demo-banner" class="banner banner-demo no-print" aria-label="Status data contoh" hidden>
-      <div class="banner-text">
-        <strong>Mode Data Contoh 14 Hari Aktif.</strong>
-        <span>Kalender mood, korelasi pemicu, dan laporan psikolog sudah terisi data realistis untuk langsung diuji.</span>
+  <main id="konten-utama" class="shell workspace">
+    <div class="status-strips no-print">
+      <div id="demo-banner" class="inline-notice" aria-label="Status data contoh" hidden>
+        <span>Data contoh 14 hari aktif agar kalender, pola pemicu, dan laporan langsung terlihat.</span>
+        <button type="button" id="btn-clear-demo" class="link-btn">Mulai bersih</button>
       </div>
-      <div class="banner-actions">
-        <button type="button" id="btn-clear-demo" class="btn btn-outline btn-sm">Mulai Bersih</button>
-      </div>
-    </section>
 
-    <section id="tomorrow-banner" class="banner banner-action no-print" aria-label="Langkah kecil dari semalam" hidden>
-      <div class="tomorrow-wrap">
+      <div id="tomorrow-banner" class="tomorrow-strip" aria-label="Langkah kecil dari semalam" hidden>
         <input type="checkbox" id="tomorrow-done-check" class="native-check">
         <label for="tomorrow-done-check" class="tomorrow-label">
-          <span class="tomorrow-eyebrow">Satu langkah kecil dari catatan terakhir:</span>
+          <span class="tomorrow-prefix">Rencana dari semalam:</span>
           <span id="tomorrow-action-text" class="tomorrow-text"></span>
         </label>
       </div>
-    </section>
 
-    <section id="distress-banner" class="banner banner-care no-print" aria-label="Pengingat dukungan profesional" hidden>
-      <div class="banner-text">
-        <strong>Beberapa malam terakhir terasa cukup berat.</strong>
-        <span>Reda hadir sebagai catatan harian mandiri. Jika rasa cemas terasa menguras tenaga beberapa hari beruntun, berbicara dengan konselor kampus atau psikolog klinis dapat membantu.</span>
+      <div id="distress-banner" class="care-strip" aria-label="Pengingat dukungan profesional" hidden>
+        <span>Beberapa malam terakhir terasa berat. Jika kecemasan terus menguras tenaga, berbicara dengan konselor kampus atau psikolog klinis dapat membantu.</span>
+        <button type="button" class="link-btn link-btn-warm" commandfor="crisis-dialog" command="show-modal">Lihat bantuan</button>
       </div>
-      <div class="banner-actions">
-        <button type="button" class="btn btn-warm btn-sm" commandfor="crisis-dialog" command="show-modal">Lihat Daftar Bantuan</button>
-      </div>
-    </section>
+    </div>
 
-    <!-- PANEL 1: CHECK-IN MALAM (SATU LAYAR RINGKAS ALA DAYLIO) -->
-    <section id="panel-checkin" role="tabpanel" aria-labelledby="tab-checkin" class="tab-panel no-print">
-      <div class="card checkin-card">
-        <div class="card-header">
-          <div>
-            <h2 id="checkin-heading">Check-in Singkat Hari Ini</h2>
-            <p class="muted-text">Ketuk suasana hati dan pemicu dalam 15 detik, atau lanjutkan pengurai pikiran bila kepala sedang penuh.</p>
+    <!-- PANEL 1: CHECK-IN MALAM -->
+    <section id="panel-checkin" role="tabpanel" aria-labelledby="tab-checkin" class="panel panel-narrow no-print">
+      <form id="checkin-form" aria-labelledby="checkin-heading" novalidate>
+        <div class="sheet-top">
+          <div class="sheet-top-title">
+            <h2 id="checkin-heading">Check-in malam</h2>
+            <span id="editing-badge" class="status-tag status-tag-warm" hidden>Mengubah catatan</span>
           </div>
-          <span id="editing-badge" class="pill pill-warm" hidden>Mengubah Catatan Lama</span>
-        </div>
 
-        <form id="checkin-form" aria-labelledby="checkin-heading" novalidate>
-          <div class="date-time-row">
-            <div class="field">
-              <label for="entry-date">Tanggal catatan</label>
+          <div class="meta-controls">
+            <div class="meta-field">
+              <label for="entry-date">Tanggal</label>
               <input type="date" id="entry-date" name="date" required>
             </div>
-            <div class="field">
-              <label for="entry-bedtime">Jam bersiap tidur</label>
+            <div class="meta-field">
+              <label for="entry-bedtime">Jam tidur</label>
               <select id="entry-bedtime" name="bedtime">
-                <option value="sebelum-2230">Sebelum 22.30 (Teratur)</option>
-                <option value="2230-2330" selected>22.30 - 23.30 (Cukup wajar)</option>
-                <option value="2330-0030">23.30 - 00.30 (Mulai larut)</option>
-                <option value="lewat-0030">Lewat 00.30 (Begadang)</option>
+                <option value="sebelum-2230">Sebelum 22.30</option>
+                <option value="2230-2330" selected>22.30 - 23.30</option>
+                <option value="2330-0030">23.30 - 00.30</option>
+                <option value="lewat-0030">Lewat 00.30</option>
               </select>
             </div>
           </div>
+        </div>
 
-          <fieldset class="fieldset-group" id="mood-fieldset">
-            <legend>1. Bagaimana suasana hatimu saat ini? <span class="req-mark" aria-hidden="true">*</span></legend>
-            <div class="mood-grid" id="mood-options">
-              <div class="mood-item">
-                <input type="radio" id="mood-5" name="mood" value="5" class="visually-hidden" required>
-                <label for="mood-5" class="mood-card mood-tone-5">
-                  <svg class="mood-icon" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
-                    <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="2.2"/>
-                    <path d="M11.5 15.5c1-1.3 2.5-1.3 3.5 0M21 15.5c1-1.3 2.5-1.3 3.5 0M12 21.5c1.8 2.6 4 3.7 6 3.7s4.2-1.1 6-3.7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                  </svg>
-                  <span class="mood-name">Tenang</span>
-                  <span class="mood-score">Skor 5</span>
-                </label>
-              </div>
-              <div class="mood-item">
-                <input type="radio" id="mood-4" name="mood" value="4" class="visually-hidden">
-                <label for="mood-4" class="mood-card mood-tone-4">
-                  <svg class="mood-icon" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
-                    <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="2.2"/>
-                    <circle cx="13" cy="15" r="1.6" fill="currentColor"/>
-                    <circle cx="23" cy="15" r="1.6" fill="currentColor"/>
-                    <path d="M13 21.8c1.5 1.8 3.2 2.6 5 2.6s3.5-.8 5-2.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                  </svg>
-                  <span class="mood-name">Baik</span>
-                  <span class="mood-score">Skor 4</span>
-                </label>
-              </div>
-              <div class="mood-item">
-                <input type="radio" id="mood-3" name="mood" value="3" class="visually-hidden">
-                <label for="mood-3" class="mood-card mood-tone-3">
-                  <svg class="mood-icon" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
-                    <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="2.2"/>
-                    <circle cx="13" cy="15" r="1.6" fill="currentColor"/>
-                    <circle cx="23" cy="15" r="1.6" fill="currentColor"/>
-                    <line x1="13" y1="22.5" x2="23" y2="22.5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                  </svg>
-                  <span class="mood-name">Biasa</span>
-                  <span class="mood-score">Skor 3</span>
-                </label>
-              </div>
-              <div class="mood-item">
-                <input type="radio" id="mood-2" name="mood" value="2" class="visually-hidden">
-                <label for="mood-2" class="mood-card mood-tone-2">
-                  <svg class="mood-icon" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
-                    <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="2.2"/>
-                    <circle cx="13" cy="15" r="1.6" fill="currentColor"/>
-                    <circle cx="23" cy="15" r="1.6" fill="currentColor"/>
-                    <path d="M13 24c1.4-1.8 3.1-2.5 5-2.5s3.6.7 5 2.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                  </svg>
-                  <span class="mood-name">Gelisah</span>
-                  <span class="mood-score">Skor 2</span>
-                </label>
-              </div>
-              <div class="mood-item">
-                <input type="radio" id="mood-1" name="mood" value="1" class="visually-hidden">
-                <label for="mood-1" class="mood-card mood-tone-1">
-                  <svg class="mood-icon" viewBox="0 0 36 36" width="32" height="32" aria-hidden="true">
-                    <circle cx="18" cy="18" r="15" fill="none" stroke="currentColor" stroke-width="2.2"/>
-                    <path d="M11 13.5 15 15.5M25 13.5 21 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    <path d="M12 24.5c1.6-2.4 3.6-3.4 6-3.4s4.4 1 6 3.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-                  </svg>
-                  <span class="mood-name">Penuh / Cemas</span>
-                  <span class="mood-score">Skor 1</span>
-                </label>
-              </div>
+        <fieldset class="form-section" id="mood-fieldset">
+          <legend>Bagaimana suasana hatimu sekarang? <span class="req-mark" aria-hidden="true">*</span></legend>
+          <div class="mood-strip" id="mood-options">
+            <div class="mood-option">
+              <input type="radio" id="mood-5" name="mood" value="5" class="visually-hidden" required>
+              <label for="mood-5" class="mood-tile mood-tone-5">
+                <svg class="mood-svg" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+                  <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M10.5 14c.8-1 2.2-1 3 0M18.5 14c.8-1 2.2-1 3 0M11 19.2c1.5 2 3.3 2.8 5 2.8s3.5-.8 5-2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span>Tenang</span>
+              </label>
             </div>
-            <p id="mood-error" class="field-error" role="alert" hidden>Pilih salah satu kondisi suasana hati terlebih dahulu.</p>
-          </fieldset>
-
-          <fieldset class="fieldset-group">
-            <legend>2. Pemicu &amp; kebiasaan hari ini (ketuk yang relevan)</legend>
-            <div class="chip-grid" id="trigger-chips"></div>
-          </fieldset>
-
-          <fieldset class="fieldset-group">
-            <legend>3. Pengurai pikiran malam (opsional, maksimal 30 detik)</legend>
-            <div class="voice-toolbar">
-              <button type="button" id="btn-voice" class="btn btn-soft btn-sm" aria-pressed="false">Rekam Suara (Bahasa Indonesia)</button>
-              <span id="voice-status" class="hint-text" role="status" aria-live="polite">Ketuk untuk mendikte ke kolom curhat, atau ketik singkat langsung di bawah.</span>
+            <div class="mood-option">
+              <input type="radio" id="mood-4" name="mood" value="4" class="visually-hidden">
+              <label for="mood-4" class="mood-tile mood-tone-4">
+                <svg class="mood-svg" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+                  <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="11.8" cy="13.5" r="1.3" fill="currentColor"/>
+                  <circle cx="20.2" cy="13.5" r="1.3" fill="currentColor"/>
+                  <path d="M11.8 19.5c1.3 1.4 2.7 2 4.2 2s2.9-.6 4.2-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span>Baik</span>
+              </label>
             </div>
-
-            <div class="two-col-fields">
-              <div class="field">
-                <label for="note-tomorrow">Bisa diurus besok pagi (1 langkah kecil)</label>
-                <textarea id="note-tomorrow" name="tomorrowAction" rows="3" maxlength="220" aria-describedby="hint-tomorrow" placeholder="Contoh: Kerjakan bab 2 selama 25 menit setelah kuliah jam 09.00."></textarea>
-                <span id="hint-tomorrow" class="hint-text">Diparkir untuk besok agar pikiran berhenti mengulang tugas malam ini.</span>
-              </div>
-              <div class="field">
-                <label for="note-release">Di luar kendali malam ini (tuangkan lalu lepaskan)</label>
-                <textarea id="note-release" name="releaseNote" rows="3" maxlength="280" aria-describedby="hint-release" placeholder="Contoh: Khawatir soal penilaian presentasi minggu depan."></textarea>
-                <span id="hint-release" class="hint-text">Cukup 1 sampai 3 kalimat singkat supaya kepala terasa lebih lapang.</span>
-              </div>
+            <div class="mood-option">
+              <input type="radio" id="mood-3" name="mood" value="3" class="visually-hidden">
+              <label for="mood-3" class="mood-tile mood-tone-3">
+                <svg class="mood-svg" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+                  <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="11.8" cy="13.5" r="1.3" fill="currentColor"/>
+                  <circle cx="20.2" cy="13.5" r="1.3" fill="currentColor"/>
+                  <line x1="11.8" y1="20" x2="20.2" y2="20" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span>Biasa</span>
+              </label>
             </div>
-
-            <div class="field">
-              <label for="note-gratitude">Satu hal kecil yang disyukuri hari ini (opsional)</label>
-              <input type="text" id="note-gratitude" name="gratitude" maxlength="160" enterkeyhint="done" placeholder="Contoh: Sempat makan siang hangat bareng teman kos.">
+            <div class="mood-option">
+              <input type="radio" id="mood-2" name="mood" value="2" class="visually-hidden">
+              <label for="mood-2" class="mood-tile mood-tone-2">
+                <svg class="mood-svg" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+                  <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  <circle cx="11.8" cy="13.5" r="1.3" fill="currentColor"/>
+                  <circle cx="20.2" cy="13.5" r="1.3" fill="currentColor"/>
+                  <path d="M11.8 21.5c1.2-1.4 2.6-2 4.2-2s3 .6 4.2 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span>Gelisah</span>
+              </label>
             </div>
-          </fieldset>
-
-          <div class="form-actions">
-            <button type="submit" id="btn-submit" class="btn btn-primary">Simpan Check-in Malam</button>
-            <button type="button" id="btn-cancel-edit" class="btn btn-outline" hidden>Batal Ubah</button>
-            <button type="button" class="btn btn-soft" commandfor="breath-dialog" command="show-modal">Tutup Layar dengan Napas 4-7-8</button>
+            <div class="mood-option">
+              <input type="radio" id="mood-1" name="mood" value="1" class="visually-hidden">
+              <label for="mood-1" class="mood-tile mood-tone-1">
+                <svg class="mood-svg" viewBox="0 0 32 32" width="26" height="26" aria-hidden="true">
+                  <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="1.8"/>
+                  <path d="M10 12.2 13.5 14M22 12.2 18.5 14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                  <path d="M11 22c1.4-2 3.1-2.8 5-2.8s3.6.8 5 2.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+                <span>Cemas</span>
+              </label>
+            </div>
           </div>
-          <p id="form-status" class="status-message" role="status" aria-live="polite"></p>
-        </form>
-      </div>
+          <p id="mood-error" class="field-error" role="alert" hidden>Pilih salah satu suasana hati terlebih dahulu.</p>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <legend>Pemicu &amp; kebiasaan hari ini</legend>
+          <div class="chip-grid" id="trigger-chips"></div>
+        </fieldset>
+
+        <fieldset class="form-section">
+          <div class="section-legend-row">
+            <legend>Urai pikiran malam <span class="opt-label">(opsional)</span></legend>
+            <button type="button" id="btn-voice" class="voice-btn" aria-pressed="false">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="7" y="2.5" width="6" height="9.5" rx="3"/>
+                <path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5M7.5 17.5h5"/>
+              </svg>
+              <span id="voice-btn-label">Dikte suara</span>
+            </button>
+          </div>
+          <p id="voice-status" class="hint-text voice-hint" role="status" aria-live="polite"></p>
+
+          <div class="notes-grid">
+            <div class="field">
+              <label for="note-tomorrow">Bisa diurus besok pagi</label>
+              <textarea id="note-tomorrow" name="tomorrowAction" rows="3" maxlength="220" aria-describedby="hint-tomorrow" placeholder="Satu langkah kecil agar otak berhenti mengulang tugas malam ini..."></textarea>
+              <span id="hint-tomorrow" class="hint-text">Tampil sebagai pengingat singkat besok.</span>
+            </div>
+            <div class="field">
+              <label for="note-release">Di luar kendali malam ini</label>
+              <textarea id="note-release" name="releaseNote" rows="3" maxlength="280" aria-describedby="hint-release" placeholder="Tuangkan 1 sampai 3 kalimat singkat lalu lepaskan..."></textarea>
+              <span id="hint-release" class="hint-text">Tersimpan privat hanya di perangkat ini.</span>
+            </div>
+          </div>
+
+          <div class="field field-gratitude">
+            <label for="note-gratitude">Satu hal kecil yang disyukuri hari ini</label>
+            <input type="text" id="note-gratitude" name="gratitude" maxlength="160" enterkeyhint="done" placeholder="Hal sederhana yang berjalan baik hari ini...">
+          </div>
+        </fieldset>
+
+        <div class="form-footer">
+          <button type="submit" id="btn-submit" class="btn btn-primary">Simpan check-in</button>
+          <button type="button" id="btn-cancel-edit" class="btn btn-ghost" hidden>Batal ubah</button>
+          <button type="button" class="btn btn-ghost" commandfor="breath-dialog" command="show-modal">Tutup dengan napas 4-7-8</button>
+        </div>
+        <p id="form-status" class="status-message" role="status" aria-live="polite"></p>
+      </form>
     </section>
 
     <!-- PANEL 2: KALENDER & RIWAYAT -->
-    <section id="panel-riwayat" role="tabpanel" aria-labelledby="tab-riwayat" class="tab-panel no-print" hidden>
+    <section id="panel-riwayat" role="tabpanel" aria-labelledby="tab-riwayat" class="panel no-print" hidden>
       <div class="history-layout">
-        <div class="card calendar-card">
-          <div class="calendar-head">
-            <h2 id="calendar-month-label">Kalender Suasana Hati</h2>
+        <aside class="calendar-pane">
+          <div class="pane-head">
+            <h2 id="calendar-month-label">Kalender</h2>
             <div class="cal-nav">
-              <button type="button" id="btn-prev-month" class="btn btn-outline btn-sm" aria-label="Bulan sebelumnya">&lt;</button>
-              <button type="button" id="btn-next-month" class="btn btn-outline btn-sm" aria-label="Bulan berikutnya">&gt;</button>
+              <button type="button" id="btn-prev-month" class="icon-btn" aria-label="Bulan sebelumnya">&lt;</button>
+              <button type="button" id="btn-next-month" class="icon-btn" aria-label="Bulan berikutnya">&gt;</button>
             </div>
           </div>
           <div class="cal-weekdays" aria-hidden="true">
@@ -232,17 +217,17 @@
             <span class="legend-item"><span class="dot mood-tone-2" aria-hidden="true"></span>2 Gelisah</span>
             <span class="legend-item"><span class="dot mood-tone-1" aria-hidden="true"></span>1 Cemas</span>
           </div>
-        </div>
+        </aside>
 
-        <div class="card entries-card">
-          <div class="entries-head">
-            <h2>Riwayat Catatan Harian</h2>
-            <span id="entries-count" class="pill">0 catatan</span>
+        <div class="entries-pane">
+          <div class="pane-head">
+            <h2>Riwayat catatan</h2>
+            <span id="entries-count" class="count-label">0 catatan</span>
           </div>
 
           <search>
             <form id="filter-form" class="filter-bar" aria-label="Saring riwayat catatan">
-              <div class="field-inline">
+              <div class="filter-field">
                 <label for="filter-mood">Suasana hati</label>
                 <select id="filter-mood" name="filterMood">
                   <option value="all">Semua kondisi</option>
@@ -250,16 +235,16 @@
                   <option value="4">4 - Baik</option>
                   <option value="3">3 - Biasa</option>
                   <option value="2">2 - Gelisah</option>
-                  <option value="1">1 - Penuh / Cemas</option>
+                  <option value="1">1 - Cemas</option>
                 </select>
               </div>
-              <div class="field-inline">
+              <div class="filter-field">
                 <label for="filter-trigger">Pemicu</label>
                 <select id="filter-trigger" name="filterTrigger">
                   <option value="all">Semua pemicu</option>
                 </select>
               </div>
-              <button type="button" id="btn-reset-filter" class="btn btn-outline btn-sm">Tampilkan Semua</button>
+              <button type="button" id="btn-reset-filter" class="btn btn-ghost btn-sm">Reset</button>
             </form>
           </search>
 
@@ -268,49 +253,47 @@
       </div>
     </section>
 
-    <!-- PANEL 3: POLA PEMICU (N-OF-1) -->
-    <section id="panel-pola" role="tabpanel" aria-labelledby="tab-pola" class="tab-panel no-print" hidden>
-      <div class="kpi-grid" id="analytics-kpis" aria-label="Statistik ringkas"></div>
+    <!-- PANEL 3: POLA PEMICU -->
+    <section id="panel-pola" role="tabpanel" aria-labelledby="tab-pola" class="panel no-print" hidden>
+      <div class="stat-strip" id="analytics-kpis" aria-label="Ringkasan statistik"></div>
 
-      <div class="card chart-card">
-        <h2>Tren Suasana Hati 14 Catatan Terakhir</h2>
-        <p class="muted-text">Setiap batang menampilkan skor suasana hati harian (1 sampai 5) beserta penanda malam begadang lewat pukul 23.30.</p>
-        <div id="trend-chart" class="trend-chart" role="list" aria-label="Grafik batang tren suasana hati"></div>
-      </div>
+      <section class="flat-section">
+        <h2>Tren 14 malam terakhir</h2>
+        <p class="section-desc">Skor ketenangan harian (1 sampai 5). Tanda titik di bawah tanggal menandai tidur lewat pukul 23.30.</p>
+        <div id="trend-chart" class="trend-chart" role="list" aria-label="Grafik tren suasana hati"></div>
+      </section>
 
-      <div class="analytics-grid">
-        <div class="card">
-          <h2>Pemicu Paling Sering di Malam Gelisah / Cemas</h2>
-          <p class="muted-text">Membandingkan rata-rata skor suasana hati saat pemicu muncul terhadap rata-rata harianmu sendiri (analisis pola pribadi N-of-1).</p>
+      <div class="analytics-split">
+        <section class="flat-section">
+          <h2>Pemicu pada malam gelisah &amp; cemas</h2>
+          <p class="section-desc">Membandingkan skor rata-rata saat pemicu muncul terhadap rata-rata harianmu sendiri (pola N-of-1).</p>
           <div id="negative-correlations" class="corr-list"></div>
-        </div>
+        </section>
 
-        <div class="card">
-          <h2>Kebiasaan Penenang &amp; Efek Tidur Larut (H+1)</h2>
-          <p class="muted-text">Melihat faktor yang paling sering hadir pada malam tenang serta dampak begadang terhadap kondisi keesokan harinya.</p>
+        <section class="flat-section">
+          <h2>Faktor penenang &amp; efek begadang (H+1)</h2>
+          <p class="section-desc">Kebiasaan yang hadir di malam tenang serta pengaruh tidur larut pada kondisi keesokan hari.</p>
           <div id="positive-correlations" class="corr-list"></div>
-          <div id="lag-insight" class="lag-box"></div>
-        </div>
+          <div id="lag-insight" class="lag-note"></div>
+        </section>
       </div>
     </section>
 
     <!-- PANEL 4: RINGKASAN PSIKOLOG & PRIVASI -->
-    <section id="panel-ringkasan" role="tabpanel" aria-labelledby="tab-ringkasan" class="tab-panel" hidden>
-      <div class="summary-toolbar no-print">
+    <section id="panel-ringkasan" role="tabpanel" aria-labelledby="tab-ringkasan" class="panel" hidden>
+      <div class="summary-bar no-print">
         <div>
-          <h2>Laporan Ringkas 14 Hari untuk Konsultasi</h2>
-          <p class="muted-text">Dirancang menjadi satu halaman A4 yang rapi untuk dibawa saat berkonsultasi ke konselor kampus, psikolog klinis, atau dokter.</p>
+          <h2>Laporan ringkas 14 hari</h2>
+          <p class="section-desc">Format satu halaman A4 untuk dibawa saat berkonsultasi ke konselor kampus, psikolog, atau dokter.</p>
         </div>
-        <div class="toolbar-buttons">
-          <button type="button" id="btn-print-report" class="btn btn-primary">Cetak / Simpan PDF 1 Halaman</button>
-        </div>
+        <button type="button" id="btn-print-report" class="btn btn-primary">Cetak / Simpan PDF</button>
       </div>
 
-      <article id="printable-summary" class="card summary-sheet" aria-label="Ringkasan pola emosi 14 hari">
+      <article id="printable-summary" class="summary-sheet" aria-label="Ringkasan pola emosi 14 hari">
         <header class="sheet-header">
           <div>
-            <span class="sheet-eyebrow">Ringkasan Observasi Mandiri &middot; Reda</span>
-            <h2 class="sheet-title">Rekap Pola Emosi, Tidur, dan Pemicu Harian</h2>
+            <h2 class="sheet-title">Rekap Pola Emosi, Tidur, dan Pemicu Harian (Reda)</h2>
+            <p class="sheet-sub">Catatan observasi mandiri pengguna untuk bahan diskusi awal konsultasi</p>
           </div>
           <div class="sheet-meta">
             <span id="sheet-period">Periode: -</span>
@@ -322,17 +305,17 @@
 
         <div class="sheet-two-col">
           <div>
-            <h3>Distribusi Suasana Hati</h3>
+            <h3>Distribusi suasana hati</h3>
             <div id="sheet-mood-dist" class="sheet-bars"></div>
           </div>
           <div>
-            <h3>Pemicu Teratas di Malam Gelisah/Cemas</h3>
+            <h3>Pemicu dominan saat gelisah</h3>
             <ul id="sheet-top-triggers" class="sheet-list"></ul>
           </div>
         </div>
 
-        <div class="sheet-section">
-          <h3>Cuplikan Catatan Malam Terbaru</h3>
+        <div class="sheet-table-block">
+          <h3>Tujuh catatan terakhir</h3>
           <div tabindex="0" role="region" aria-labelledby="cap-sheet-table" class="table-wrapper">
             <table>
               <caption id="cap-sheet-table">Ringkasan 7 Catatan Terakhir</caption>
@@ -341,8 +324,8 @@
                   <th scope="col">Tanggal</th>
                   <th scope="col">Kondisi</th>
                   <th scope="col">Jam Tidur</th>
-                  <th scope="col">Pemicu Utama</th>
-                  <th scope="col">Catatan Singkat</th>
+                  <th scope="col">Pemicu</th>
+                  <th scope="col">Catatan</th>
                 </tr>
               </thead>
               <tbody id="sheet-entries-body"></tbody>
@@ -351,51 +334,55 @@
         </div>
 
         <p class="sheet-disclaimer">
-          <strong>Catatan Batas Non-Klinis:</strong> Dokumen ini adalah catatan observasi harian mandiri milik pengguna dan terpisah dari diagnosis medis maupun pemeriksaan psikologis klinis. Gunakan sebagai bahan obrolan awal bersama tenaga profesional.
+          <strong>Batas non-klinis:</strong> Dokumen ini adalah catatan observasi mandiri pengguna, terpisah dari diagnosis medis maupun pemeriksaan psikologis klinis.
         </p>
       </article>
 
-      <div class="privacy-grid no-print">
-        <div class="card">
-          <h3>Privasi Local-First &amp; Cadangan Data</h3>
-          <p class="muted-text">Seluruh catatan tersimpan langsung di peramban perangkat ini (<code>localStorage</code>) tanpa akun wajib dan tanpa pengiriman teks ke server eksternal.</p>
+      <div class="privacy-split no-print">
+        <section class="flat-section">
+          <h3>Privasi lokal &amp; cadangan</h3>
+          <p class="section-desc">Seluruh catatan tersimpan langsung di peramban perangkat ini (<code>localStorage</code>) tanpa akun wajib dan tanpa pengiriman teks ke server eksternal.</p>
           <div class="privacy-actions">
-            <button type="button" id="btn-export-json" class="btn btn-outline">Ekspor Cadangan (.json)</button>
-            <label for="input-import-json" class="btn btn-outline file-btn">Impor Cadangan (.json)</label>
+            <button type="button" id="btn-export-json" class="btn btn-outline btn-sm">Ekspor JSON</button>
+            <label for="input-import-json" class="btn btn-outline btn-sm file-btn">Impor JSON</label>
             <input type="file" id="input-import-json" accept="application/json,.json" class="visually-hidden">
-            <button type="button" id="btn-load-demo" class="btn btn-soft">Muat Data Contoh 14 Hari</button>
-            <button type="button" id="btn-clear-all" class="btn btn-danger-outline" commandfor="clear-dialog" command="show-modal">Hapus Semua Data</button>
+            <button type="button" id="btn-load-demo" class="btn btn-ghost btn-sm">Muat data contoh</button>
+            <button type="button" id="btn-clear-all" class="btn btn-danger-ghost btn-sm" commandfor="clear-dialog" command="show-modal">Hapus semua</button>
           </div>
           <p id="privacy-status" class="status-message" role="status" aria-live="polite"></p>
-        </div>
+        </section>
 
-        <div class="card care-card">
-          <h3>Pagar Etis &amp; Akses Bantuan Profesional</h3>
-          <p class="muted-text">Reda membantu merapikan pikiran cemas ringan sebelum tidur. Untuk keluhan berat, berkepanjangan, atau situasi krisis, hubungi layanan profesional:</p>
+        <section class="flat-section">
+          <h3>Rujukan bantuan profesional</h3>
+          <p class="section-desc">Untuk kecemasan berat, keluhan berkepanjangan, atau situasi darurat, hubungi tenaga profesional:</p>
           <ul class="care-list">
             <li><strong>Layanan SEJIWA (Kemenkes RI):</strong> Telepon <strong>119 ext. 8</strong></li>
-            <li><strong>Konseling Kampus / Puskesmas:</strong> Layanan psikolog klinis terjangkau di lingkungan pendidikan atau fasilitas kesehatan terdekat</li>
-            <li><strong>Platform Psikolog Berlisensi Indonesia:</strong> Riliv, Bicarakan.id, KALM</li>
+            <li><strong>Konseling kampus / Puskesmas:</strong> Layanan psikolog klinis terjangkau terdekat</li>
+            <li><strong>Psikolog daring berlisensi:</strong> Riliv, Bicarakan.id, KALM</li>
           </ul>
-        </div>
+        </section>
       </div>
     </section>
   </main>
 
   <footer class="app-footer no-print">
-    <div class="container footer-inner">
-      <span><strong>Reda</strong> &middot; Prototipe Web Masalah #4 &middot; Muhammad Royhan AFN (NIM 12010224130039)</span>
-      <span>Riset Terkait: <a href="../../research/phase-1-50-ide/ide-royhan-kesehatan.md">Fase 1</a> &middot; <a href="../../research/phase-2-seleksi/seleksi-royhan.md">Fase 2</a> &middot; <a href="../../research/phase-3-competitor-analysis/riset-kompetitor-royhan.html">Fase 3</a></span>
+    <div class="shell footer-inner">
+      <span>Reda &middot; Muhammad Royhan AFN (12010224130039)</span>
+      <span class="footer-links">
+        <a href="../../research/phase-1-50-ide/ide-royhan-kesehatan.md">Fase 1</a>
+        <a href="../../research/phase-2-seleksi/seleksi-royhan.md">Fase 2</a>
+        <a href="../../research/phase-3-competitor-analysis/riset-kompetitor-royhan.html">Fase 3</a>
+      </span>
     </div>
   </footer>
 
   <!-- DIALOG 1: PANDUAN NAPAS 4-7-8 -->
   <dialog id="breath-dialog" class="app-dialog" closedby="any" aria-labelledby="breath-title">
     <div class="dialog-head">
-      <h2 id="breath-title">Panduan Napas Pelan 4-7-8</h2>
-      <button type="button" class="btn btn-outline btn-sm" commandfor="breath-dialog" command="close">Tutup</button>
+      <h2 id="breath-title">Napas pelan 4-7-8</h2>
+      <button type="button" class="btn btn-ghost btn-sm" commandfor="breath-dialog" command="close">Tutup</button>
     </div>
-    <p class="muted-text">Tiga siklus pendek (~1 menit) untuk memberi sinyal tubuh agar siap beristirahat dan meletakkan ponsel.</p>
+    <p class="section-desc">Tiga siklus pendek (~1 menit) untuk menurunkan ketegangan sebelum meletakkan ponsel.</p>
     <div class="breath-stage">
       <div id="breath-circle" class="breath-circle" aria-hidden="true">
         <span id="breath-count" class="breath-count">4</span>
@@ -404,7 +391,7 @@
       <p id="breath-cycle" class="hint-text">Tarik 4 detik &middot; Tahan 7 detik &middot; Hembuskan 8 detik</p>
     </div>
     <div class="dialog-actions">
-      <button type="button" id="btn-breath-start" class="btn btn-primary">Mulai Siklus Napas</button>
+      <button type="button" id="btn-breath-start" class="btn btn-primary">Mulai</button>
       <button type="button" id="btn-breath-stop" class="btn btn-outline">Hentikan</button>
     </div>
   </dialog>
@@ -412,30 +399,30 @@
   <!-- DIALOG 2: BANTUAN & BATAS ETIS -->
   <dialog id="crisis-dialog" class="app-dialog" closedby="any" aria-labelledby="crisis-title">
     <div class="dialog-head">
-      <h2 id="crisis-title">Batas Non-Klinis &amp; Rujukan Bantuan</h2>
-      <button type="button" class="btn btn-outline btn-sm" commandfor="crisis-dialog" command="close">Tutup</button>
+      <h2 id="crisis-title">Batas non-klinis &amp; bantuan</h2>
+      <button type="button" class="btn btn-ghost btn-sm" commandfor="crisis-dialog" command="close">Tutup</button>
     </div>
-    <p><strong>Reda</strong> adalah catatan refleksi mandiri harian untuk membantu mengurai kecemasan ringan dan melacak pemicu rutinitas. Aplikasi ini terpisah dari diagnosis medis maupun psikoterapi.</p>
+    <p class="section-desc"><strong>Reda</strong> adalah catatan refleksi mandiri untuk mengelola kecemasan ringan dan melacak pemicu harian, terpisah dari diagnosis medis maupun psikoterapi.</p>
     <ul class="care-list">
-      <li><strong>Layanan Kesehatan Jiwa SEJIWA (Kemenkes RI):</strong> Hubungi <strong>119 ext. 8</strong>.</li>
-      <li><strong>Unit Konseling Kampus / HR Wellness:</strong> Banyak perguruan tinggi menyediakan sesi konselor gratis bagi mahasiswa.</li>
-      <li><strong>Psikolog Klinis Daring Berlisensi:</strong> Riliv, Bicarakan.id, KALM, atau Puskesmas setempat (dapat memakai BPJS Kesehatan pada fasilitas yang menyediakan layanan psikolog).</li>
-      <li><strong>Keadaan Darurat Medis:</strong> Segera datangi IGD rumah sakit terdekat atau hubungi <strong>119</strong>.</li>
+      <li><strong>Layanan SEJIWA (Kemenkes RI):</strong> Hubungi <strong>119 ext. 8</strong>.</li>
+      <li><strong>Unit konseling kampus / HR Wellness:</strong> Sesi konselor gratis atau bersubsidi bagi mahasiswa dan karyawan.</li>
+      <li><strong>Psikolog klinis daring berlisensi:</strong> Riliv, Bicarakan.id, KALM, atau Puskesmas setempat.</li>
+      <li><strong>Keadaan darurat:</strong> Segera datangi IGD terdekat atau hubungi <strong>119</strong>.</li>
     </ul>
     <div class="dialog-actions">
       <button type="button" class="btn btn-primary" commandfor="crisis-dialog" command="close">Mengerti</button>
     </div>
   </dialog>
 
-  <!-- DIALOG 3: KONFIRMASI HAPUS SEMUA DATA -->
+  <!-- DIALOG 3: KONFIRMASI HAPUS -->
   <dialog id="clear-dialog" class="app-dialog" closedby="any" aria-labelledby="clear-title">
     <div class="dialog-head">
-      <h2 id="clear-title">Hapus Seluruh Catatan Lokal?</h2>
-      <button type="button" class="btn btn-outline btn-sm" commandfor="clear-dialog" command="close">Batal</button>
+      <h2 id="clear-title">Hapus seluruh catatan?</h2>
+      <button type="button" class="btn btn-ghost btn-sm" commandfor="clear-dialog" command="close">Batal</button>
     </div>
-    <p>Seluruh catatan harian yang tersimpan di peramban ini akan dihapus permanen. Sebaiknya unduh cadangan <code>.json</code> terlebih dahulu bila masih dibutuhkan.</p>
+    <p class="section-desc">Semua catatan di peramban ini akan dihapus permanen. Unduh cadangan <code>.json</code> terlebih dahulu bila masih dibutuhkan.</p>
     <div class="dialog-actions">
-      <button type="button" id="btn-confirm-clear" class="btn btn-danger">Ya, Hapus Semua</button>
+      <button type="button" id="btn-confirm-clear" class="btn btn-danger">Ya, hapus semua</button>
       <button type="button" class="btn btn-outline" commandfor="clear-dialog" command="close">Batal</button>
     </div>
   </dialog>
