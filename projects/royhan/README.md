@@ -19,6 +19,7 @@ Seluruh berkas di bawah ini saling terhubung satu garis lurus dari daftar masala
 | **Fase 2** | [`seleksi-royhan.md`](../../research/phase-2-seleksi/seleksi-royhan.md) | Telaah 28 artikel jurnal DOI Crossref & SKI 2023 Kemenkes RI, matriks pembobotan 5 prioritas, serta keputusan akhir memilih **Masalah #4 (Reda)**. |
 | **Fase 3** | [`riset-kompetitor-royhan.html`](../../research/phase-3-competitor-analysis/riset-kompetitor-royhan.html) | Analisis 10 kompetitor (7 global seperti Daylio, How We Feel, Finch, Stoic., Rosebud & 3 lokal seperti Riliv, Bicarakan.id, KALM), matriks fitur, peta posisi, dan cetak biru MVP. |
 | **Prototipe** | [`index.html`](./index.html) | Aplikasi web mandiri **Reda** (HTML, CSS, dan JavaScript murni tanpa dependensi server). |
+| **Video Demo** | [`assets/demo-reda.mp4`](./assets/demo-reda.mp4) | Video panduan penggunaan interaktif (1080p, ~35 detik) menampilkan alur check-in, riwayat + undo, pola N-of-1, napas 4-7-8, ringkasan A4, dan pergantian tema. |
 
 ---
 
@@ -34,7 +35,7 @@ Seluruh berkas di bawah ini saling terhubung satu garis lurus dari daftar masala
 
 ## Cara Menjalankan & Menguji Lokal
 
-Prototipe **Reda** berjalan 100% di sisi peramban tanpa perlu instalasi paket atau basis data agar tidak mengganggu proyek Next.js di root repositori:
+Prototipe **Reda** berjalan 100% di sisi peramban tanpa perlu instalasi paket atau basis data agar tetap terisolasi dari aplikasi utama di `projects/rapikan/`:
 
 1. **Cara tercepat:** Buka langsung berkas `projects/royhan/index.html` di Google Chrome, Microsoft Edge, atau Firefox.
 2. **Atau lewat server lokal ringan:**
