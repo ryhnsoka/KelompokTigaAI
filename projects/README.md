@@ -2,14 +2,7 @@
 
 Folder ini menyimpan seluruh implementasi produk Kelompok Tiga AI (Bisnis Digital 2024), dipisahkan secara jelas antara **produk terpilih kelompok** dan **prototipe individu per anggota**.
 
-## 1. Produk Terpilih Kelompok (Winning Product)
-
-| Folder | Isi | Keterangan |
-|:--|:--|:--|
-| [`rapikan/`](./rapikan/) | Website full-stack **RAPiKAN** (Next.js 14 + Prisma/PostgreSQL) | Produk utama kelompok, siap deploy ke Vercel (`Root Directory: projects/rapikan`). Baca [`rapikan/docs/STATUS.md`](./rapikan/docs/STATUS.md). |
-| [`penentuan-winning-product/`](./penentuan-winning-product/) | Matriks evaluasi & keputusan pemilihan produk | Dasar penetapan RAPiKAN sebagai produk terpilih kelompok (skor 4,43/5,00). |
-
-## 2. Prototipe Individu Anggota
+## 1. Prototipe Individu Anggota
 
 Setiap anggota memiliki folder tersendiri yang terisolasi agar pengembangan tidak saling tertukar:
 
