@@ -1,5 +1,7 @@
 Setelah semua orang bikin prototype produknya, dibuat analisisnya disini untuk nentuin mana yang akan menjadi winning product. Nanti project pembuatan winning product juga disini
 
+Winning product final (bagirata): [projects/aufa](../aufa/)
+
 # Penentuan Winning Product — Kelompok Tiga AI
 
 > **Keputusan:** BagiRata (FairSplit AI) direkomendasikan sebagai winning product berdasarkan perspektif kebutuhan pasar dan kelayakan bisnis, bukan berdasarkan kematangan prototipe atau kemudahan teknis.
