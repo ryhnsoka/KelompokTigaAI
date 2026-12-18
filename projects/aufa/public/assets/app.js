@@ -315,7 +315,8 @@
     var box = $('paybox');
     box.textContent = '';
     var pay = state.pay || {};
-    if (!pay.qris && !pay.rekening) { box.hidden = true; return; }
+    var hasList = Array.isArray(pay.rekeningList) && pay.rekeningList.length > 0;
+    if (!pay.qris && !pay.rekening && !hasList) { box.hidden = true; return; }
     box.hidden = false;
 
     var wrap = document.createElement('div');
@@ -344,6 +345,13 @@
     var lines = [];
     if (pay.rekening) lines.push('<strong>' + esc(pay.rekening) + '</strong>');
     if (pay.nama) lines.push('a.n. ' + esc(pay.nama));
+    if (hasList) {
+      pay.rekeningList.forEach(function (rk) {
+        var label = (rk.bank ? esc(rk.bank) + ': ' : '') + '<strong>' + esc(rk.norek) + '</strong>';
+        if (rk.nama) label += ' (a.n. ' + esc(rk.nama) + ')';
+        lines.push(label);
+      });
+    }
     if (pay.catatan) lines.push('<span style="color:var(--muted)">' + esc(pay.catatan) + '</span>');
     info.innerHTML = lines.join('<br>');
     wrap.appendChild(info);
@@ -421,9 +429,61 @@
     $('pay-nama').value = state.pay.nama || '';
     $('pay-qris').value = state.pay.qris || '';
     $('pay-catatan').value = state.pay.catatan || '';
+    renderRekeningList();
     document.querySelectorAll('input[name="mode"]').forEach(function (radio) {
       radio.checked = radio.value === state.mode;
     });
+  }
+
+  /* ================= Rekening pembayaran ================= */
+  function renderRekeningList() {
+    var ul = $('pay-rek-list');
+    if (!ul) return;
+    ul.textContent = '';
+    var list = (state.pay && Array.isArray(state.pay.rekeningList)) ? state.pay.rekeningList : [];
+    list.forEach(function (rk, idx) {
+      var li = document.createElement('li');
+      li.className = 'row';
+      var info = document.createElement('div');
+      info.className = 'row__main';
+      info.innerHTML = '<strong>' + esc(rk.bank ? rk.bank + ' · ' : '') + esc(rk.norek) + '</strong>' +
+        (rk.nama ? ' <span style="color:var(--muted)">a.n. ' + esc(rk.nama) + '</span>' : '');
+      var del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'btn btn--ghost btn--sm';
+      del.textContent = 'Hapus';
+      del.addEventListener('click', function () {
+        state.pay.rekeningList.splice(idx, 1);
+        update();
+        renderRekeningList();
+      });
+      li.appendChild(info);
+      li.appendChild(del);
+      ul.appendChild(li);
+    });
+  }
+
+  function addRekening() {
+    var bank = $('new-rek-bank').value.trim();
+    var norek = $('new-rek-norek').value.trim();
+    var nama = $('new-rek-nama').value.trim();
+    if (!norek) {
+      toast('Isi nomor rekening / e-wallet terlebih dahulu.');
+      $('new-rek-norek').focus();
+      return;
+    }
+    if (!state.pay.rekeningList) state.pay.rekeningList = [];
+    if (state.pay.rekeningList.length >= 10) {
+      toast('Maksimal 10 rekening pembayaran.');
+      return;
+    }
+    state.pay.rekeningList.push({ bank: bank, norek: norek, nama: nama });
+    $('new-rek-bank').value = '';
+    $('new-rek-norek').value = '';
+    $('new-rek-nama').value = '';
+    update();
+    renderRekeningList();
+    toast('Norek pembayaran ditambahkan.');
   }
 
   /* ================= Ringkasan teks ================= */
@@ -432,9 +492,22 @@
     var lines = state.peserta.map(function (p, i) {
       return '- ' + p.nama + ': ' + rp(h.amt[i]) + (p.lunas ? ' (lunas)' : '');
     });
+    var payLines = [];
+    var pay = state.pay || {};
+    if (pay.rekening) {
+      payLines.push('- ' + pay.rekening + (pay.nama ? ' (a.n. ' + pay.nama + ')' : ''));
+    }
+    if (Array.isArray(pay.rekeningList)) {
+      pay.rekeningList.forEach(function (rk) {
+        payLines.push('- ' + (rk.bank ? rk.bank + ': ' : '') + rk.norek + (rk.nama ? ' (a.n. ' + rk.nama + ')' : ''));
+      });
+    }
+    if (pay.catatan) payLines.push('Catatan: ' + pay.catatan);
+    var payBlock = payLines.length ? '\n\nPembayaran:\n' + payLines.join('\n') : '';
     return 'Patungan ' + (state.sesi || 'BagiRata') + '\n' +
       'Total: ' + rp(h.grand) + '\n' +
-      lines.join('\n') + '\n\n' +
+      lines.join('\n') +
+      payBlock + '\n\n' +
       'Klaim / lihat rincian: ' + shareUrl() + '\n' +
       'Dibuat dengan BagiRata';
   }
@@ -931,6 +1004,8 @@
       setTimeout(function () { $('share-qr').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
     });
     $('btn-copy').addEventListener('click', function () { copyText(ringkasan(), 'Rincian disalin.'); });
+    $('btn-wa-text').addEventListener('click', function () { waOpen(ringkasan()); });
+    $('btn-add-rek').addEventListener('click', addRekening);
     $('btn-copy-link').addEventListener('click', function () { copyText($('share-link').value, 'Link klaim disalin.'); });
     $('btn-wa-link').addEventListener('click', waShare);
     $('btn-open-link').addEventListener('click', function () {

@@ -216,3 +216,19 @@ test('normalizeState: id/sesi/nominal dibersihkan', () => {
   assert.equal(st.items[0].qty, 1);
   assert.deepEqual(st.items[0].ids, []);
 });
+
+test('rekeningList: encode/decode roundtrip dan normalisasi', () => {
+  const st = L.normalizeState({
+    sesi: 'Ngopi',
+    peserta: [{ id: '1', nama: 'Aufa' }],
+    pay: {
+      rekeningList: [
+        { bank: 'BCA', norek: '1234567890', nama: 'Aufa' },
+        { bank: '', norek: '', nama: 'Kosong' }
+      ]
+    }
+  });
+  assert.equal(st.pay.rekeningList.length, 1);
+  const decoded = L.decodeState(L.encodeState(st));
+  assert.deepEqual(decoded.pay.rekeningList, [{ bank: 'BCA', norek: '1234567890', nama: 'Aufa' }]);
+});

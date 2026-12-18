@@ -248,6 +248,14 @@
     var next = Number(st.next);
     if (!isFinite(next) || next < 1) next = cleanPeserta.length + 1;
     var pay = st.pay && typeof st.pay === 'object' ? st.pay : {};
+    var rekeningList = Array.isArray(pay.rekeningList) ? pay.rekeningList.slice(0, 10).map(function (rk) {
+      if (!rk || typeof rk !== 'object') return null;
+      var bank = String(rk.bank || '').trim().slice(0, 30);
+      var norek = String(rk.norek || '').trim().slice(0, 40);
+      var nama = String(rk.nama || '').trim().slice(0, 60);
+      if (!bank && !norek) return null;
+      return { bank: bank, norek: norek, nama: nama };
+    }).filter(Boolean) : [];
     return {
       v: STATE_VERSION,
       sesi: String(st.sesi || 'Patungan Bareng').slice(0, 40),
@@ -263,7 +271,8 @@
         qris: String(pay.qris || '').slice(0, 2000),
         rekening: String(pay.rekening || '').slice(0, 80),
         nama: String(pay.nama || '').slice(0, 60),
-        catatan: String(pay.catatan || '').slice(0, 120)
+        catatan: String(pay.catatan || '').slice(0, 120),
+        rekeningList: rekeningList
       }
     };
   }
@@ -306,6 +315,9 @@
       an: st.pay.nama,
       c: st.pay.catatan
     };
+    if (st.pay.rekeningList && st.pay.rekeningList.length) {
+      compact.rl = st.pay.rekeningList.map(function (rk) { return [rk.bank, rk.norek, rk.nama]; });
+    }
     return utf8ToB64Url(JSON.stringify(compact));
   }
 
@@ -324,7 +336,15 @@
         next: c.n,
         peserta: c.r.map(function (row) { return { id: row[0], nama: row[1], lunas: !!row[2] }; }),
         items: c.i.map(function (row) { return { nama: row[0], harga: row[1], qty: row[2], ids: row[3] || [] }; }),
-        pay: { qris: c.q, rekening: c.a, nama: c.an, catatan: c.c }
+        pay: {
+          qris: c.q,
+          rekening: c.a,
+          nama: c.an,
+          catatan: c.c,
+          rekeningList: Array.isArray(c.rl) ? c.rl.map(function (row) {
+            return { bank: row[0], norek: row[1], nama: row[2] };
+          }) : []
+        }
       });
     } catch (err) {
       return null;

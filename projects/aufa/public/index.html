@@ -234,6 +234,16 @@
                 <label for="pay-catatan">Catatan (opsional)</label>
                 <input id="pay-catatan" maxlength="120" placeholder="Contoh: transfer sebelum pulang">
               </div>
+              <div class="field">
+                <label>Daftar norek pembayaran (opsional)</label>
+                <div class="add add--item" style="margin-bottom:8px">
+                  <input id="new-rek-bank" maxlength="30" autocomplete="off" placeholder="Bank / e-wallet (BCA, GoPay)">
+                  <input id="new-rek-norek" maxlength="40" autocomplete="off" placeholder="No. rekening / HP">
+                  <input id="new-rek-nama" maxlength="60" autocomplete="off" placeholder="Atas nama">
+                  <button class="btn btn--ghost btn--sm" type="button" id="btn-add-rek">+ Tambah</button>
+                </div>
+                <ul class="rows" id="pay-rek-list" aria-label="Daftar rekening pembayaran"></ul>
+              </div>
             </div>
             <div class="lock" id="pay-lock" hidden>
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
@@ -263,6 +273,7 @@
               </button>
               <button class="btn btn--ghost" type="button" id="btn-qr">Tampilkan QR</button>
               <button class="btn btn--ghost" type="button" id="btn-copy">Salin rincian</button>
+              <button class="btn btn--ghost btn--block" type="button" id="btn-wa-text">Bagikan ke WhatsApp (Teks)</button>
             </div>
             <div class="actions">
               <button class="btn btn--ghost btn--sm" type="button" id="btn-csv">
