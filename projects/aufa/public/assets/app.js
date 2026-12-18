@@ -487,7 +487,7 @@
   }
 
   /* ================= Ringkasan teks ================= */
-  function ringkasan() {
+  function ringkasan(includeLink) {
     var h = L.hitung(state);
     var lines = state.peserta.map(function (p, i) {
       return '- ' + p.nama + ': ' + rp(h.amt[i]) + (p.lunas ? ' (lunas)' : '');
@@ -504,12 +504,14 @@
     }
     if (pay.catatan) payLines.push('Catatan: ' + pay.catatan);
     var payBlock = payLines.length ? '\n\nPembayaran:\n' + payLines.join('\n') : '';
-    return 'Patungan ' + (state.sesi || 'BagiRata') + '\n' +
+    var text = 'Patungan ' + (state.sesi || 'BagiRata') + '\n' +
       'Total: ' + rp(h.grand) + '\n' +
       lines.join('\n') +
-      payBlock + '\n\n' +
-      'Klaim / lihat rincian: ' + shareUrl() + '\n' +
-      'Dibuat dengan BagiRata';
+      payBlock;
+    if (includeLink !== false) {
+      text += '\n\nKlaim / lihat rincian: ' + shareUrl() + '\nDibuat dengan BagiRata';
+    }
+    return text;
   }
 
   /* ================= Share ================= */
@@ -898,8 +900,20 @@
     });
   }
 
+  function activateTesterAdmin() {
+    saveLicense({ key: 'TESTER-ADMIN', name: 'Admin Tester', valid: true, tester: true, at: Date.now() });
+    renderLicense();
+    var status = $('license-status');
+    if (status) {
+      status.className = 'status status--ok';
+      status.textContent = 'Mode Tester (Admin) aktif. Seluruh fitur lifetime terbuka.';
+    }
+    toast('Mode Tester (Admin) aktif.');
+    setTimeout(function () { closeModal('modal-license'); }, 600);
+  }
+
   function revalidateLicense() {
-    if (!license || !license.key || !C.licenseEndpoint) return;
+    if (!license || !license.key || license.tester || !C.licenseEndpoint) return;
     fetch(C.licenseEndpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -1003,8 +1017,8 @@
       openShare();
       setTimeout(function () { $('share-qr').scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 80);
     });
-    $('btn-copy').addEventListener('click', function () { copyText(ringkasan(), 'Rincian disalin.'); });
-    $('btn-wa-text').addEventListener('click', function () { waOpen(ringkasan()); });
+    $('btn-copy').addEventListener('click', function () { copyText(ringkasan(true), 'Rincian disalin.'); });
+    $('btn-wa-text').addEventListener('click', function () { waOpen(ringkasan(false)); });
     $('btn-add-rek').addEventListener('click', addRekening);
     $('btn-copy-link').addEventListener('click', function () { copyText($('share-link').value, 'Link klaim disalin.'); });
     $('btn-wa-link').addEventListener('click', waShare);
@@ -1031,6 +1045,7 @@
     $('btn-open-buy').addEventListener('click', function () { closeModal('modal-license'); openModal('modal-buy'); });
     $('btn-license-from-buy').addEventListener('click', function () { closeModal('modal-buy'); openModal('modal-license'); });
     $('btn-activate').addEventListener('click', activateLicense);
+    if ($('btn-tester-admin')) $('btn-tester-admin').addEventListener('click', activateTesterAdmin);
     $('license-key').addEventListener('keydown', function (event) {
       if (event.key === 'Enter') activateLicense();
     });
