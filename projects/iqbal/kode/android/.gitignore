@@ -1,0 +1,10 @@
+# Local signing secrets (never commit)
+keystore.properties
+*.jks
+*.keystore
+*.p12
+
+# Gradle
+.gradle/
+build/
+app/build/

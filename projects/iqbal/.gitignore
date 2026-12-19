@@ -1,0 +1,29 @@
+# Rahasia & data pribadi
+keystore.properties
+local.properties
+*.jks
+*.keystore
+*.p12
+storepass.txt
+.dev.vars
+.dev.vars.*
+rapikan-admin-hash.txt
+data.json
+
+# Build & dependensi
+.gradle/
+build/
+app/build/
+node_modules/
+.wrangler/
+.e2e-local/
+.idea/
+
+# Bukti pembayaran / data pengguna
+uploads/
+*.csv
+*.ics
+
+# APK selain rilis kanonik
+*.apk
+!rilis/RapiKan-1.0-release-2026-12-11.apk
