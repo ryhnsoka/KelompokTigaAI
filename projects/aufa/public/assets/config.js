@@ -10,12 +10,12 @@ window.BAGIRATA_CONFIG = {
   priceNote: 'sekali bayar · akses selamanya',
   // Ganti dengan nomor WhatsApp admin (format 62xxxxxxxxxx, tanpa +/spasi).
   // Kosongkan untuk menonaktifkan tombol checkout WhatsApp.
-  waAdmin: '',
+  waAdmin: '62895403131952',
   // Rekening manual (opsional). Tampil di modal pembelian.
   payment: {
-    bank: '',
-    account: '',
-    holder: ''
+    bank: 'BCA',
+    account: '8165496171',
+    holder: 'AUFA NURFALAH'
   },
   // Endpoint verifikasi lisensi (Vercel Function di /api/license).
   licenseEndpoint: '/api/license',
